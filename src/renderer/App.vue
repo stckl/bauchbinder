@@ -108,7 +108,7 @@ const fs = isElectron ? window.require('fs') : null;
 const fontList = isElectron ? window.require('font-list') : { getFonts: () => Promise.resolve([]) };
 
 const activeTab = ref('items');
-const appversion = ref('4.1.16');
+const appversion = ref(remote ? remote.app.getVersion() : '0.0.0');
 const windowMode = ref(null);
 
 const stopLowerthird = () => { 
