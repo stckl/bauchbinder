@@ -185,8 +185,25 @@ expressapp.get('/custom.css', (req, res) => {
 });
 
 expressapp.get('/v1/list', (req, res) => {
-  const list = data ? data.map((item, index) => ({ id: index + 1, name: item.name, title: item.title })) : [];
-  res.json({ activeId: activeLowerThirdId, list: list });
+  const animating = Array.from(animatingTimeouts.keys());
+  const list = data ? data.map((item, index) => {
+    const isAnimating = animating.includes(index);
+    let animType = null;
+    if (isAnimating) {
+        // We need to store the type in animatingTimeouts too if we want to expose it
+        // For now, let's just use a simple list
+    }
+    return { id: index + 1, name: item.name, title: item.title };
+  }) : [];
+  
+  // Create a map of currently animating indices and their types
+  const animatingMap = {};
+  // I need to store the type when I start animating
+  res.json({ 
+    activeId: activeLowerThirdId, 
+    list: list,
+    animating: Object.fromEntries(animatingTypes || new Map())
+  });
 });
 
 expressapp.post('/v1/show/:id', (req, res) => {
@@ -367,23 +384,28 @@ function createStepEditorWin(phase, index) {
 }
 
 const animatingTimeouts = new Map();
+const animatingTypes = new Map();
 
 function getAnimationDuration(steps) {
   if (!steps || !steps.length) return 750;
   return Math.max(...steps.map(s => (s.duration || 750) + (s.delay || 0)));
 }
 
-function startAnimating(index, duration) {
+function startAnimating(index, duration, type = 'show') {
   // Clear existing timeout for this index if any
   if (animatingTimeouts.has(index)) {
     clearTimeout(animatingTimeouts.get(index));
   }
 
-  sendToWindows('animating-add', index);
+  animatingTypes.set(index, type);
+  sendToWindows('animating-add', { index, type });
+  io.emit('animating-add', { index, type });
 
   const timeout = setTimeout(() => {
     sendToWindows('animating-remove', index);
+    io.emit('animating-remove', index);
     animatingTimeouts.delete(index);
+    animatingTypes.delete(index);
   }, duration + 50);
 
   animatingTimeouts.set(index, timeout);
@@ -398,7 +420,7 @@ function showLowerThird(arg) {
   const animatingId = arg.id ? arg.id - 1 : -1;
   if (animatingId >= 0) {
     const duration = getAnimationDuration(lastAnimation?.show);
-    startAnimating(animatingId, duration);
+    startAnimating(animatingId, duration, 'show');
   }
 
   sendToWindows('show-lowerthird', activeLowerThirdData);
@@ -422,19 +444,24 @@ function showLowerThirdByID(arg) {
 }
 
 function hideLowerThird() {
-  // Start animating for hide animation
   const animatingId = activeLowerThirdId ? activeLowerThirdId - 1 : -1;
+  const oldActiveId = activeLowerThirdId; // Keep for status update
+
+  // Start animating for hide animation
   if (animatingId >= 0) {
     const duration = getAnimationDuration(lastAnimation?.hide);
-    startAnimating(animatingId, duration);
+    startAnimating(animatingId, duration, 'hide');
   }
 
   activeLowerThirdId = null;
   activeLowerThirdData = null;
+  
   sendToWindows('hide-lowerthird', null);
   io.emit('hide-lowerthird', null);
-  io.emit('status-update', { activeId: activeLowerThirdId, activeItem: null });
-  sendToWindows('status-update', { activeId: activeLowerThirdId, activeItem: null });
+  
+  // Send status update with oldActiveId so UI knows which one is fading
+  io.emit('status-update', { activeId: null, fadingId: oldActiveId });
+  sendToWindows('status-update', { activeId: null, fadingId: oldActiveId });
 
   // Forward to DeckLink OSR windows
   if (deckLinkOutput && deckLinkOutput.getStatus().running) {

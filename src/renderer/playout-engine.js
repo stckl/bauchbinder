@@ -26,6 +26,7 @@ let currentAnimation = { type: 'fade', duration: 750, easing: 'easeInOutCirc' };
 let activeLowerthirds = [];
 let hidingLowerthirds = []; // Elements currently fading out
 let pendingIds = new Set(); // IDs currently being shown (to prevent duplicates)
+let latestRequestId = 0; // To cancel older requests during switchDelay
 
 // Convert old anime.js 3.x easing names to 4.x format
 function convertEasing(easing) {
@@ -162,10 +163,13 @@ function transformProperties(props) {
 async function playLowerthird(item) {
     if (!item || !animate) return;
 
-    // Prevent duplicate calls for same ID (race condition between show-lowerthird and status-update)
-    if (pendingIds.has(item.id)) return;
+    // 1. Prevent duplicate calls for same ID (race condition between show-lowerthird and status-update)
+    if (pendingIds.has(item.id)) {
+        console.log("[ENGINE] Skipping playLowerthird - ID already pending:", item.id);
+        return;
+    }
 
-    // LIVE UPDATE: Check if we are already showing this ID
+    // 2. LIVE UPDATE: Check if we are already showing this ID
     const existing = activeLowerthirds.find(lt => lt.idFromStatus === item.id);
     if (existing) {
         console.log("[ENGINE] Live update for item ID:", item.id);
@@ -203,14 +207,17 @@ async function playLowerthird(item) {
         return;
     }
 
-    // Mark this ID as pending to prevent duplicate calls
+    // 3. LEGITIMATE NEW REQUEST: Now we increment the ID and mark as pending
+    const requestId = ++latestRequestId;
     pendingIds.add(item.id);
 
     const switchDelay = currentAnimation?.switchDelay || 0;
+    
+    // Capture what is active NOW
     const oldLowerthirds = [...activeLowerthirds];
     const hasActive = oldLowerthirds.length > 0;
 
-    // Clear active list immediately so new one can be added
+    // Clear active list immediately so new one can be added later
     activeLowerthirds = [];
 
     // Negative delay: start fade-in first, then fade-out after |delay| ms
@@ -223,11 +230,24 @@ async function playLowerthird(item) {
         hideElements(oldLowerthirds); // Don't await - run in parallel
         if (switchDelay > 0) {
             await new Promise(r => setTimeout(r, switchDelay));
+            // CHECK: Was another *different* request made during the delay?
+            if (requestId !== latestRequestId) {
+                console.log("[ENGINE] Aborting request", requestId, "because newer request", latestRequestId, "exists");
+                pendingIds.delete(item.id);
+                return; 
+            }
         }
     }
 
-    try {
+    // SAFETY CHECK: If another trigger happened during switchDelay, 
+    // activeLowerthirds might have entries again. Hide them too.
+    if (activeLowerthirds.length > 0) {
+        const survivors = [...activeLowerthirds];
+        activeLowerthirds = [];
+        hideElements(survivors);
+    }
 
+    try {
         console.log("[ENGINE] Rendering new instance - LocalStyle:", !!item.useLocalStyle);
 
         const id = "bb-" + Date.now();
@@ -380,7 +400,6 @@ async function hideElements(elements, skipTracking = false) {
             if (!lt.useLocalStyle && currentAnimation && currentAnimation.type === 'structured' && currentAnimation.hide && currentAnimation.hide.length > 0) {
                 console.log("[ENGINE] Running hide animation, steps:", currentAnimation.hide.length);
                 const stepPromises = currentAnimation.hide.map(async (step) => {
-                    console.log("[ENGINE] Hide step - duration:", step.duration, "delay:", step.delay, "easing:", step.easing);
                     let selector = step.selector;
                     if (selector === '.white' || selector === '.bb-box') selector = '.bauchbinde-box';
                     const targetEl = (selector === '.bauchbinde' || selector === '.bauchbinde-instance') ? lt.el[0] : lt.el.find(selector)[0];
@@ -397,8 +416,11 @@ async function hideElements(elements, skipTracking = false) {
             } else {
                 await animate(lt.el[0], { opacity: currentMode === 'fill' ? 1 : 0, duration: 500, easing: 'out-quad' });
             }
+        } catch (e) {
+            console.error("[ENGINE] Hide animation error:", e);
         } finally {
             lt.el.remove();
+            if (lt.idFromStatus) pendingIds.delete(lt.idFromStatus);
             // Remove from hiding list
             const idx = hidingLowerthirds.indexOf(lt);
             if (idx !== -1) hidingLowerthirds.splice(idx, 1);
@@ -411,6 +433,8 @@ async function fadeOutAll() {
     // Normal fade out with animation
     const currentActive = [...activeLowerthirds];
     activeLowerthirds = [];
+    // Safety: Clear pending IDs if we are fading out all
+    if (currentActive.length === 0) pendingIds.clear(); 
     await hideElements(currentActive);
 }
 

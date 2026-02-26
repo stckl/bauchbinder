@@ -10,6 +10,7 @@ class BauchbinderInstance extends InstanceBase {
 		super(internal)
 		this.pollTimer = null
 		this.activeId = null
+		this.animating = {} // Map of index -> type
 		this.lowerThirds = []
 		this.lastChoicesJson = ''
 	}
@@ -108,6 +109,7 @@ class BauchbinderInstance extends InstanceBase {
 
 			this.activeId = data.activeId
 			this.lowerThirds = data.list || []
+			this.animating = data.animating || {}
 
 			this.updateStatus(InstanceStatus.Ok)
 			this.checkFeedbacks('active_state', 'inactive_state')
@@ -116,6 +118,7 @@ class BauchbinderInstance extends InstanceBase {
 		} catch (error) {
 			this.updateStatus(InstanceStatus.ConnectionFailure, error.message)
 			this.activeId = null
+			this.animating = {}
 			this.lowerThirds = []
 			this.checkFeedbacks('active_state', 'inactive_state')
 			this.updateVariables()

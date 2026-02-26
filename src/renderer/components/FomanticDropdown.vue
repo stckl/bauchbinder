@@ -32,11 +32,20 @@ const getMarker = (opt) => {
 
 const getWarning = (opt) => {
     if (!opt) return '';
-    const name = cleanName(opt);
-    // No warning for system fonts, custom fonts or standard web fonts
-    if (props.customFonts?.some(f => f.name === name) ||
-        props.systemFonts?.includes(name) ||
-        WEB_FONTS.some(wf => name.toLowerCase().includes(wf.toLowerCase()))) return '';
+    const name = cleanName(opt).toLowerCase();
+    
+    // Check custom fonts
+    if (props.customFonts?.some(f => cleanName(f.name).toLowerCase() === name)) return '';
+    
+    // Check web fonts (standard browser fonts)
+    if (WEB_FONTS.some(wf => name.includes(wf.toLowerCase()))) return '';
+    
+    // Check system fonts (case-insensitive and cleaned)
+    if (props.systemFonts?.some(sf => cleanName(sf).toLowerCase() === name)) return '';
+    
+    // Check manual fonts
+    if (props.manualFonts?.some(mf => cleanName(mf).toLowerCase() === name)) return '';
+
     return ' ⚠️ (Nicht im System gefunden!)';
 };
 </script>

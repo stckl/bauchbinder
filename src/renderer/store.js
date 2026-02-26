@@ -29,8 +29,8 @@ export const state = reactive({
         ],
         logoStyle: { height: 10, width: 0, radius: 0, opacity: 1, marginLeft: 0, marginRight: 0, position: 'static', x: 0, y: 0, fitHeight: false, _overrides: {} },
         imageStyle: { height: 10, width: 0, radius: 0, opacity: 1, marginLeft: 0, marginRight: 0, position: 'static', x: 0, y: 0, fitHeight: false, _overrides: {} },
-        h1: { fontfamily: 'Helvetica, sans-serif', fontweight: 'normal', texttransform: 'none', fontvariant: 'normal', fontsize: 5, italic: false, color: '#000000', _overrides: {} },
-        h2: { fontfamily: 'Helvetica, sans-serif', fontweight: 'normal', texttransform: 'none', fontvariant: 'normal', fontsize: 3.7, italic: false, color: '#000000', _overrides: {} },
+        h1: { fontfamily: 'Helvetica, sans-serif', fontweight: 'normal', texttransform: 'none', fontvariant: 'normal', fontsize: 5, italic: false, color: '#000000', paddingTop: 0, paddingRight: 0, paddingBottom: 0, paddingLeft: 0, _overrides: {} },
+        h2: { fontfamily: 'Helvetica, sans-serif', fontweight: 'normal', texttransform: 'none', fontvariant: 'normal', fontsize: 3.7, italic: false, color: '#000000', paddingTop: 0, paddingRight: 0, paddingBottom: 0, paddingLeft: 0, _overrides: {} },
         unifiedCss: `.bauchbinde {
   display: flex;
   width: 100%;
@@ -89,6 +89,7 @@ h1 {
   font-style: normal;
   text-transform: none;
   font-variant: normal;
+  padding: 0vh 0vh 0vh 0vh;
 }
 
 h2 {
@@ -100,6 +101,7 @@ h2 {
   font-style: normal;
   text-transform: none;
   font-variant: normal;
+  padding: 0vh 0vh 0vh 0vh;
 }
 `,
         customFonts: [],

@@ -7,9 +7,9 @@ See [HELP.md](./companion/HELP.md) and [LICENSE](./LICENSE)
 ## Development
 
 ```bash
-yarn install
-yarn format
-yarn package
+npm install
+npm run format
+npm run package
 ```
 
 ## Author

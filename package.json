@@ -1,6 +1,6 @@
 {
   "name": "bauchbinder",
-  "version": "4.3.0",
+  "version": "4.4.0",
   "description": "Tool für Bauchbinden in Live-Streams",
   "main": "main.js",
   "scripts": {

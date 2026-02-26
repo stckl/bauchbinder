@@ -178,16 +178,19 @@ onMounted(() => {
                 activeIndex.value = arg.activeId !== null ? (arg.activeId - 1) : -1;
             }
         });
-        ipc.on('animating-add', (event, idx) => {
-            if (!animatingIndices.value.includes(idx)) {
-                animatingIndices.value.push(idx);
+        ipc.on('animating-add', (event, arg) => {
+            // arg is now { index, type }
+            const newList = [...animatingIndices.value];
+            const existing = newList.find(a => a.index === arg.index);
+            if (existing) {
+                existing.type = arg.type;
+            } else {
+                newList.push(arg);
             }
+            animatingIndices.value = newList;
         });
         ipc.on('animating-remove', (event, idx) => {
-            const i = animatingIndices.value.indexOf(idx);
-            if (i !== -1) {
-                animatingIndices.value.splice(i, 1);
-            }
+            animatingIndices.value = animatingIndices.value.filter(a => a.index !== idx);
         });
         ipc.on('update-data', (event, arg) => {
             state.lowerthirds = arg;

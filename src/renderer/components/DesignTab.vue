@@ -199,6 +199,25 @@
               <button class="ui button" :class="{ blue: state.design.h1.texttransform === 'capitalize' }" v-on:click.prevent="state.design.h1.texttransform = 'capitalize'" title="Erster Groß">Ab</button>
           </div>
         </div>
+        <!-- H1 Padding -->
+        <div class="ui doubling four column grid compact-inputs" style="margin-top: 5px;">
+          <div class="column field">
+            <label>Abst. O (vh)</label>
+            <input type="number" step="0.01" min="0" max="100" v-model="state.design.h1.paddingTop">
+          </div>
+          <div class="column field">
+            <label>Abst. R (vw)</label>
+            <input type="number" step="0.01" min="0" max="100" v-model="state.design.h1.paddingRight">
+          </div>
+          <div class="column field">
+            <label>Abst. U (vh)</label>
+            <input type="number" step="0.01" min="0" max="100" v-model="state.design.h1.paddingBottom">
+          </div>
+          <div class="column field">
+            <label>Abst. L (vw)</label>
+            <input type="number" step="0.01" min="0" max="100" v-model="state.design.h1.paddingLeft">
+          </div>
+        </div>
 
         <h5 class="ui header inverted" style="margin-top: 20px;">Titel (H2)</h5>
         <div class="field">
@@ -227,6 +246,25 @@
               <button class="ui button" :class="{ blue: state.design.h2.texttransform === 'uppercase' }" v-on:click.prevent="state.design.h2.texttransform = 'uppercase'" title="GROSS">AA</button>
               <button class="ui button" :class="{ blue: state.design.h2.texttransform === 'lowercase' }" v-on:click.prevent="state.design.h2.texttransform = 'lowercase'" title="klein">aa</button>
               <button class="ui button" :class="{ blue: state.design.h2.texttransform === 'capitalize' }" v-on:click.prevent="state.design.h2.texttransform = 'capitalize'" title="Erster Groß">Ab</button>
+          </div>
+        </div>
+        <!-- H2 Padding -->
+        <div class="ui doubling four column grid compact-inputs" style="margin-top: 5px;">
+          <div class="column field">
+            <label>Abst. O (vh)</label>
+            <input type="number" step="0.01" min="0" max="100" v-model="state.design.h2.paddingTop">
+          </div>
+          <div class="column field">
+            <label>Abst. R (vw)</label>
+            <input type="number" step="0.01" min="0" max="100" v-model="state.design.h2.paddingRight">
+          </div>
+          <div class="column field">
+            <label>Abst. U (vh)</label>
+            <input type="number" step="0.01" min="0" max="100" v-model="state.design.h2.paddingBottom">
+          </div>
+          <div class="column field">
+            <label>Abst. L (vw)</label>
+            <input type="number" step="0.01" min="0" max="100" v-model="state.design.h2.paddingLeft">
           </div>
         </div>
 
@@ -549,8 +587,8 @@ const resetDesign = () => {
     ];
     state.design.logoStyle = { height: 10, width: 0, radius: 0, opacity: 1, marginLeft: 0, marginRight: 0, position: 'static', x: 0, y: 0, fitHeight: false, _overrides: {} };
     state.design.imageStyle = { height: 10, width: 0, radius: 0, opacity: 1, marginLeft: 0, marginRight: 0, position: 'static', x: 0, y: 0, fitHeight: false, _overrides: {} };
-    state.design.h1 = { fontfamily: 'Helvetica, sans-serif', fontweight: 'normal', texttransform: 'none', fontvariant: 'normal', fontsize: 5, italic: false, color: '#000000', _overrides: {} };
-    state.design.h2 = { fontfamily: 'Helvetica, sans-serif', fontweight: 'normal', texttransform: 'none', fontvariant: 'normal', fontsize: 3.7, italic: false, color: '#000000', _overrides: {} };
+    state.design.h1 = { fontfamily: 'Helvetica, sans-serif', fontweight: 'normal', texttransform: 'none', fontvariant: 'normal', fontsize: 5, italic: false, color: '#000000', paddingTop: 0, paddingRight: 0, paddingBottom: 0, paddingLeft: 0, _overrides: {} };
+    state.design.h2 = { fontfamily: 'Helvetica, sans-serif', fontweight: 'normal', texttransform: 'none', fontvariant: 'normal', fontsize: 3.7, italic: false, color: '#000000', paddingTop: 0, paddingRight: 0, paddingBottom: 0, paddingLeft: 0, _overrides: {} };
     state.design.customFonts = [];
     state.design.logo = null;
     state.design.unifiedCss = buildCss();
@@ -685,6 +723,7 @@ const buildCss = () => {
     s += line(obj, 'italic', 'font-style', obj.italic ? "italic" : "normal");
     s += line(obj, 'texttransform', 'text-transform', obj.texttransform || "none");
     s += line(obj, 'fontvariant', 'font-variant', obj.fontvariant || "normal");
+    s += `  padding: ${obj.paddingTop || 0}vh ${obj.paddingRight || 0}vw ${obj.paddingBottom || 0}vh ${obj.paddingLeft || 0}vw;\n`;
     s += "}\n\n";
     return s;
   };
@@ -822,6 +861,26 @@ const parseCssToProperties = (css) => {
         if (transform) obj.texttransform = transform;
         const variant = extractValue(sel, 'font-variant');
         if (variant) obj.fontvariant = variant;
+
+        const padding = extractValue(sel, 'padding');
+        if (padding) {
+            const parts = padding.split(/\s+/).map(p => parseFloat(p) || 0);
+            if (parts.length === 1) {
+                obj.paddingTop = obj.paddingRight = obj.paddingBottom = obj.paddingLeft = parts[0];
+            } else if (parts.length === 2) {
+                obj.paddingTop = obj.paddingBottom = parts[0];
+                obj.paddingRight = obj.paddingLeft = parts[1];
+            } else if (parts.length === 3) {
+                obj.paddingTop = parts[0];
+                obj.paddingRight = obj.paddingLeft = parts[1];
+                obj.paddingBottom = parts[2];
+            } else if (parts.length >= 4) {
+                obj.paddingTop = parts[0];
+                obj.paddingRight = parts[1];
+                obj.paddingBottom = parts[2];
+                obj.paddingLeft = parts[3];
+            }
+        }
     };
     parseText('h1', state.design.h1); parseText('h2', state.design.h2);
 
@@ -996,7 +1055,7 @@ const syncToMain = () => {
         isSyncing = true;
         if (ipc) ipc.send('update-css', JSON.parse(JSON.stringify(state.design)));
         setTimeout(() => { isSyncing = false; }, 100);  // Keep flag longer to prevent race
-    }, 50);
+    }, 1000);
 };
 
 // Watch GUI changes -> Rebuild CSS
