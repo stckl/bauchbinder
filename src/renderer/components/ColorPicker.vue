@@ -1,6 +1,6 @@
 <template>
-    <div class="field">
-        <label v-if="label">{{ label }}</label>
+    <div :class="{ field: !noLabel }">
+        <label v-if="label && !noLabel">{{ label }}</label>
         <div class="ui fluid action input inverted">
             <div class="ui button" ref="pickerBtn" :style="{ background: modelValue, border: '1px solid rgba(255,255,255,0.2)', width: '40px', padding: 0 }"></div>
             <input type="text" :value="modelValue" @change="updateFromText($event.target.value)" @keyup.enter="$event.target.blur()" style="font-family: monospace; font-size: 11px;">
@@ -26,7 +26,14 @@
 <script setup>
 import { ref, computed, watch, onMounted } from 'vue';
 
-const props = defineProps(['modelValue', 'label']);
+const props = defineProps({
+    modelValue: String,
+    label: String,
+    noLabel: {
+        type: Boolean,
+        default: false
+    }
+});
 const emit = defineEmits(['update:modelValue']);
 
 const pickerBtn = ref(null);

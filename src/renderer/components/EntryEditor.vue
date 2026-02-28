@@ -12,13 +12,13 @@
         <div class="field">
           <label>Name</label>
           <div class="ui input inverted fluid">
-            <input type="text" v-model="entry.name" placeholder="Name" autofocus>
+            <textarea v-model="nameWithNewlines" rows="3" placeholder="Name" autofocus style="background: #2d2d2d; color: #fff; border: 1px solid #555;"></textarea>
           </div>
         </div>
         <div class="field">
           <label>Titel</label>
           <div class="ui input inverted fluid">
-            <input type="text" v-model="entry.title" placeholder="Titel">
+            <textarea v-model="titleWithNewlines" rows="3" placeholder="Titel" style="background: #2d2d2d; color: #fff; border: 1px solid #555;"></textarea>
           </div>
         </div>
       </div>
@@ -233,6 +233,28 @@ const entry = ref({
 });
 const entryId = ref(null);
 const currentGlobalDesign = ref(null);
+
+const nameWithNewlines = computed({
+    get: () => (entry.value.name || '')
+        .replace(/<br\s*\/?>/gi, '\n')
+        .replace(/&nbsp;/g, ' '),
+    set: (val) => {
+        entry.value.name = val
+            .replace(/\n/g, '<br>')
+            .replace(/ /g, '&nbsp;');
+    }
+});
+
+const titleWithNewlines = computed({
+    get: () => (entry.value.title || '')
+        .replace(/<br\s*\/?>/gi, '\n')
+        .replace(/&nbsp;/g, ' '),
+    set: (val) => {
+        entry.value.title = val
+            .replace(/\n/g, '<br>')
+            .replace(/ /g, '&nbsp;');
+    }
+});
 
 onMounted(() => {
     ipc.on('setup-editor', (event, arg) => {

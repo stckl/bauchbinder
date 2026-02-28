@@ -97,7 +97,8 @@ import OutputTab from './components/OutputTab.vue';
 import InfoTab from './components/InfoTab.vue';
 import EntryEditor from './components/EntryEditor.vue';
 import StepEditor from './components/StepEditor.vue';
-import { state, activeIndex, animatingIndices, systemFonts } from './store.js'; 
+import { migrateOldData } from './migrations.js';
+import { state, activeIndex, animatingIndices, systemFonts, manualFonts } from './store.js'; 
 
 // Browser-safe Electron access
 const isElectron = typeof window !== 'undefined' && window.process && window.process.versions?.electron;
@@ -132,31 +133,20 @@ const openFile = () => {
     dialog.showOpenDialog({ properties: ['openFile'] }).then(res => {
         if (!res.canceled && res.filePaths.length > 0) {
             fs.readFile(res.filePaths[0], 'utf8', (err, data) => {
-                const ld = JSON.parse(data);
+                let ld = JSON.parse(data);
+                
+                // Run migration
+                ld = migrateOldData(ld, manualFonts.value);
+
                 if (ld.design && ld.design.unifiedCss) {
                     // Migrate old display values
                     ld.design.unifiedCss = ld.design.unifiedCss
                         .replace(/display:\s*inline-block/g, 'display: inline-flex')
                         .replace(/display:\s*block/g, 'display: flex');
                 }
+                
                 if (ld.lowerthirds) state.lowerthirds = ld.lowerthirds;
-                if (ld.design) {
-                    if (!ld.design.container) {
-                        // Legacy Migration:
-                        // Old system had .bauchbinde at full width (left:0, right:0)
-                        // and used white.bottom for the vertical position.
-                        // white.divalign (0=left, 1=center, 2=right) is preserved and used via justify-content.
-                        ld.design.container = {
-                            left: { enabled: false, value: 0 },
-                            right: { enabled: false, value: 0 },
-                            top: { enabled: false, value: 0 },
-                            bottom: { enabled: true, value: ld.design.white?.bottom || 7 },
-                            width: { enabled: false, value: 100 },
-                            height: { enabled: false, value: 100 }
-                        };
-                    }
-                    Object.assign(state.design, ld.design);
-                }
+                if (ld.design) Object.assign(state.design, ld.design);
                 if (ld.animation) Object.assign(state.animation, ld.animation);
                 
                 ipc.send('update-data', JSON.parse(JSON.stringify(state.lowerthirds)));

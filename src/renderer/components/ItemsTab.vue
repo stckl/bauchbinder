@@ -21,10 +21,8 @@
               <div class="content">
                 <span class="right floated"><i class="edit icon" @click="openEditor(index)"></i> {{index+1}}</span>
                 
-                <div class="header">{{element.name}}</div>
-                <div class="description">
-                  {{element.title}}
-                </div>
+                <div class="header" v-html="element.name"></div>
+                <div class="description" v-html="element.title"></div>
               </div>
               <div class="ui bottom attached green button" @click="playLowerthird(index)">
                 <i class="play icon"></i>

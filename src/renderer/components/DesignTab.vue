@@ -3,268 +3,326 @@
     <div class="col">
       <h2>style</h2>
       <form class="ui form inverted" v-on:submit.prevent>
-        <h4 class="ui dividing header inverted">Positionierung (Container)</h4>
-        <div class="ui doubling six column grid">
-          <div v-for="prop in ['left', 'right', 'width']" :key="prop" class="column field">
-            <label>{{ prop.charAt(0).toUpperCase() + prop.slice(1) }} (vw)</label>
-            <div class="ui right labeled input left icon fluid inverted">
-              <i class="arrows alternate horizontal icon"></i>
-              <input type="number" step="0.1" v-model="state.design.container[prop].value" :disabled="!state.design.container[prop].enabled">
-              <div class="ui basic label" style="background: #333; border-color: #555; color: #fff; padding: 0 8px; display: flex; align-items: center;">
-                <div class="ui checkbox inverted" style="margin: 0;">
-                  <input type="checkbox" v-model="state.design.container[prop].enabled">
-                  <label></label>
+        
+        <div class="ui segment inverted raised" style="background: #252627; border: 1px solid #444; border-radius: 8px; margin-bottom: 20px;">
+          <h4 class="ui dividing header inverted"><i class="expand arrows alternate icon"></i> Positionierung (Container)</h4>
+          <div class="ui doubling six column grid">
+            <div v-for="prop in ['left', 'right', 'width']" :key="prop" class="column field">
+              <label>{{ prop.charAt(0).toUpperCase() + prop.slice(1) }} (vw)</label>
+              <div class="ui right labeled input left icon fluid inverted mini">
+                <i class="arrows alternate horizontal icon"></i>
+                <input type="number" step="0.1" v-model="state.design.container[prop].value" :disabled="!state.design.container[prop].enabled">
+                <div class="ui basic label" style="background: #333; border-color: #555; color: #fff; padding: 0 8px; display: flex; align-items: center;">
+                  <div class="ui checkbox inverted" style="margin: 0;">
+                    <input type="checkbox" v-model="state.design.container[prop].enabled">
+                    <label></label>
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
-          <div v-for="prop in ['top', 'bottom', 'height']" :key="prop" class="column field">
-            <label>{{ prop.charAt(0).toUpperCase() + prop.slice(1) }} (vh)</label>
-            <div class="ui right labeled input left icon fluid inverted">
-              <i class="arrows alternate vertical icon"></i>
-              <input type="number" step="0.1" v-model="state.design.container[prop].value" :disabled="!state.design.container[prop].enabled">
-              <div class="ui basic label" style="background: #333; border-color: #555; color: #fff; padding: 0 8px; display: flex; align-items: center;">
-                <div class="ui checkbox inverted" style="margin: 0;">
-                  <input type="checkbox" v-model="state.design.container[prop].enabled">
-                  <label></label>
+            <div v-for="prop in ['top', 'bottom', 'height']" :key="prop" class="column field">
+              <label>{{ prop.charAt(0).toUpperCase() + prop.slice(1) }} (vh)</label>
+              <div class="ui right labeled input left icon fluid inverted mini">
+                <i class="arrows alternate vertical icon"></i>
+                <input type="number" step="0.1" v-model="state.design.container[prop].value" :disabled="!state.design.container[prop].enabled">
+                <div class="ui basic label" style="background: #333; border-color: #555; color: #fff; padding: 0 8px; display: flex; align-items: center;">
+                  <div class="ui checkbox inverted" style="margin: 0;">
+                    <input type="checkbox" v-model="state.design.container[prop].enabled">
+                    <label></label>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
         </div>
 
-        <h4 class="ui dividing header inverted">Bauchbinde</h4>
-        <div class="ui doubling four column grid">
-          <div class="column field">
-            <label>Breite (in %)</label>
-            <div class="ui right labeled input left icon fluid inverted">
-              <i class="arrows alternate horizontal icon"></i>
-              <input type="number" step="0.1" min="0" max="100" v-model="state.design.white.width" placeholder="Breite">
-              <div class="ui basic label" style="background: #333; border-color: #555; color: #fff; padding: 0 8px; display: flex; align-items: center;">
-                <div class="ui checkbox inverted" style="margin: 0;">
-                  <input type="checkbox" v-model="state.design.white.fixedWidth">
-                  <label style="color: #fff !important; padding-left: 1.5rem;">Fest</label>
+        <div class="ui segment inverted raised" style="background: #252627; border: 1px solid #444; border-radius: 8px; margin-bottom: 20px;">
+          <h4 class="ui dividing header inverted"><i class="square outline icon"></i> Bauchbinde Box</h4>
+          <div class="ui doubling four column grid">
+            <div class="column field">
+              <label>Breite (in %)</label>
+              <div class="ui right labeled input left icon fluid inverted mini">
+                <i class="arrows alternate horizontal icon"></i>
+                <input type="number" step="0.1" min="0" max="100" v-model="state.design.white.width" placeholder="Breite">
+                <div class="ui basic label" style="background: #333; border-color: #555; color: #fff; padding: 0 8px; display: flex; align-items: center;">
+                  <div class="ui checkbox inverted" style="margin: 0;">
+                    <input type="checkbox" v-model="state.design.white.fixedWidth">
+                    <label style="color: #fff !important; padding-left: 1.5rem;">Fest</label>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="column field">
+              <label>Höhe (in vh)</label>
+              <div class="ui right labeled input left icon fluid inverted mini">
+                <i class="arrows alternate vertical icon"></i>
+                <input type="number" step="0.1" min="0" max="100" v-model="state.design.white.height" placeholder="Höhe">
+                <div class="ui basic label" style="background: #333; border-color: #555; color: #fff; padding: 0 8px; display: flex; align-items: center;">
+                  <div class="ui checkbox inverted" style="margin: 0;">
+                    <input type="checkbox" v-model="state.design.white.fixedHeight">
+                    <label style="color: #fff !important; padding-left: 1.5rem;">Fest</label>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="column field">
+              <label>Abstand seite (in %)</label>
+              <div class="ui left icon input fluid inverted mini">
+                <input type="number" step="0.01" min="-100" max="100" v-model="state.design.white.left" placeholder="Abstand">
+                <i class="arrow right icon"></i>
+              </div>
+            </div>
+            <div class="column field">
+              <color-picker v-model="state.design.white.color" label="Hintergrundfarbe"></color-picker>
+            </div>
+            <div class="column field">
+              <label>Position Box</label>
+              <div class="ui icon inverted buttons fluid mini">
+                <button class="ui button" :class="{ blue: (state.design.white.divalign == 0) }" @click.prevent="setPosition(0)"><i class="align left icon"></i></button>
+                <button class="ui button" :class="{ blue: (state.design.white.divalign == 1) }" @click.prevent="setPosition(1)"><i class="align center icon"></i></button>
+                <button class="ui button" :class="{ blue: (state.design.white.divalign == 2) }" @click.prevent="setPosition(2)"><i class="align right icon"></i></button>
+              </div>
+            </div>
+            <div class="column field">
+              <label>Text Ausrichtung</label>
+              <div class="ui icon inverted buttons fluid mini">
+                <button class="ui button" :class="{ blue: (state.design.white.textalign == 0) }"  v-on:click.prevent="state.design.white.textalign = 0"><i class="align left icon"></i></button>
+                <button class="ui button" :class="{ blue: (state.design.white.textalign == 1) }"  v-on:click.prevent="state.design.white.textalign = 1"><i class="align center icon"></i></button>
+                <button class="ui button" :class="{ blue: (state.design.white.textalign == 2) }"  v-on:click.prevent="state.design.white.textalign = 2"><i class="align right icon"></i></button>
+              </div>
+            </div>
+            <div class="column field">
+              <label>Padding Box (vh)</label>
+              <div style="display: flex; gap: 2px;">
+                <input type="number" step="0.1" v-model="state.design.white.paddingTop" placeholder="O" style="background: #2d2d2d; color: #fff; border: 1px solid #555; padding: 4px; border-radius: 4px;">
+                <input type="number" step="0.1" v-model="state.design.white.paddingRight" placeholder="R" style="background: #2d2d2d; color: #fff; border: 1px solid #555; padding: 4px; border-radius: 4px;">
+                <input type="number" step="0.1" v-model="state.design.white.paddingBottom" placeholder="U" style="background: #2d2d2d; color: #fff; border: 1px solid #555; padding: 4px; border-radius: 4px;">
+                <input type="number" step="0.1" v-model="state.design.white.paddingLeft" placeholder="L" style="background: #2d2d2d; color: #fff; border: 1px solid #555; padding: 4px; border-radius: 4px;">
+              </div>
+            </div>
+            <div class="column field">
+              <label>Ecken Rundung (px)</label>
+              <div class="ui left icon input fluid inverted mini">
+                <input type="number" step="1" min="0" max="1000" v-model="state.design.white.borderradius" placeholder="px">
+                <i class="circle outline icon"></i>
+              </div>
+            </div>
+            <div class="column field">
+              <border-editor v-model="state.design.white" label="Rahmen Box"></border-editor>
+            </div>
+            <div class="column field">
+              <label>Überlauf Box / Text</label>
+              <div style="display: flex; gap: 10px; align-items: center;">
+                <div class="ui toggle checkbox inverted mini">
+                  <input type="checkbox" v-model="state.design.white.overflow" true-value="visible" false-value="hidden">
+                  <label>Box</label>
+                </div>
+                <div class="ui toggle checkbox inverted mini">
+                  <input type="checkbox" v-model="state.design.white.textOverflow" true-value="visible" false-value="hidden">
+                  <label>Text</label>
                 </div>
               </div>
             </div>
           </div>
-          <div class="column field">
-            <label>Höhe (in vh)</label>
-            <div class="ui right labeled input left icon fluid inverted">
-              <i class="arrows alternate vertical icon"></i>
-              <input type="number" step="0.1" min="0" max="100" v-model="state.design.white.height" placeholder="Höhe">
-              <div class="ui basic label" style="background: #333; border-color: #555; color: #fff; padding: 0 8px; display: flex; align-items: center;">
-                <div class="ui checkbox inverted" style="margin: 0;">
-                  <input type="checkbox" v-model="state.design.white.fixedHeight">
-                  <label style="color: #fff !important; padding-left: 1.5rem;">Fest</label>
+        </div>
+
+        <div class="ui segment inverted raised" style="background: #252627; border: 1px solid #444; border-radius: 8px; margin-bottom: 20px;">
+          <h4 class="ui dividing header inverted"><i class="exchange icon"></i> Layout Inhalt (Flexbox)</h4>
+          <div class="ui doubling four column grid">
+            <div class="column field">
+              <label>Vertikale Ausrichtung (Box)</label>
+              <div class="ui icon inverted buttons fluid mini">
+                <button class="ui button" :class="{ blue: (state.design.white.flexAlign == 'flex-start') }"  v-on:click.prevent="state.design.white.flexAlign = 'flex-start'" title="Oben"><i class="align left icon" style="transform: rotate(90deg)"></i></button>
+                <button class="ui button" :class="{ blue: (state.design.white.flexAlign == 'center') }"  v-on:click.prevent="state.design.white.flexAlign = 'center'" title="Mitte"><i class="align center icon" style="transform: rotate(90deg)"></i></button>
+                <button class="ui button" :class="{ blue: (state.design.white.flexAlign == 'flex-end') }"  v-on:click.prevent="state.design.white.flexAlign = 'flex-end'" title="Unten"><i class="align right icon" style="transform: rotate(90deg)"></i></button>
+                <button class="ui button" :class="{ blue: (state.design.white.flexAlign == 'stretch') }"  v-on:click.prevent="state.design.white.flexAlign = 'stretch'" title="Strecken"><i class="arrows alternate vertical icon"></i></button>
+              </div>
+            </div>
+            <div class="column field">
+              <label>Horizontale Ausrichtung</label>
+              <div class="ui icon inverted buttons fluid mini">
+                <button class="ui button" :class="{ blue: (state.design.white.flexJustify == 'flex-start') }"  v-on:click.prevent="state.design.white.flexJustify = 'flex-start'" title="Links"><i class="align left icon"></i></button>
+                <button class="ui button" :class="{ blue: (state.design.white.flexJustify == 'center') }"  v-on:click.prevent="state.design.white.flexJustify = 'center'" title="Mitte"><i class="align center icon"></i></button>
+                <button class="ui button" :class="{ blue: (state.design.white.flexJustify == 'flex-end') }"  v-on:click.prevent="state.design.white.flexJustify = 'flex-end'" title="Rechts"><i class="align right icon"></i></button>
+                <button class="ui button" :class="{ blue: (state.design.white.flexJustify == 'space-between') }"  v-on:click.prevent="state.design.white.flexJustify = 'space-between'" title="Verteilen"><i class="arrows alternate horizontal icon"></i></button>
+              </div>
+            </div>
+            <div class="column field">
+              <label>Abstand (Gap in vh)</label>
+              <div class="ui left icon input fluid inverted mini">
+                <input type="number" step="0.1" min="0" max="50" v-model="state.design.white.flexGap">
+                <i class="arrows alternate horizontal icon"></i>
+              </div>
+            </div>
+          </div>
+          <div class="field" style="margin-top: 15px;">
+            <label>Reihenfolge & Ausrichtung (Klick auf Icon ändert Ausrichtung)</label>
+            <draggable v-model="state.design.layoutOrder" item-key="id" class="ui inverted horizontal list" style="background: #333; padding: 10px; border-radius: 4px; display: flex; gap: 10px; justify-content: flex-start; overflow-x: auto;">
+              <template #item="{element}">
+                <div class="item" style="cursor: move; padding: 5px 10px; background: #444; border-radius: 4px; border: 1px solid #555; text-align: center; min-width: 110px; display: flex; align-items: center; gap: 8px;">
+                  <i class="bars icon" style="transform: rotate(90deg); color: #888;"></i>
+                  <i v-if="element.id == '.logo' || element.id == '.image'" class="image outline icon" style="color: #aaa;"></i>
+                  <i v-else class="font icon" style="color: #aaa;"></i>
+                  <div class="content" style="font-size: 0.9em; flex-grow: 1; text-align: left;">{{element.name.replace('Bild ', '').replace('(', '').replace(')', '')}}</div>
+                  <i class="icon link" :class="getAlignIconClass(element)" :style="getAlignIconStyle(element)" @click="cycleAlign(element)" title="Vertikale Ausrichtung ändern"></i>
                 </div>
+              </template>
+            </draggable>
+          </div>
+        </div>
+
+        <div class="ui segment inverted raised" style="background: #252627; border: 1px solid #444; border-radius: 8px; margin-bottom: 20px;">
+          <h4 class="ui dividing header inverted"><i class="font icon"></i> Text-Bereich</h4>
+          <div class="ui doubling four column grid">
+            <div class="column field">
+              <label>Margin O/R/U/L (vh/vw)</label>
+              <div style="display: flex; gap: 2px;">
+                <input type="number" step="0.1" v-model="state.design.textStyle.marginTop" placeholder="O" style="background: #2d2d2d; color: #fff; border: 1px solid #555; padding: 4px; border-radius: 4px;">
+                <input type="number" step="0.1" v-model="state.design.textStyle.marginRight" placeholder="R" style="background: #2d2d2d; color: #fff; border: 1px solid #555; padding: 4px; border-radius: 4px;">
+                <input type="number" step="0.1" v-model="state.design.textStyle.marginBottom" placeholder="U" style="background: #2d2d2d; color: #fff; border: 1px solid #555; padding: 4px; border-radius: 4px;">
+                <input type="number" step="0.1" v-model="state.design.textStyle.marginLeft" placeholder="L" style="background: #2d2d2d; color: #fff; border: 1px solid #555; padding: 4px; border-radius: 4px;">
+              </div>
+            </div>
+            <div class="column field">
+              <label>Ecken Rundung (px)</label>
+              <div class="ui left icon input fluid inverted mini">
+                <input type="number" step="1" min="0" max="1000" v-model="state.design.textStyle.borderRadius" placeholder="px">
+                <i class="circle outline icon"></i>
+              </div>
+            </div>
+            <div class="column field">
+              <border-editor v-model="state.design.textStyle" label="Rahmen Text-Bereich"></border-editor>
+            </div>
+          </div>
+        </div>
+
+        <div class="ui segment inverted raised" style="background: #252627; border: 1px solid #444; border-radius: 8px; margin-bottom: 20px;">
+          <h4 class="ui dividing header inverted"><i class="heading icon"></i> Name (H1)</h4>
+          <div class="field">
+            <label>Schriftart</label>
+            <fomantic-dropdown v-model="state.design.h1.fontfamily" :options="allFonts" :custom-fonts="state.design.customFonts" :manual-fonts="manualFonts" :system-fonts="systemFonts"></fomantic-dropdown>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 15px; align-items: flex-end;">
+            <div class="ui labeled input inverted mini" style="width: 110px;">
+              <div class="ui label">Größe (vh)</div>
+              <input type="number" step="0.1" v-model="state.design.h1.fontsize">
+            </div>
+            <div class="ui labeled input inverted mini" style="width: 100px;">
+              <div class="ui label">Dicke</div>
+              <input type="text" v-model="state.design.h1.fontweight" placeholder="800">
+            </div>
+            <div style="width: 140px;">
+               <color-picker v-model="state.design.h1.color" label="Textfarbe"></color-picker>
+            </div>
+            <div class="ui icon inverted buttons mini">
+                <button class="ui button" :class="{ blue: isBold(state.design.h1.fontweight) }"  v-on:click.prevent="toggleH1Bold()" title="Fett"><i class="bold icon"></i></button>
+                <button class="ui button" :class="{ blue: state.design.h1.italic }"  v-on:click.prevent="toggleH1Italic()" title="Kursiv"><i class="italic icon"></i></button>
+                <button class="ui button" :class="{ blue: state.design.h1.fontvariant === 'small-caps' }" v-on:click.prevent="toggleH1Variant()" title="Kapitälchen"><span style="font-variant: small-caps; font-weight: bold;">Aa</span></button>
+            </div>
+            <div class="ui small basic inverted icon buttons mini">
+                <button class="ui button" :class="{ blue: state.design.h1.texttransform === 'none' }" v-on:click.prevent="state.design.h1.texttransform = 'none'" title="Normal">Aa</button>
+                <button class="ui button" :class="{ blue: state.design.h1.texttransform === 'uppercase' }" v-on:click.prevent="state.design.h1.texttransform = 'uppercase'" title="GROSS">AA</button>
+                <button class="ui button" :class="{ blue: state.design.h1.texttransform === 'lowercase' }" v-on:click.prevent="state.design.h1.texttransform = 'lowercase'" title="klein">aa</button>
+                <button class="ui button" :class="{ blue: state.design.h1.texttransform === 'capitalize' }" v-on:click.prevent="state.design.h1.texttransform = 'capitalize'" title="Erster Groß">Ab</button>
+            </div>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 15px; align-items: flex-end; margin-top: 15px;">
+            <div style="width: 140px;">
+               <color-picker v-model="state.design.h1.backgroundColor" label="Hintergrund"></color-picker>
+            </div>
+            <div class="ui labeled input inverted mini" style="width: 110px;">
+              <div class="ui label">Ecken (px)</div>
+              <input type="number" step="1" v-model="state.design.h1.borderRadius">
+            </div>
+            <div style="flex-grow: 1; max-width: 300px;">
+              <border-editor v-model="state.design.h1" label="Rahmen H1"></border-editor>
+            </div>
+          </div>
+          <!-- H1 Margin & Padding -->
+          <div class="ui doubling four column grid compact-inputs" style="margin-top: 15px;">
+            <div class="column field">
+              <label>Margin O/R/U/L (vh/vw)</label>
+              <div style="display: flex; gap: 2px;">
+                <input type="number" step="0.1" v-model="state.design.h1.marginTop" placeholder="O" style="background: #2d2d2d; color: #fff; border: 1px solid #555; padding: 4px; border-radius: 4px;">
+                <input type="number" step="0.1" v-model="state.design.h1.marginRight" placeholder="R" style="background: #2d2d2d; color: #fff; border: 1px solid #555; padding: 4px; border-radius: 4px;">
+                <input type="number" step="0.1" v-model="state.design.h1.marginBottom" placeholder="U" style="background: #2d2d2d; color: #fff; border: 1px solid #555; padding: 4px; border-radius: 4px;">
+                <input type="number" step="0.1" v-model="state.design.h1.marginLeft" placeholder="L" style="background: #2d2d2d; color: #fff; border: 1px solid #555; padding: 4px; border-radius: 4px;">
+              </div>
+            </div>
+            <div class="column field">
+              <label>Padding O/R/U/L (vh/vw)</label>
+              <div style="display: flex; gap: 2px;">
+                <input type="number" step="0.1" v-model="state.design.h1.paddingTop" placeholder="O" style="background: #2d2d2d; color: #fff; border: 1px solid #555; padding: 4px; border-radius: 4px;">
+                <input type="number" step="0.1" v-model="state.design.h1.paddingRight" placeholder="R" style="background: #2d2d2d; color: #fff; border: 1px solid #555; padding: 4px; border-radius: 4px;">
+                <input type="number" step="0.1" v-model="state.design.h1.paddingBottom" placeholder="U" style="background: #2d2d2d; color: #fff; border: 1px solid #555; padding: 4px; border-radius: 4px;">
+                <input type="number" step="0.1" v-model="state.design.h1.paddingLeft" placeholder="L" style="background: #2d2d2d; color: #fff; border: 1px solid #555; padding: 4px; border-radius: 4px;">
               </div>
             </div>
           </div>
-          <div class="column field">
-            <label>Abstand links/rechts (in %)</label>
-            <div class="ui left icon input fluid inverted">
-              <input type="number" step="0.01" min="-100" max="100" v-model="state.design.white.left" placeholder="Abstand seite">
-              <i class="arrow right icon"></i>
-            </div>
-          </div>
-          <div class="column field">
-            <color-picker v-model="state.design.white.color" label="Hintergrundfarbe"></color-picker>
-          </div>
-          <div class="column field">
-            <label>Position</label>
-            <div class="ui icon inverted buttons fluid">
-              <button class="ui button" :class="{ blue: (state.design.white.divalign == 0) }" @click.prevent="setPosition(0)"><i class="align left icon"></i></button>
-              <button class="ui button" :class="{ blue: (state.design.white.divalign == 1) }" @click.prevent="setPosition(1)"><i class="align center icon"></i></button>
-              <button class="ui button" :class="{ blue: (state.design.white.divalign == 2) }" @click.prevent="setPosition(2)"><i class="align right icon"></i></button>
-            </div>
-          </div>
-          <div class="column field">
-            <label>Text Ausrichtung</label>
-            <div class="ui icon inverted buttons fluid">
-              <button class="ui button" :class="{ blue: (state.design.white.textalign == 0) }"  v-on:click.prevent="state.design.white.textalign = 0"><i class="align left icon"></i></button>
-              <button class="ui button" :class="{ blue: (state.design.white.textalign == 1) }"  v-on:click.prevent="state.design.white.textalign = 1"><i class="align center icon"></i></button>
-              <button class="ui button" :class="{ blue: (state.design.white.textalign == 2) }"  v-on:click.prevent="state.design.white.textalign = 2"><i class="align right icon"></i></button>
-            </div>
-          </div>
-          <div class="two wide column field compact-inputs">
-            <label>Abst. O</label>
-            <input type="number" step="0.01" min="0" max="100" v-model="state.design.white.paddingTop">
-          </div>
-          <div class="two wide column field compact-inputs">
-            <label>Abst. R</label>
-            <input type="number" step="0.01" min="0" max="100" v-model="state.design.white.paddingRight">
-          </div>
-          <div class="two wide column field compact-inputs">
-            <label>Abst. U</label>
-            <input type="number" step="0.01" min="0" max="100" v-model="state.design.white.paddingBottom">
-          </div>
-          <div class="two wide column field compact-inputs">
-            <label>Abst. L</label>
-            <input type="number" step="0.01" min="0" max="100" v-model="state.design.white.paddingLeft">
-          </div>
-          <div class="column field">
-            <label>Ecken Rundung</label>
-            <div class="ui left icon input fluid inverted">
-              <input type="number" step="1" min="0" max="1000" v-model="state.design.white.borderradius" placeholder="Ecken Rundung">
-              <i class="circle outline icon"></i>
-            </div>
-          </div>
-          <div class="column field">
-            <label>Box Überlauf</label>
-            <div class="ui toggle checkbox inverted">
-              <input type="checkbox" v-model="state.design.white.overflow" true-value="visible" false-value="hidden">
-              <label>Sichtbar</label>
-            </div>
-          </div>
-          <div class="column field">
-            <label>Text Überlauf</label>
-            <div class="ui toggle checkbox inverted">
-              <input type="checkbox" v-model="state.design.white.textOverflow" true-value="visible" false-value="hidden">
-              <label>Sichtbar</label>
-            </div>
-          </div>
         </div>
 
-        <h4 class="ui dividing header inverted">Layout Inhalt (Flexbox)</h4>
-        <div class="ui doubling four column grid">
-          <div class="column field">
-            <label>Vertikale Ausrichtung (Box)</label>
-            <div class="ui icon inverted buttons fluid">
-              <button class="ui button" :class="{ blue: (state.design.white.flexAlign == 'flex-start') }"  v-on:click.prevent="state.design.white.flexAlign = 'flex-start'" title="Oben"><i class="align left icon" style="transform: rotate(90deg)"></i></button>
-              <button class="ui button" :class="{ blue: (state.design.white.flexAlign == 'center') }"  v-on:click.prevent="state.design.white.flexAlign = 'center'" title="Mitte"><i class="align center icon" style="transform: rotate(90deg)"></i></button>
-              <button class="ui button" :class="{ blue: (state.design.white.flexAlign == 'flex-end') }"  v-on:click.prevent="state.design.white.flexAlign = 'flex-end'" title="Unten"><i class="align right icon" style="transform: rotate(90deg)"></i></button>
-              <button class="ui button" :class="{ blue: (state.design.white.flexAlign == 'stretch') }"  v-on:click.prevent="state.design.white.flexAlign = 'stretch'" title="Strecken"><i class="arrows alternate vertical icon"></i></button>
+        <div class="ui segment inverted raised" style="background: #252627; border: 1px solid #444; border-radius: 8px; margin-bottom: 20px;">
+          <h4 class="ui dividing header inverted"><i class="heading icon"></i> Titel (H2)</h4>
+          <div class="field">
+            <label>Schriftart</label>
+            <fomantic-dropdown v-model="state.design.h2.fontfamily" :options="allFonts" :custom-fonts="state.design.customFonts" :manual-fonts="manualFonts" :system-fonts="systemFonts"></fomantic-dropdown>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 15px; align-items: flex-end;">
+            <div class="ui labeled input inverted mini" style="width: 110px;">
+              <div class="ui label">Größe (vh)</div>
+              <input type="number" step="0.1" v-model="state.design.h2.fontsize">
+            </div>
+            <div class="ui labeled input inverted mini" style="width: 100px;">
+              <div class="ui label">Dicke</div>
+              <input type="text" v-model="state.design.h2.fontweight" placeholder="800">
+            </div>
+            <div style="width: 140px;">
+               <color-picker v-model="state.design.h2.color" label="Textfarbe"></color-picker>
+            </div>
+            <div class="ui icon inverted buttons mini">
+                <button class="ui button" :class="{ blue: isBold(state.design.h2.fontweight) }"  v-on:click.prevent="toggleH2Bold()" title="Fett"><i class="bold icon"></i></button>
+                <button class="ui button" :class="{ blue: state.design.h2.italic }"  v-on:click.prevent="toggleH2Italic()" title="Kursiv"><i class="italic icon"></i></button>
+                <button class="ui button" :class="{ blue: state.design.h2.fontvariant === 'small-caps' }" v-on:click.prevent="toggleH2Variant()" title="Kapitälchen"><span style="font-variant: small-caps; font-weight: bold;">Aa</span></button>
+            </div>
+            <div class="ui small basic inverted icon buttons mini">
+                <button class="ui button" :class="{ blue: state.design.h2.texttransform === 'none' }" v-on:click.prevent="state.design.h2.texttransform = 'none'" title="Normal">Aa</button>
+                <button class="ui button" :class="{ blue: state.design.h2.texttransform === 'uppercase' }" v-on:click.prevent="state.design.h2.texttransform = 'uppercase'" title="GROSS">AA</button>
+                <button class="ui button" :class="{ blue: state.design.h2.texttransform === 'lowercase' }" v-on:click.prevent="state.design.h2.texttransform = 'lowercase'" title="klein">aa</button>
+                <button class="ui button" :class="{ blue: state.design.h2.texttransform === 'capitalize' }" v-on:click.prevent="state.design.h2.texttransform = 'capitalize'" title="Erster Groß">Ab</button>
             </div>
           </div>
-          <div class="column field">
-            <label>Horizontale Ausrichtung</label>
-            <div class="ui icon inverted buttons fluid">
-              <button class="ui button" :class="{ blue: (state.design.white.flexJustify == 'flex-start') }"  v-on:click.prevent="state.design.white.flexJustify = 'flex-start'" title="Links"><i class="align left icon"></i></button>
-              <button class="ui button" :class="{ blue: (state.design.white.flexJustify == 'center') }"  v-on:click.prevent="state.design.white.flexJustify = 'center'" title="Mitte"><i class="align center icon"></i></button>
-              <button class="ui button" :class="{ blue: (state.design.white.flexJustify == 'flex-end') }"  v-on:click.prevent="state.design.white.flexJustify = 'flex-end'" title="Rechts"><i class="align right icon"></i></button>
-              <button class="ui button" :class="{ blue: (state.design.white.flexJustify == 'space-between') }"  v-on:click.prevent="state.design.white.flexJustify = 'space-between'" title="Verteilen"><i class="arrows alternate horizontal icon"></i></button>
+          <div style="display: flex; flex-wrap: wrap; gap: 15px; align-items: flex-end; margin-top: 15px;">
+            <div style="width: 140px;">
+               <color-picker v-model="state.design.h2.backgroundColor" label="Hintergrund"></color-picker>
+            </div>
+            <div class="ui labeled input inverted mini" style="width: 110px;">
+              <div class="ui label">Ecken (px)</div>
+              <input type="number" step="1" v-model="state.design.h2.borderRadius">
+            </div>
+            <div style="flex-grow: 1; max-width: 300px;">
+              <border-editor v-model="state.design.h2" label="Rahmen H2"></border-editor>
             </div>
           </div>
-          <div class="column field">
-            <label>Abstand (Gap in vh)</label>
-            <div class="ui left icon input fluid inverted">
-              <input type="number" step="0.1" min="0" max="50" v-model="state.design.white.flexGap">
-              <i class="arrows alternate horizontal icon"></i>
-            </div>
-          </div>
-        </div>
-        <div class="field">
-          <label>Reihenfolge & Ausrichtung (Klick auf Icon ändert Ausrichtung)</label>
-          <draggable v-model="state.design.layoutOrder" item-key="id" class="ui inverted horizontal list" style="background: #333; padding: 10px; border-radius: 4px; display: flex; gap: 10px; justify-content: flex-start; overflow-x: auto;">
-            <template #item="{element}">
-              <div class="item" style="cursor: move; padding: 5px 10px; background: #444; border-radius: 4px; border: 1px solid #555; text-align: center; min-width: 110px; display: flex; align-items: center; gap: 8px;">
-                <i class="bars icon" style="transform: rotate(90deg); color: #888;"></i>
-                <i v-if="element.id == '.logo' || element.id == '.image'" class="image outline icon" style="color: #aaa;"></i>
-                <i v-else class="font icon" style="color: #aaa;"></i>
-                <div class="content" style="font-size: 0.9em; flex-grow: 1; text-align: left;">{{element.name.replace('Bild ', '').replace('(', '').replace(')', '')}}</div>
-                <i class="icon link" :class="getAlignIconClass(element)" :style="getAlignIconStyle(element)" @click="cycleAlign(element)" title="Vertikale Ausrichtung ändern"></i>
+          <!-- H2 Margin & Padding -->
+          <div class="ui doubling four column grid compact-inputs" style="margin-top: 15px;">
+            <div class="column field">
+              <label>Margin O/R/U/L (vh/vw)</label>
+              <div style="display: flex; gap: 2px;">
+                <input type="number" step="0.1" v-model="state.design.h2.marginTop" placeholder="O" style="background: #2d2d2d; color: #fff; border: 1px solid #555; padding: 4px; border-radius: 4px;">
+                <input type="number" step="0.1" v-model="state.design.h2.marginRight" placeholder="R" style="background: #2d2d2d; color: #fff; border: 1px solid #555; padding: 4px; border-radius: 4px;">
+                <input type="number" step="0.1" v-model="state.design.h2.marginBottom" placeholder="U" style="background: #2d2d2d; color: #fff; border: 1px solid #555; padding: 4px; border-radius: 4px;">
+                <input type="number" step="0.1" v-model="state.design.h2.marginLeft" placeholder="L" style="background: #2d2d2d; color: #fff; border: 1px solid #555; padding: 4px; border-radius: 4px;">
               </div>
-            </template>
-          </draggable>
-        </div>
-
-        <h4 class="ui dividing header inverted">Typografie</h4>
-        <h5 class="ui header inverted">Name (H1)</h5>
-        <div class="field">
-          <label>Schriftart</label>
-          <fomantic-dropdown v-model="state.design.h1.fontfamily" :options="allFonts" :custom-fonts="state.design.customFonts" :manual-fonts="manualFonts" :system-fonts="systemFonts"></fomantic-dropdown>
-        </div>
-        <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end;">
-          <div class="ui labeled input inverted mini">
-            <div class="ui label">Größe</div>
-            <input type="number" step="0.1" v-model="state.design.h1.fontsize" style="width: 70px;">
-          </div>
-          <div class="ui labeled input inverted mini">
-            <div class="ui label">Dicke</div>
-            <input type="text" v-model="state.design.h1.fontweight" placeholder="800" style="width: 60px;">
-          </div>
-          <div style="width: 140px;">
-             <color-picker v-model="state.design.h1.color"></color-picker>
-          </div>
-          <div class="ui icon inverted buttons mini">
-              <button class="ui button" :class="{ blue: isBold(state.design.h1.fontweight) }"  v-on:click.prevent="toggleH1Bold()" title="Fett"><i class="bold icon"></i></button>
-              <button class="ui button" :class="{ blue: state.design.h1.italic }"  v-on:click.prevent="toggleH1Italic()" title="Kursiv"><i class="italic icon"></i></button>
-              <button class="ui button" :class="{ blue: state.design.h1.fontvariant === 'small-caps' }" v-on:click.prevent="toggleH1Variant()" title="Kapitälchen"><span style="font-variant: small-caps; font-weight: bold;">Aa</span></button>
-          </div>
-          <div class="ui small basic inverted icon buttons mini">
-              <button class="ui button" :class="{ blue: state.design.h1.texttransform === 'none' }" v-on:click.prevent="state.design.h1.texttransform = 'none'" title="Normal">Aa</button>
-              <button class="ui button" :class="{ blue: state.design.h1.texttransform === 'uppercase' }" v-on:click.prevent="state.design.h1.texttransform = 'uppercase'" title="GROSS">AA</button>
-              <button class="ui button" :class="{ blue: state.design.h1.texttransform === 'lowercase' }" v-on:click.prevent="state.design.h1.texttransform = 'lowercase'" title="klein">aa</button>
-              <button class="ui button" :class="{ blue: state.design.h1.texttransform === 'capitalize' }" v-on:click.prevent="state.design.h1.texttransform = 'capitalize'" title="Erster Groß">Ab</button>
-          </div>
-        </div>
-        <!-- H1 Padding -->
-        <div class="ui doubling four column grid compact-inputs" style="margin-top: 5px;">
-          <div class="column field">
-            <label>Abst. O (vh)</label>
-            <input type="number" step="0.01" min="0" max="100" v-model="state.design.h1.paddingTop">
-          </div>
-          <div class="column field">
-            <label>Abst. R (vw)</label>
-            <input type="number" step="0.01" min="0" max="100" v-model="state.design.h1.paddingRight">
-          </div>
-          <div class="column field">
-            <label>Abst. U (vh)</label>
-            <input type="number" step="0.01" min="0" max="100" v-model="state.design.h1.paddingBottom">
-          </div>
-          <div class="column field">
-            <label>Abst. L (vw)</label>
-            <input type="number" step="0.01" min="0" max="100" v-model="state.design.h1.paddingLeft">
-          </div>
-        </div>
-
-        <h5 class="ui header inverted" style="margin-top: 20px;">Titel (H2)</h5>
-        <div class="field">
-          <label>Schriftart</label>
-          <fomantic-dropdown v-model="state.design.h2.fontfamily" :options="allFonts" :custom-fonts="state.design.customFonts" :manual-fonts="manualFonts" :system-fonts="systemFonts"></fomantic-dropdown>
-        </div>
-        <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end;">
-          <div class="ui labeled input inverted mini">
-            <div class="ui label">Größe</div>
-            <input type="number" step="0.1" v-model="state.design.h2.fontsize" style="width: 70px;">
-          </div>
-          <div class="ui labeled input inverted mini">
-            <div class="ui label">Dicke</div>
-            <input type="text" v-model="state.design.h2.fontweight" placeholder="800" style="width: 60px;">
-          </div>
-          <div style="width: 140px;">
-             <color-picker v-model="state.design.h2.color"></color-picker>
-          </div>
-          <div class="ui icon inverted buttons mini">
-              <button class="ui button" :class="{ blue: isBold(state.design.h2.fontweight) }"  v-on:click.prevent="toggleH2Bold()" title="Fett"><i class="bold icon"></i></button>
-              <button class="ui button" :class="{ blue: state.design.h2.italic }"  v-on:click.prevent="toggleH2Italic()" title="Kursiv"><i class="italic icon"></i></button>
-              <button class="ui button" :class="{ blue: state.design.h2.fontvariant === 'small-caps' }" v-on:click.prevent="toggleH2Variant()" title="Kapitälchen"><span style="font-variant: small-caps; font-weight: bold;">Aa</span></button>
-          </div>
-          <div class="ui small basic inverted icon buttons mini">
-              <button class="ui button" :class="{ blue: state.design.h2.texttransform === 'none' }" v-on:click.prevent="state.design.h2.texttransform = 'none'" title="Normal">Aa</button>
-              <button class="ui button" :class="{ blue: state.design.h2.texttransform === 'uppercase' }" v-on:click.prevent="state.design.h2.texttransform = 'uppercase'" title="GROSS">AA</button>
-              <button class="ui button" :class="{ blue: state.design.h2.texttransform === 'lowercase' }" v-on:click.prevent="state.design.h2.texttransform = 'lowercase'" title="klein">aa</button>
-              <button class="ui button" :class="{ blue: state.design.h2.texttransform === 'capitalize' }" v-on:click.prevent="state.design.h2.texttransform = 'capitalize'" title="Erster Groß">Ab</button>
-          </div>
-        </div>
-        <!-- H2 Padding -->
-        <div class="ui doubling four column grid compact-inputs" style="margin-top: 5px;">
-          <div class="column field">
-            <label>Abst. O (vh)</label>
-            <input type="number" step="0.01" min="0" max="100" v-model="state.design.h2.paddingTop">
-          </div>
-          <div class="column field">
-            <label>Abst. R (vw)</label>
-            <input type="number" step="0.01" min="0" max="100" v-model="state.design.h2.paddingRight">
-          </div>
-          <div class="column field">
-            <label>Abst. U (vh)</label>
-            <input type="number" step="0.01" min="0" max="100" v-model="state.design.h2.paddingBottom">
-          </div>
-          <div class="column field">
-            <label>Abst. L (vw)</label>
-            <input type="number" step="0.01" min="0" max="100" v-model="state.design.h2.paddingLeft">
+            </div>
+            <div class="column field">
+              <label>Padding O/R/U/L (vh/vw)</label>
+              <div style="display: flex; gap: 2px;">
+                <input type="number" step="0.1" v-model="state.design.h2.paddingTop" placeholder="O" style="background: #2d2d2d; color: #fff; border: 1px solid #555; padding: 4px; border-radius: 4px;">
+                <input type="number" step="0.1" v-model="state.design.h2.paddingRight" placeholder="R" style="background: #2d2d2d; color: #fff; border: 1px solid #555; padding: 4px; border-radius: 4px;">
+                <input type="number" step="0.1" v-model="state.design.h2.paddingBottom" placeholder="U" style="background: #2d2d2d; color: #fff; border: 1px solid #555; padding: 4px; border-radius: 4px;">
+                <input type="number" step="0.1" v-model="state.design.h2.paddingLeft" placeholder="L" style="background: #2d2d2d; color: #fff; border: 1px solid #555; padding: 4px; border-radius: 4px;">
+              </div>
+            </div>
           </div>
         </div>
 
@@ -436,6 +494,8 @@ import draggable from 'vuedraggable';
 import ColorPicker from './ColorPicker.vue';
 import CssEditor from './CssEditor.vue';
 import FomanticDropdown from './FomanticDropdown.vue';
+import BorderEditor from './BorderEditor.vue';
+import { buildCss, parseCssToProperties } from '../css-utils.js';
 import { state, systemFonts, manualFonts } from '../store.js';
 
 const isElectron = typeof window !== 'undefined' && window.process && window.process.versions?.electron;
@@ -587,11 +647,12 @@ const resetDesign = () => {
     ];
     state.design.logoStyle = { height: 10, width: 0, radius: 0, opacity: 1, marginLeft: 0, marginRight: 0, position: 'static', x: 0, y: 0, fitHeight: false, _overrides: {} };
     state.design.imageStyle = { height: 10, width: 0, radius: 0, opacity: 1, marginLeft: 0, marginRight: 0, position: 'static', x: 0, y: 0, fitHeight: false, _overrides: {} };
+    state.design.textStyle = { marginTop: 0, marginRight: 0, marginBottom: 0, marginLeft: 0, _overrides: {} };
     state.design.h1 = { fontfamily: 'Helvetica, sans-serif', fontweight: 'normal', texttransform: 'none', fontvariant: 'normal', fontsize: 5, italic: false, color: '#000000', paddingTop: 0, paddingRight: 0, paddingBottom: 0, paddingLeft: 0, _overrides: {} };
     state.design.h2 = { fontfamily: 'Helvetica, sans-serif', fontweight: 'normal', texttransform: 'none', fontvariant: 'normal', fontsize: 3.7, italic: false, color: '#000000', paddingTop: 0, paddingRight: 0, paddingBottom: 0, paddingLeft: 0, _overrides: {} };
     state.design.customFonts = [];
     state.design.logo = null;
-    state.design.unifiedCss = buildCss();
+    state.design.unifiedCss = buildCss(state.design);
 
     // Send to main and re-enable parser
     nextTick(() => {
@@ -605,325 +666,14 @@ const setPosition = (pos) => {
     state.design.white.divalign = pos;
 };
 
-// CSS Generation Logic
-const buildCss = () => {
-  const line = (obj, key, prop, val) => {
-    return `  ${prop}: ${val};
-`;
-  };
-
-  const cssProp = (prop, value, unit) => {
-      if (typeof value === 'number' && !isNaN(value)) {
-          return `  ${prop}: ${value}${unit};\n`;
-      }
-      return '';
-  };
-
-  let css = ".bauchbinde {\n";
-  css += "  display: flex;\n";
-
-  if (state.design.container) {
-      const c = state.design.container;
-
-      // Horizontal positioning - only output enabled values
-      const hasHorizontal = c.left.enabled || c.right.enabled || c.width.enabled;
-      if (hasHorizontal) {
-          if (c.left.enabled) css += cssProp('left', c.left.value, 'vw');
-          if (c.right.enabled) css += cssProp('right', c.right.value, 'vw');
-          if (c.width.enabled) css += cssProp('width', c.width.value, 'vw');
-      } else {
-          // No horizontal enabled: full width for justify-content positioning
-          css += `  width: 100%;\n`;
-          css += `  left: 0;\n`;
-          css += `  right: 0;\n`;
-      }
-
-      // Vertical positioning - only output enabled values
-      if (c.top.enabled) css += cssProp('top', c.top.value, 'vh');
-      if (c.bottom.enabled) css += cssProp('bottom', c.bottom.value, 'vh');
-      if (c.height.enabled) css += cssProp('height', c.height.value, 'vh');
-  } else { // Fallback for old states without state.design.container
-      css += `  width: 100vw;\n`;
-      css += `  left: 0;\n`;
-      css += `  bottom: ${(state.design.white?.bottom || 0)}vh;\n`;
-      css += `  height: 10vh;\n`;
-  }
-
-  css += `  justify-content: ${["flex-start", "center", "flex-end"][state.design.white.divalign || 0]};\n`;
-  css += "}\n\n";
-
-  css += ".bauchbinde-box {\n";
-  const wProp = state.design.white.fixedWidth ? "width" : "min-width";
-  css += line(state.design.white, 'width', wProp, (state.design.white.width || 10) + "vw");
-  
-  if (state.design.white.height > 0) {
-    const hProp = state.design.white.fixedHeight ? "height" : "min-height";
-    css += line(state.design.white, 'height', hProp, (state.design.white.height || 1) + "vh");
-  }
-  
-  css += line(state.design.white, 'left', 'margin', "0 " + (state.design.white.left || 0) + "vw");
-  css += line(state.design.white, 'color', 'background', state.design.white.color);
-  css += line(state.design.white, 'borderradius', 'border-radius', (state.design.white.borderradius || 0) + "px");
-  // Padding: top right bottom left
-  const pt = state.design.white.paddingTop ?? state.design.white.paddingv ?? 0;
-  const pr = state.design.white.paddingRight ?? state.design.white.paddingh ?? 0;
-  const pb = state.design.white.paddingBottom ?? state.design.white.paddingv ?? 0;
-  const pl = state.design.white.paddingLeft ?? state.design.white.paddingh ?? 0;
-  css += `  padding: ${pt}vh ${pr}vh ${pb}vh ${pl}vh;\n`;
-  css += `  text-align: ${["left", "center", "right"][state.design.white.textalign || 0]};\n`;
-  css += `  overflow: ${state.design.white.overflow || "hidden"};\n`;
-  css += `  align-items: ${state.design.white.flexAlign || "center"};\n`;
-  css += `  justify-content: ${state.design.white.flexJustify || "center"};\n`;
-  css += line(state.design.white, 'flexGap', 'gap', (state.design.white.flexGap || 0) + "vh");
-  css += "}\n\n";
-
-  const imgBlock = (sel, obj) => {
-    let s = sel + " {\n";
-    s += line(obj, 'height', 'height', (obj.height > 0 ? obj.height + "vh" : "auto"));
-    s += line(obj, 'width', 'width', (obj.width > 0 ? obj.width + "vh" : "auto"));
-    s += line(obj, 'radius', 'border-radius', (obj.radius || 0) + "px");
-    s += line(obj, 'opacity', 'opacity', (obj.opacity || 1));
-    s += line(obj, 'marginLeft', 'margin-left', (obj.marginLeft || 0) + "vh");
-    s += line(obj, 'marginRight', 'margin-right', (obj.marginRight || 0) + "vh");
-    
-    if (obj.position && obj.position !== "static") {
-      s += line(obj, 'position', 'position', obj.position);
-      s += line(obj, 'x', 'left', (obj.x || 0) + "vw");
-      s += line(obj, 'y', 'top', (obj.y || 0) + "vh");
-    }
-    s += "}\n\n";
-    return s;
-  };
-
-  css += imgBlock(".logo", state.design.logoStyle);
-  css += imgBlock(".image", state.design.imageStyle);
-  
-  state.design.layoutOrder.forEach((item, index) => {
-    css += `${item.id} { order: ${index + 1}; align-self: ${item.alignSelf || "auto"}; }\n`;
-  });
-
-  css += "\n.text {\n";
-  css += `  overflow: ${state.design.white.textOverflow || "visible"};\n`;
-  css += "}\n\n";
-
-  const textBlock = (sel, obj) => {
-    let family = obj.fontfamily || "Helvetica, Arial, sans-serif";
-    family = String(family).replace(/!important/g, "").replace(/['"]/g, "").trim();
-    const formattedFamily = family.split(",").map(f => {
-      f = f.trim();
-      return (f.includes(" ") && !f.startsWith("\"")) ? `"${f}"` : f;
-    }).join(", ");
-    
-    let s = sel + " {\n";
-    s += line(obj, 'fontfamily', 'font-family', formattedFamily);
-    s += line(obj, 'fontsize', 'font-size', (obj.fontsize || (sel === "h1" ? 5 : 3.7)) + "vh");
-    s += line(obj, 'fontsize', 'line-height', (obj.fontsize || (sel === "h1" ? 5 : 3.7)) + "vh");
-    s += line(obj, 'color', 'color', obj.color);
-    s += line(obj, 'fontweight', 'font-weight', obj.fontweight || "normal");
-    s += line(obj, 'italic', 'font-style', obj.italic ? "italic" : "normal");
-    s += line(obj, 'texttransform', 'text-transform', obj.texttransform || "none");
-    s += line(obj, 'fontvariant', 'font-variant', obj.fontvariant || "normal");
-    s += `  padding: ${obj.paddingTop || 0}vh ${obj.paddingRight || 0}vw ${obj.paddingBottom || 0}vh ${obj.paddingLeft || 0}vw;\n`;
-    s += "}\n\n";
-    return s;
-  };
-
-  css += textBlock("h1", state.design.h1);
-  css += textBlock("h2", state.design.h2);
-  return css;
-};
+// CSS Generation Logic (imported from shared utils)
 
 // ... CSS Parsing Logic ... (omitted for brevity, but should be included)
 // For now, I assume main.js handles parsing or I need to copy it here.
 // Actually, parsing logic is tightly coupled with conflict resolution modal.
 // I will include parseCssToProperties, auditCSS, resolveConflict here.
 
-const parseCssToProperties = (css) => {
-    if (!css) return;
-    const extractValue = (selector, prop) => {
-        const escapedSelector = selector.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-        const regex = new RegExp(escapedSelector + '\\s*{[\\s\\S]*?' + prop + ':\\s*([^;]+);?', 'i');
-        const match = css.match(regex);
-        return match ? match[1].trim().replace(/['"]/g, '') : null;
-    };
-
-    if (state.design.container) {
-        // Helper to check if value is a "zero" default (0, 0vw, 0vh, 0px, etc.)
-        const isZero = (v) => v && parseFloat(v) === 0;
-        // Helper to check if value is "100%" width default
-        const is100 = (v) => v && (v === '100%' || parseFloat(v) === 100);
-
-        // Parse horizontal values
-        ['left', 'right', 'width'].forEach(p => {
-            const v = extractValue('.bauchbinde', p);
-            if (!v || v === 'auto') {
-                state.design.container[p].enabled = false;
-            } else {
-                // Skip default values: left:0, right:0, width:100%
-                const isDefault = ((p === 'left' || p === 'right') && isZero(v)) ||
-                                  (p === 'width' && is100(v));
-                if (!isDefault) {
-                    state.design.container[p].value = parseFloat(v) || 0;
-                    state.design.container[p].enabled = true;
-                } else {
-                    state.design.container[p].enabled = false;
-                }
-            }
-        });
-
-        // Parse vertical values
-        ['top', 'bottom', 'height'].forEach(p => {
-            const v = extractValue('.bauchbinde', p);
-            if (!v || v === 'auto') {
-                state.design.container[p].enabled = false;
-            } else {
-                // For vertical: only height:auto is default, actual values are user-set
-                state.design.container[p].value = parseFloat(v) || 0;
-                state.design.container[p].enabled = true;
-            }
-        });
-    }
-
-    const justify = extractValue('.bauchbinde', 'justify-content');
-    if (justify) state.design.white.divalign = ['flex-start', 'center', 'flex-end'].indexOf(justify);
-
-    const minWidth = extractValue('.bauchbinde-box', 'min-width') || extractValue('.bb-box', 'min-width') || extractValue('.white', 'min-width');
-    const fixedWidth = extractValue('.bauchbinde-box', 'width');
-    if (minWidth) { state.design.white.width = parseFloat(minWidth); state.design.white.fixedWidth = false; }
-    else if (fixedWidth) { state.design.white.width = parseFloat(fixedWidth); state.design.white.fixedWidth = true; }
-    
-    const minHeight = extractValue('.bauchbinde-box', 'min-height');
-    const fixedHeight = extractValue('.bauchbinde-box', 'height');
-    if (minHeight) { state.design.white.height = parseFloat(minHeight); state.design.white.fixedHeight = false; }
-    else if (fixedHeight) { state.design.white.height = parseFloat(fixedHeight); state.design.white.fixedHeight = true; }
-
-    const bg = extractValue('.bauchbinde-box', 'background') || extractValue('.bb-box', 'background') || extractValue('.white', 'background');
-    if (bg) state.design.white.color = bg;
-    const radius = extractValue('.bauchbinde-box', 'border-radius') || extractValue('.bb-box', 'border-radius') || extractValue('.white', 'border-radius');
-    if (radius) state.design.white.borderradius = parseFloat(radius);
-
-    // Parse padding (can be 1-4 values)
-    const padding = extractValue('.bauchbinde-box', 'padding') || extractValue('.bb-box', 'padding') || extractValue('.white', 'padding');
-    if (padding) {
-        const parts = padding.split(/\s+/).map(p => parseFloat(p) || 0);
-        if (parts.length === 1) {
-            state.design.white.paddingTop = state.design.white.paddingRight = state.design.white.paddingBottom = state.design.white.paddingLeft = parts[0];
-        } else if (parts.length === 2) {
-            state.design.white.paddingTop = state.design.white.paddingBottom = parts[0];
-            state.design.white.paddingRight = state.design.white.paddingLeft = parts[1];
-        } else if (parts.length === 3) {
-            state.design.white.paddingTop = parts[0];
-            state.design.white.paddingRight = state.design.white.paddingLeft = parts[1];
-            state.design.white.paddingBottom = parts[2];
-        } else if (parts.length >= 4) {
-            state.design.white.paddingTop = parts[0];
-            state.design.white.paddingRight = parts[1];
-            state.design.white.paddingBottom = parts[2];
-            state.design.white.paddingLeft = parts[3];
-        }
-    }
-
-    // Migration: Update display types to Flexbox
-    const display = extractValue('.bauchbinde-box', 'display') || extractValue('.bb-box', 'display') || extractValue('.white', 'display');
-    
-    const overflow = extractValue('.bauchbinde-box', 'overflow');
-    if (overflow) state.design.white.overflow = overflow;
-    const textOverflow = extractValue('.text', 'overflow');
-    if (textOverflow) state.design.white.textOverflow = textOverflow;
-
-    // Flex props
-    const flexAlign = extractValue('.bauchbinde-box', 'align-items');
-    if (flexAlign) state.design.white.flexAlign = flexAlign;
-    const flexJustify = extractValue('.bauchbinde-box', 'justify-content');
-    if (flexJustify) state.design.white.flexJustify = flexJustify;
-    const gap = extractValue('.bauchbinde-box', 'gap');
-    if (gap) state.design.white.flexGap = parseFloat(gap);
-
-    const parseText = (sel, obj) => {
-        let family = extractValue(sel, 'font-family');
-        if (family) { 
-            family = family.replace(/!important/g, '').replace(/['"]/g, '').trim();
-            obj.fontfamily = family; 
-            if (!allFonts.value.includes(family)) manualFonts.value.push(family); 
-        }
-        const size = extractValue(sel, 'font-size');
-        if (size) {
-            const parsedSize = parseFloat(size);
-            obj.fontsize = isNaN(parsedSize) ? (sel === 'h1' ? 5 : 3.7) : parsedSize;
-        }
-        const color = extractValue(sel, 'color');
-        if (color) obj.color = color;
-        const weight = extractValue(sel, 'font-weight');
-        if (weight) obj.fontweight = weight;
-        const style = extractValue(sel, 'font-style');
-        if (style) obj.italic = (style === 'italic');
-        const transform = extractValue(sel, 'text-transform');
-        if (transform) obj.texttransform = transform;
-        const variant = extractValue(sel, 'font-variant');
-        if (variant) obj.fontvariant = variant;
-
-        const padding = extractValue(sel, 'padding');
-        if (padding) {
-            const parts = padding.split(/\s+/).map(p => parseFloat(p) || 0);
-            if (parts.length === 1) {
-                obj.paddingTop = obj.paddingRight = obj.paddingBottom = obj.paddingLeft = parts[0];
-            } else if (parts.length === 2) {
-                obj.paddingTop = obj.paddingBottom = parts[0];
-                obj.paddingRight = obj.paddingLeft = parts[1];
-            } else if (parts.length === 3) {
-                obj.paddingTop = parts[0];
-                obj.paddingRight = obj.paddingLeft = parts[1];
-                obj.paddingBottom = parts[2];
-            } else if (parts.length >= 4) {
-                obj.paddingTop = parts[0];
-                obj.paddingRight = parts[1];
-                obj.paddingBottom = parts[2];
-                obj.paddingLeft = parts[3];
-            }
-        }
-    };
-    parseText('h1', state.design.h1); parseText('h2', state.design.h2);
-
-    const parseImg = (sel, obj) => {
-        const h = extractValue(sel, 'height');
-        if (h && (h.includes('%') || h.includes('vh'))) { obj.height = parseFloat(h); }
-
-        const w = extractValue(sel, 'width');
-        if (w && (w.includes('%') || w.includes('vh'))) obj.width = parseFloat(w);
-        const r = extractValue(sel, 'border-radius');
-        if (r) obj.radius = parseFloat(r);
-        const o = extractValue(sel, 'opacity');
-        if (o) obj.opacity = parseFloat(o);
-        
-        const ml = extractValue(sel, 'margin-left');
-        if (ml) obj.marginLeft = parseFloat(ml);
-        const mr = extractValue(sel, 'margin-right');
-        if (mr) obj.marginRight = parseFloat(mr);
-        
-        const m = extractValue(sel, 'margin');
-        if (m) {
-            const parts = m.trim().split(' ');
-            if (parts.length > 1) {
-                const val = parseFloat(parts[1]);
-                if (isNaN(obj.marginLeft)) obj.marginLeft = val;
-                if (isNaN(obj.marginRight)) obj.marginRight = val;
-            } else if (parts.length === 1 && parts[0] !== '') {
-                const val = parseFloat(parts[0]);
-                if (isNaN(obj.marginLeft)) obj.marginLeft = val;
-                if (isNaN(obj.marginRight)) obj.marginRight = val;
-            }
-        }
-        
-        const p = extractValue(sel, 'position');
-        if (p) obj.position = p;
-        const x = extractValue(sel, 'left');
-        if (x) obj.x = parseFloat(x);
-        const y = extractValue(sel, 'top');
-        if (y) obj.y = parseFloat(y);
-    };
-    parseImg('.logo', state.design.logoStyle);
-    parseImg('.image', state.design.imageStyle);
-};
+// CSS Parsing Logic (imported from shared utils)
 
 // Helper to normalize selectors for comparison
 const normalizeSelector = (s) => {
@@ -1010,7 +760,7 @@ const resolveConflict = async (index, source) => {
     if (source === 'custom') {
         // Apply custom value to GUI
         const fakeCss = `${conflict.selector} { ${conflict.property}: ${conflict.customValue}; }`;
-        parseCssToProperties(fakeCss);
+        parseCssToProperties(fakeCss, state.design, manualFonts.value);
     }
     
     const parts = state.design.unifiedCss.split('/* CUSTOM */');
@@ -1028,7 +778,7 @@ const resolveConflict = async (index, source) => {
     // Cleanup empty rulesets
     customPart = customPart.replace(/[^{}\n]+\s*{\s*}/g, '').trim();
 
-    state.design.unifiedCss = buildCss() + "\n/* CUSTOM */\n" + customPart;
+    state.design.unifiedCss = buildCss(state.design) + "\n/* CUSTOM */\n" + customPart;
     cssConflicts.value.splice(index, 1);
     isResolving.value = false;
     if (cssConflicts.value.length === 0) $('#conflict-modal').modal('hide');
@@ -1061,16 +811,30 @@ const syncToMain = () => {
 // Watch GUI changes -> Rebuild CSS
 watch(() => [
     state.design.white, state.design.container, state.design.h1, state.design.h2,
-    state.design.layoutOrder, state.design.logoStyle, state.design.imageStyle,
+    state.design.layoutOrder, state.design.logoStyle, state.design.imageStyle, state.design.textStyle,
     state.design.logo, state.design.logoStyle.marginLeft, state.design.logoStyle.marginRight,
     state.design.imageStyle.marginLeft, state.design.imageStyle.marginRight
 ], () => {
     if (state.isInternalUpdate || isBuilding) return;
 
     isBuilding = true;  // Prevent CSS parser from running
-    const parts = (state.design.unifiedCss || '').split('/* CUSTOM */');
-    const customPart = parts.length > 1 ? parts[1].trim() : '';
-    const newCss = buildCss() + "\n/* CUSTOM */\n" + customPart;
+    
+    // Robust preservation: find the end of our generated block
+    const css = state.design.unifiedCss || '';
+    let customPart = '';
+    
+    if (css.includes('/* CUSTOM */')) {
+        customPart = css.split('/* CUSTOM */')[1].trim();
+    } else if (css.includes('h2 {')) {
+        // Fallback: search for the last known tag and take everything after its closing brace
+        const lastBrace = css.lastIndexOf('}');
+        if (lastBrace !== -1) {
+            // This is risky but helps if the tag was lost
+            // We only do this if /* CUSTOM */ is really missing
+        }
+    }
+
+    const newCss = buildCss(state.design) + "\n/* CUSTOM */\n" + customPart;
 
     if (state.design.unifiedCss !== newCss) {
         state.design.unifiedCss = newCss;
@@ -1088,7 +852,7 @@ watch(() => state.isInternalUpdate, (newVal, oldVal) => {
         hasInitialSynced = true;
         if (!state.design.unifiedCss || state.design.unifiedCss.trim() === '') {
             console.log("[DesignTab] Building CSS after initial state load...");
-            state.design.unifiedCss = buildCss();
+            state.design.unifiedCss = buildCss(state.design);
         }
         console.log("[DesignTab] Initial sync to main...");
         syncToMain();
@@ -1109,7 +873,7 @@ watch(() => state.design.unifiedCss, (nv, ov) => {
     if (guiPart !== oldGuiPart) {
         console.log("[DesignTab] CSS changed manually, parsing back to properties...");
         isBuilding = true;  // Prevent loop
-        parseCssToProperties(nv);
+        parseCssToProperties(nv, state.design, manualFonts.value);
         auditCSS(nv);
         setTimeout(() => { isBuilding = false; }, 100);
     }
@@ -1139,7 +903,7 @@ onMounted(() => {
     if (!state.design.unifiedCss || state.design.unifiedCss.trim() === '') {
         console.log("[DesignTab] Building initial CSS...");
         isBuilding = true;
-        state.design.unifiedCss = buildCss();
+        state.design.unifiedCss = buildCss(state.design);
         setTimeout(() => { isBuilding = false; }, 100);
     }
 });

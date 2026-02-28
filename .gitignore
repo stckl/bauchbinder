@@ -60,6 +60,7 @@ debug.log
 macos_certificate.p12
 GEMINI.md
 CLAUDE.md
+_muster/
 
 # DeckLink SDK (not redistributable)
 sdk-download/*

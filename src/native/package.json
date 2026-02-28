@@ -1,6 +1,6 @@
 {
   "name": "decklink-output-native",
-  "version": "4.4.0",
+  "version": "4.5.0",
   "description": "Native DeckLink output addon for Bauchbinder",
   "main": "index.js",
   "private": true,

@@ -176,11 +176,11 @@ async function playLowerthird(item) {
 
         // Use appropriate selectors based on style type
         if (existing.useLocalStyle) {
-            existing.el.find('.custom-h1').text(item.name || '');
-            existing.el.find('.custom-h2').text(item.title || '');
+            existing.el.find('.custom-h1').html(item.name || '');
+            existing.el.find('.custom-h2').html(item.title || '');
         } else {
-            existing.el.find('h1').text(item.name || '');
-            existing.el.find('h2').text(item.title || '');
+            existing.el.find('h1').html(item.name || '');
+            existing.el.find('h2').html(item.title || '');
         }
         existing.showGlobalLogo = item.showGlobalLogo !== false;
 

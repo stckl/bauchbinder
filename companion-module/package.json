@@ -1,6 +1,6 @@
 {
 	"name": "companion-module-bauchbinder",
-	"version": "4.4.0",
+	"version": "4.5.0",
 	"main": "src/main.js",
 	"scripts": {
 		"format": "prettier -w .",

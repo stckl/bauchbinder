@@ -12,6 +12,7 @@ export const state = reactive({
             paddingTop: 2.6, paddingRight: 5, paddingBottom: 2.6, paddingLeft: 5, borderradius: 0, 
             divalign: 0, textalign: 0, overflow: 'hidden', textOverflow: 'visible',
             flexAlign: 'center', flexJustify: 'center', flexGap: 2, imageHeight: true, imageManualHeight: 10,
+            borderStyle: 'none', borderWidth: 0, borderColor: '#000000',
             _overrides: {} 
         },
         container: {
@@ -29,8 +30,9 @@ export const state = reactive({
         ],
         logoStyle: { height: 10, width: 0, radius: 0, opacity: 1, marginLeft: 0, marginRight: 0, position: 'static', x: 0, y: 0, fitHeight: false, _overrides: {} },
         imageStyle: { height: 10, width: 0, radius: 0, opacity: 1, marginLeft: 0, marginRight: 0, position: 'static', x: 0, y: 0, fitHeight: false, _overrides: {} },
-        h1: { fontfamily: 'Helvetica, sans-serif', fontweight: 'normal', texttransform: 'none', fontvariant: 'normal', fontsize: 5, italic: false, color: '#000000', paddingTop: 0, paddingRight: 0, paddingBottom: 0, paddingLeft: 0, _overrides: {} },
-        h2: { fontfamily: 'Helvetica, sans-serif', fontweight: 'normal', texttransform: 'none', fontvariant: 'normal', fontsize: 3.7, italic: false, color: '#000000', paddingTop: 0, paddingRight: 0, paddingBottom: 0, paddingLeft: 0, _overrides: {} },
+        textStyle: { marginTop: 0, marginRight: 0, marginBottom: 0, marginLeft: 0, borderStyle: 'none', borderWidth: 0, borderColor: '#000000', borderRadius: 0, _overrides: {} },
+        h1: { fontfamily: 'Helvetica, sans-serif', fontweight: 'normal', texttransform: 'none', fontvariant: 'normal', fontsize: 5, italic: false, color: '#000000', backgroundColor: 'transparent', borderRadius: 0, borderStyle: 'none', borderWidth: 0, borderColor: '#000000', marginTop: 0, marginRight: 0, marginBottom: 0, marginLeft: 0, paddingTop: 0, paddingRight: 0, paddingBottom: 0, paddingLeft: 0, _overrides: {} },
+        h2: { fontfamily: 'Helvetica, sans-serif', fontweight: 'normal', texttransform: 'none', fontvariant: 'normal', fontsize: 3.7, italic: false, color: '#000000', backgroundColor: 'transparent', borderRadius: 0, borderStyle: 'none', borderWidth: 0, borderColor: '#000000', marginTop: 0, marginRight: 0, marginBottom: 0, marginLeft: 0, paddingTop: 0, paddingRight: 0, paddingBottom: 0, paddingLeft: 0, _overrides: {} },
         unifiedCss: `.bauchbinde {
   display: flex;
   width: 100%;
