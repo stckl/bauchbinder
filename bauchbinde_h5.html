@@ -2,14 +2,18 @@
 <html>
 <head>
     <meta charset="UTF-8">
-    <title>bauchbinder - h5</title>
+    <title>Bauchbinder – Ausgabe</title>
     <link rel="stylesheet" href="/css/basic_h5.css">
 </head>
 <body class="h5">
     <div id="bauchbinde-container"></div>
     <script type="module">
         import { initEngine } from './src/renderer/playout-engine.js';
-        initEngine('h5');
+        // Mit ?preview=1 läuft die Seite als Vorschau der Oberfläche (zeigt nie das Live-Geschehen), sonst als Ausgabe
+        const mode = new URLSearchParams(window.location.search).has('preview') ? 'preview' : 'h5';
+        // unter /luma: dieselbe Ausgabe auf schwarzem Hintergrund (für den Luma-Key am Mischer)
+        if (/^\/luma\/?$/.test(window.location.pathname)) document.body.classList.add('luma');
+        initEngine(mode);
     </script>
 </body>
 </html>

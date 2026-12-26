@@ -13,17 +13,12 @@ export default defineConfig({
   ],
   build: {
     rollupOptions: {
-      external: ['font-list', 'electron'],
+      external: ['electron'],
       input: {
         main: resolve(__dirname, 'index.html'),
-        key: resolve(__dirname, 'bauchbinde_key.html'),
-        fill: resolve(__dirname, 'bauchbinde_fill.html'),
         h5: resolve(__dirname, 'bauchbinde_h5.html'),
       },
     },
-  },
-  optimizeDeps: {
-    exclude: ['font-list'],
   },
   server: {
     port: 3000,

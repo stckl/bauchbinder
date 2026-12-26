@@ -3,3 +3,8 @@
 .h5 {
     background: transparent !important;
 }
+
+/* /luma: Ausgabe auf Schwarz für den Luma-Key am Mischer */
+.h5.luma {
+    background: #000 !important;
+}

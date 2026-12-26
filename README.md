@@ -1,146 +1,87 @@
-# Bauchbinder
+# Bauchbinder Free
 
-**Bauchbinder** ist eine professionelle Electron-Anwendung zur Erstellung und Ausspielung von dynamischen Bauchbinden (Lower Thirds) für Live-Streams und Broadcasts.
-
-Die Anwendung bietet ein modernes Web-Interface zur Steuerung, unterstützt Key & Fill Ausgänge für SDI-Workflows sowie HTML5-Browser-Quellen für OBS, vMix oder ATEM Mini.
+**Bauchbinder Free** blendet Bauchbinden (Lower Thirds) in Live-Streams und Veranstaltungen ein – als Browser-Quelle für OBS und vMix oder auf Schwarz für den Luma-Key am Hardware-Mischer. Kostenlos, für macOS und Windows.
 
 ![Icon](assets/icons/128x128.png)
 
-## 🚀 Features
+## Was Bauchbinder Free kann
 
-*   **Cross-Platform:** Native Unterstützung für macOS (Apple Silicon & Intel) und Windows.
-*   **Dual-Output:** Separate Fenster für **Key** (Alpha) und **Fill** (Farbe) für professionelle Video-Mischer.
-*   **HTML5 Integration:** Einfache Einbindung als Browser-Source (z.B. in OBS).
-*   **Echtzeit-Steuerung:** Änderungen an Texten und Styles werden sofort per WebSocket übertragen.
-*   **Animation Engine:** Basiert auf `anime.js` mit anpassbaren Ein- und Ausblendungen.
-*   **REST API:** Fernsteuerung über HTTP-Requests (z.B. via Bitfocus Companion).
-*   **Globale Hotkeys:** Steuerung der Anwendung auch wenn sie im Hintergrund läuft.
-*   **Custom Styling:** Volle CSS-Kontrolle über das Aussehen der Bauchbinden.
-*   **DeckLink Support:** Professionelle Videoausgabe über Blackmagic Design Hardware.
-*   **Bitfocus Companion Modul:** Integration für Hardware-Controller zur Live-Produktion.
+- **Fertige Designs:** Vorlage wählen, Logo dazu – ein Design für alle Bauchbinden.
+- **Fertige Animationen** zum Ein- und Ausblenden.
+- **Liste mit Gruppen:** Namen und Titel eintragen, sortieren, in Gruppen ordnen.
+- **Direkt auf Sendung:** Klick auf eine Bauchbinde blendet sie ein, PANIC nimmt alles sofort weg.
+- **Automatisch ausblenden** nach einer festen Zeit – für alle oder je Bauchbinde.
+- **Testbild** zum Einrichten der Ausgänge.
+- **Projekte** als Datei speichern und öffnen; der letzte Stand bleibt beim Beenden erhalten.
+- **Fernsteuerung** über Bitfocus Companion und eine HTTP-Schnittstelle, dazu globale Tastenkürzel.
+- **Deutsch und Englisch.**
 
-## 📦 Technologie-Stack
+## Installation
 
-- **Sprache:** JavaScript
-- **Framework:** Electron, Vue.js 3
-- **Build-Tool:** Vite
-- **Paketmanager:** npm
-- **Styling:** CSS, Fomantic UI
-- **Animationen:** Anime.js
-- **Kommunikation:** Socket.IO, REST API
-- **Logging:** Winston
+Die neueste Version gibt es auf der [Releases-Seite](https://github.com/stckl/bauchbinder/releases).
 
-## 📥 Installation
+- **macOS (Apple Silicon):** `.dmg` öffnen und Bauchbinder Free in den Programme-Ordner ziehen.
+- **Windows:** die portable `.exe` starten – keine Installation nötig.
 
-Lade die neueste Version für dein Betriebssystem von der [Releases-Seite](https://github.com/mstoeckle/bauchbinder/releases) herunter.
+## Ausgabe
 
-*   **macOS:** Entpacke die `.zip` und verschiebe die App in den Programme-Ordner.
-*   **Windows:** Entpacke die `.zip` und starte die `.exe`.
+Bauchbinder Free startet einen lokalen Webserver auf Port `5001`.
 
-## 🎮 Verwendung
+| Adresse | Wofür |
+| :--- | :--- |
+| `http://127.0.0.1:5001` | Browser-Quelle für OBS oder vMix, durchsichtiger Hintergrund. Größe 1920 × 1080. |
+| `http://127.0.0.1:5001/luma` | Dieselbe Ausgabe auf Schwarz – im Browser im Vollbild auf dem Ausgang zum Mischer öffnen und dort per Luma-Key ausstanzen. |
 
-### 1. Ausspielwege
+Von einem anderen Rechner aus statt `127.0.0.1` die IP-Adresse des Bauchbinder-Rechners verwenden.
 
-Die Anwendung stellt einen lokalen Webserver auf Port `5001` bereit.
+## Fernsteuerung
 
-#### Option A: OBS / vMix (Browser Source)
-Füge eine neue Browser-Quelle hinzu und nutze folgende URL:
-`http://localhost:5001/bauchbinde_h5.html`
+### Bitfocus Companion
 
-Dies liefert eine transparente Version der Bauchbinde (ideal für Software-Mischer).
+Das Bauchbinder-Modul für [Bitfocus Companion](https://bitfocus.io/companion) (ab Version 4) gibt es als eigene Datei `bauchbinder-companion-….tgz` auf der [Releases-Seite](https://github.com/stckl/bauchbinder/releases) und im Ordner [`companion/`](companion/).
 
-#### Option B: Hardware Mischer (Key & Fill)
-Für Mischer wie Blackmagic ATEM, die getrennte Signale für Fill (Grafik) und Key (Maske) benötigen:
-1.  Starte die App.
-2.  Öffne über das Menü oder Buttons die Fenster **Key** und **Fill**.
-3.  Ziehe diese Fenster auf die entsprechenden HDMI/SDI-Ausgänge deiner Grafikkarte und schalte sie auf Vollbild.
+1. In Companion links „Modules“ wählen, „Import module package“ klicken und die `.tgz` laden.
+2. Unter „Connections“ das Modul „Bauchbinder“ hinzufügen: IP-Adresse `127.0.0.1` (oder die des Bauchbinder-Rechners), Port `5001`.
+3. Fertige Tasten gibt es unter „Presets“ → Bauchbinder.
 
-#### Option C: DeckLink Hardware-Ausgabe
-Für professionelle Videoausgabe über Blackmagic Design Hardware:
-1.  Stelle sicher, dass die DeckLink-Karten korrekt installiert sind.
-2.  Wähle im Hauptfenster den DeckLink-Modus aus.
-3.  Konfiguriere Key/Fill- oder External-Keyer-Modus je nach Setup.
+Die Tasten zeigen Name und Zustand (ON AIR, blendet aus, Standzeit) und zeichnen sich selbst.
 
-### 2. Steuerung
+### HTTP-Schnittstelle
 
-Im Hauptfenster können Texte bearbeitet, Designs angepasst und Animationen gewählt werden.
-
-**Globale Hotkeys:**
-*   `Strg + Alt + 1-9`: Zeigt die Bauchbinde mit der entsprechenden ID (1-9) aus der Liste.
-*   `Strg + Alt + 0`: Blendet die aktuelle Bauchbinde aus.
-
-### 3. REST API
-
-Die Anwendung kann über einfache HTTP-POST-Requests gesteuert werden (ideal für Elgato Stream Deck / Bitfocus Companion).
+Basis-Adresse: `http://127.0.0.1:5001/v1/`
 
 | Methode | Endpunkt | Beschreibung |
 | :--- | :--- | :--- |
-| `POST` | `/v1/show/:id` | Zeigt die Bauchbinde mit der ID (Index startet bei 1).<br>Beispiel: `http://localhost:5001/v1/show/1` |
-| `POST` | `/v1/hide` | Blendet die aktuelle Bauchbinde aus.<br>Beispiel: `http://localhost:5001/v1/hide` |
+| `GET` | `list` | Alle Bauchbinden mit Nummer, Kennung, Name, Titel und Gruppe, dazu was ON AIR ist |
+| `POST` | `show/X` | Bauchbinde Nummer X einblenden (ab 1) |
+| `POST` | `hide` | Ausblenden |
+| `POST` | `cut` | Alles sofort und ohne Animation wegnehmen |
 
-## 🧩 Bitfocus Companion Modul
+### Tastenkürzel
 
-Das integrierte Companion-Modul ermöglicht die Steuerung von Bauchbinder über Bitfocus Companion, eine Software zur Steuerung von Live-Produktionssystemen durch Hardware-Controller.
+| Kürzel (Windows / Mac) | Aktion |
+| :--- | :--- |
+| `Strg+Alt+1 … 9` / `Ctrl+Opt+1 … 9` | Bauchbinde mit dieser Nummer einblenden |
+| `Strg+Alt+0` / `Ctrl+Opt+0` | Ausblenden |
+| `Strg+Alt+Rücktaste` / `Ctrl+Opt+Rücktaste` | PANIC |
 
-### Funktionen:
-- **Konfiguration**: IP-Adresse und Port von Bauchbinder können konfiguriert werden
-- **Aktionen**:
-  - "Show Lower Third": Anzeigen einer Bauchbinde über Dropdown-Auswahl
-  - "Show Lower Third (by ID)": Anzeigen einer Bauchbinde über numerische ID
-  - "Hide Lower Third": Ausblenden der aktuellen Bauchbinde
-  - "Toggle Lower Third": Anzeigen, falls ausgeblendet, ausblenden falls sichtbar
-- **Feedbacks**:
-  - "Lower Third Active": Ändert Button-Stil wenn bestimmte Bauchbinde aktiv ist
-  - "Lower Third Inactive": Ändert Button-Stil wenn keine Bauchbinde aktiv ist
-- **Variablen**:
-  - `$(bauchbinder:active_id)`: ID der aktiven Bauchbinde
-  - `$(bauchbinder:active_name)`: Name der aktiven Bauchbinde
-  - `$(bauchbinder:active_title)`: Titel der aktiven Bauchbinde
-  - `$(bauchbinder:item_count)`: Anzahl verfügbarer Bauchbinden
-  - `$(bauchbinder:is_active)`: "true"/"false" je nach Aktivität
+Die Kürzel funktionieren auch, wenn die App im Hintergrund läuft.
 
-## 🔌 DeckLink Integration
+## Entwicklung
 
-Die DeckLink-SDK Integration ermöglicht professionelle Videoausgabe über Blackmagic Design Hardware mit folgenden Modi:
+Voraussetzung: [Node.js](https://nodejs.org) 20 oder neuer.
 
-- **Key/Fill Mode**: Separate Ausgabe für Key (Alphakanal) und Fill (Farbe) auf zwei verschiedenen Geräten
-- **External Keyer Mode**: Hardware-Keyer auf einem Gerät (z.B. UltraStudio HD Mini)
-- **Chromakey Mode**: Einzelnes Gerät mit eingefärbtem Hintergrund für Key-Effekt
-
-Die Integration verwendet GPU-beschleunigtes Rendering über Electron's Offscreen Rendering und bietet Frame-Synchronisation für präzise Ausgabe.
-
-## 🛠 Entwicklung
-
-Voraussetzungen: Node.js (v20 empfohlen).
-
-```bash
-# Repository klonen
-git clone https://github.com/mstoeckle/bauchbinder.git
+```sh
+git clone https://github.com/stckl/bauchbinder.git
 cd bauchbinder
-
-# Abhängigkeiten installieren
 npm install
-
-# Development Server starten (Vite + Electron)
-npm run dev:exe
+npm run dev:app      # Testversion starten
+npm run pack-macarm  # macOS-Paket bauen
+npm run pack-win     # Windows-Paket bauen
 ```
 
-### Build
+Technik: Electron, Vue 3, Vite, Socket.IO, anime.js.
 
-```bash
-npm run build    # Erstellt Produktionsbuild
-npm run pack-win # Erstellt Windows-Pakete
-npm run pack-macarm # Erstellt macOS ARM-Pakete
-```
+## Lizenz
 
-## 📁 Verzeichnisstruktur
-
-- `animations/`: Vorlagen für Animationen
-- `assets/`: Statische Ressourcen (Icons, etc.)
-- `companion-module/`: Bitfocus Companion-Modul
-- `src/`: Quellcode
-  - `decklink/`: DeckLink-Unterstützung
-  - `native/`: Native Module
-  - `renderer/`: Renderer-Code
-- `themes/`: Theme-Vorlagen
-- `public/`: Öffentliche Ressourcen
+MIT – siehe [LICENSE](LICENSE). Mit ❤️ von Simon & Stocke.

@@ -9,10 +9,10 @@ if (!version) {
 }
 
 // Helper to update a JSON file
-function updateJson(filePath, updater) {
+function updateJson(filePath, change) {
   if (fs.existsSync(filePath)) {
     const content = JSON.parse(fs.readFileSync(filePath, 'utf8'));
-    updater(content);
+    change(content);
     // Detect original indentation
     const original = fs.readFileSync(filePath, 'utf8');
     const indent = original.includes('\t') ? '\t' : 2;
@@ -60,7 +60,7 @@ const appVuePath = path.join(__dirname, 'src', 'renderer', 'App.vue');
 if (fs.existsSync(appVuePath)) {
   let appVue = fs.readFileSync(appVuePath, 'utf8');
   const currentYear = new Date().getFullYear();
-  const newCopyrightText = `${currentYear} - with ❤️ from mstockle.de`;
+  const newCopyrightText = `${currentYear} - with ❤️ from Simon &amp; Stocke`;
 
   // Regex to find the copyright div in App.vue
   appVue = appVue.replace(
