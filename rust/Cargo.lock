@@ -1981,7 +1981,7 @@ checksum = "e2db585e1d738fc771bf08a151420d3ed193d9d895a36df7f6f8a9456b911ddc"
 [[package]]
 name = "kuh-output"
 version = "0.1.0"
-source = "git+https://github.com/stckl/kuhplay?rev=ae2aa9ec3a410d15eaf9112634da3374a3c55760#ae2aa9ec3a410d15eaf9112634da3374a3c55760"
+source = "git+https://github.com/stckl/kuhplay?rev=9dcbbc9f845ffb6d9544aac0fe75d7d87a23e27b#9dcbbc9f845ffb6d9544aac0fe75d7d87a23e27b"
 dependencies = [
  "base64 0.22.1",
  "cc",

@@ -191,8 +191,15 @@ fn run_output(args: &[String]) {
         fail("CEF-Renderer nicht gefunden. In kuhplay: cargo build --release --features cef && target/release/kuhplay-cef-bundle – oder BB_CEF_BIN setzen.");
     };
     eprintln!("[renderer] {}", cef.display());
+    // Takt gibt die Ausgabe vor (Monitor-VSync); BB_OUTPUT_PACING=off = eigene Uhr des Renderers (zum Vergleich)
+    let external = std::env::var("BB_OUTPUT_PACING").map_or(true, |v| v != "off");
+    let timing = renderer::RenderTiming {
+        external_begin_frame: external,
+        // Obergrenze knapp über 60: ein Anstoß im Takt kommt immer durch, der zweite (halber Bildabstand) nie
+        frame_rate: external.then_some(renderer::FRAME_CAP_60),
+    };
     let renderer =
-        renderer::Renderer::start(&cef, source, width, height).expect("Renderer starten");
+        renderer::Renderer::start_with(&cef, source, width, height, timing).expect("Renderer starten");
     {
         let tx = renderer.sender();
         std::thread::spawn(move || {

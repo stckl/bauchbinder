@@ -26,6 +26,19 @@ pub enum Command {
     PushJson(serde_json::Value),
     /// neue Bildgröße (z. B. anderes Seitenverhältnis), ohne die Seite neu zu laden
     Resize(u32, u32),
+    /// ein Bild zeichnen (nur im Takt von außen, siehe [`Renderer::start_with`])
+    BeginFrame,
+}
+
+pub use kuh_output::webview_backend::RenderTiming;
+
+/// Obergrenze der Bildrate im Takt von außen für 60 fps: knapp darüber, damit ein Anstoß genau im Takt nie an
+/// der Grenze scheitert (16,67 ms Abstand), ein zweiter nach einem halben Bildabstand aber immer
+pub const FRAME_CAP_60: u32 = 62;
+
+/// Obergrenze für eine Ausgabe mit `fps` Bildern je Sekunde (Takt von außen), siehe [`FRAME_CAP_60`]
+pub fn frame_cap(fps: f64) -> u32 {
+    (fps * 1.03).ceil().clamp(1.0, 240.0) as u32
 }
 
 pub struct Renderer {
@@ -37,6 +50,8 @@ pub struct Renderer {
     messages: Arc<Mutex<std::collections::VecDeque<String>>>,
     /// alle Bilder der Reihe nach (nur nach [`Renderer::keep_all`]), für eine Ausgabe im festen Takt
     queue: Arc<Mutex<Option<std::collections::VecDeque<Arc<Frame>>>>>,
+    /// zeichnet nur auf [`Command::BeginFrame`]
+    external: bool,
 }
 
 /// so viele Bilder hält die Warteschlange höchstens (holt niemand ab, fallen die ältesten weg)
@@ -50,7 +65,19 @@ impl Renderer {
         width: u32,
         height: u32,
     ) -> std::io::Result<Self> {
-        let mut inst = WebviewInstance::spawn(binary, uuid::Uuid::new_v4(), source)?;
+        Self::start_with(binary, source, width, height, RenderTiming::default())
+    }
+
+    /// Wie [`Renderer::start`], mit eigenem Takt. Mit `external_begin_frame` zeichnet die Seite genau ein
+    /// Bild je [`Command::BeginFrame`] – die Ausgabe gibt den Takt vor.
+    pub fn start_with(
+        binary: &Path,
+        source: PageSource,
+        width: u32,
+        height: u32,
+        timing: RenderTiming,
+    ) -> std::io::Result<Self> {
+        let mut inst = WebviewInstance::spawn_with(binary, uuid::Uuid::new_v4(), source, timing)?;
         // Zielgröße setzen: ab jetzt liefert der Renderer jedes Bild in dieser Größe über Shared Memory.
         inst.request_snapshot(width, height)?;
         let latest: Arc<Mutex<Option<Arc<Frame>>>> = Arc::new(Mutex::new(None));
@@ -69,7 +96,19 @@ impl Renderer {
                 .name("bb-renderer".into())
                 .spawn(move || {
                     let mut seq = 0u64;
+                    // Takt von außen: zweiter Anstoß nach einem halben Bildabstand. Chromium verwirft einen Anstoß,
+                    // solange das vorige Bild noch in Arbeit ist; die Obergrenze der Bildrate verhindert, dass der
+                    // zweite ein zusätzliches Bild zeichnet. (Nicht beim Eintreffen eines Bildes abbrechen – das
+                    // kann noch vom vorigen Anstoß stammen.)
+                    let half = Duration::from_secs_f64(0.5 / timing.frame_rate.unwrap_or(60) as f64 * 1.03);
+                    let mut retry_at: Option<std::time::Instant> = None;
                     loop {
+                        if retry_at.is_some_and(|t| std::time::Instant::now() >= t) {
+                            retry_at = None;
+                            if let Err(e) = inst.begin_frame() {
+                                eprintln!("[renderer] Befehl: {e}");
+                            }
+                        }
                         loop {
                             let cmd = match rx.try_recv() {
                                 Ok(c) => c,
@@ -81,6 +120,10 @@ impl Renderer {
                                 Command::Eval(js) => inst.eval_js(&js),
                                 Command::PushJson(v) => inst.push_json(&v),
                                 Command::Resize(w, h) => inst.request_snapshot(w, h),
+                                Command::BeginFrame => {
+                                    retry_at = Some(std::time::Instant::now() + half);
+                                    inst.begin_frame()
+                                }
                             };
                             if let Err(e) = r {
                                 eprintln!("[renderer] Befehl: {e}");
@@ -141,7 +184,13 @@ impl Renderer {
             loaded,
             messages,
             queue,
+            external: timing.external_begin_frame,
         })
+    }
+
+    /// zeichnet nur, wenn die Ausgabe es anstößt
+    pub fn is_external(&self) -> bool {
+        self.external
     }
 
     /// Ab jetzt jedes Bild aufheben (nicht nur das neueste); abholen mit [`Renderer::take_frames`].

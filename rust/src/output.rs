@@ -6,10 +6,11 @@
 //!   kein Fenster rechnet selbst, keine Seite, kein CSS, kein JavaScript je Fenster.
 //! * Alle Fenster holen erst ihr Zielbild, dann wird alles mit einem Submit gezeichnet und alle werden
 //!   direkt hintereinander präsentiert. Jedes Fenster zeigt in jedem Takt dieselbe Bildnummer.
-//! * Fester Takt: Der Renderer liefert nach eigener Uhr (60 fps), der Monitor holt im eigenen Takt ab. Ist die
-//!   Wiederholrate ein Vielfaches von 60 (60/120/240 Hz), steht jedes Bild gleich lange (bei 120 Hz genau 2 Takte);
-//!   ein Bild wartet dafür höchstens einen Bildabstand. Sonst (z. B. 50 Hz) gilt das jeweils neueste Bild.
-//!   Abschalten zum Vergleich: BB_OUTPUT_PACING=off.
+//! * Takt des Monitors: Die Seite zeichnet nicht nach eigener Uhr, sondern genau dann, wenn die Ausgabe es
+//!   anstößt (Renderer mit Takt von außen) – alle `pace` Bildwiederholungen ein Bild, so nah an 60 fps wie
+//!   möglich (120 Hz: jedes 2., 60 Hz/50 Hz: jedes). Jedes Bild steht gleich lange, keine Drift zwischen zwei
+//!   Uhren. Ein Bild wartet höchstens einen Bildabstand.
+//!   Zum Vergleich mit der eigenen Uhr des Renderers (immer das neueste Bild): BB_OUTPUT_PACING=off.
 
 use std::collections::HashMap;
 use std::sync::Arc;
@@ -127,6 +128,8 @@ pub struct App {
     uploaded_seq: u64,
     /// Takte je Bild im festen Takt (0 = immer das neueste Bild)
     pace: u32,
+    /// Takte bis zum nächsten Anstoß an den Renderer (Takt von außen)
+    begin_in: u32,
     hold: u32,
     pending: std::collections::VecDeque<Arc<crate::renderer::Frame>>,
     // Statistik
@@ -148,6 +151,7 @@ impl App {
             ids: HashMap::new(),
             uploaded_seq: 0,
             pace: 0,
+            begin_in: 0,
             hold: 0,
             pending: Default::default(),
             ticks: 0,
@@ -421,15 +425,16 @@ impl App {
                 config.height,
                 format
             );
-            // fester Takt nach der Wiederholrate des ersten Ausgangs
-            if self.wins.is_empty() && std::env::var("BB_OUTPUT_PACING").map_or(true, |v| v != "off") {
+            // Takt nach der Wiederholrate des ersten Ausgangs
+            if self.wins.is_empty() && self.renderer.is_external() {
                 let hz = window.current_monitor().and_then(|m| m.refresh_rate_millihertz()).unwrap_or(0) as f64 / 1000.0;
-                let pace = (hz / 60.0).round();
-                if pace >= 1.0 && (hz - pace * 60.0).abs() < 1.0 {
-                    self.pace = pace as u32;
-                    self.renderer.keep_all();
-                    eprintln!("[ausgabe] fester Takt: jedes Bild {} × bei {hz:.2} Hz", self.pace);
-                }
+                self.pace = ((hz / 60.0).round() as u32).max(1);
+                self.renderer.keep_all();
+                eprintln!(
+                    "[ausgabe] Takt des Monitors: {hz:.2} Hz, ein Bild je {} Bildwiederholung(en) = {:.2} fps",
+                    self.pace,
+                    hz / self.pace as f64
+                );
             }
             self.ids.insert(window.id(), self.wins.len());
             self.wins.push(Win {
@@ -532,6 +537,12 @@ impl App {
         if self.pace == 0 {
             return self.renderer.latest().filter(|f| f.seq != self.uploaded_seq);
         }
+        // nächstes Bild anstoßen; es kommt bis zum übernächsten Wechsel an
+        if self.begin_in == 0 {
+            self.renderer.send(crate::renderer::Command::BeginFrame);
+            self.begin_in = self.pace;
+        }
+        self.begin_in -= 1;
         self.pending.extend(self.renderer.take_frames());
         self.hold = self.hold.saturating_add(1);
         if self.hold < self.pace && self.uploaded_seq != 0 {

@@ -8,7 +8,7 @@ publish = false
 
 [dependencies]
 # HTML-Renderer aus der Crate kuh-output (kuhplay-Repo, crates/kuh-output)
-kuh-output = { git = "https://github.com/stckl/kuhplay", rev = "ae2aa9ec3a410d15eaf9112634da3374a3c55760" }
+kuh-output = { git = "https://github.com/stckl/kuhplay", rev = "9dcbbc9f845ffb6d9544aac0fe75d7d87a23e27b" }
 # Monitor-Ausgänge: Fenster + GPU
 winit = "0.30"
 wgpu = "23"
