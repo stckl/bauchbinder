@@ -526,6 +526,7 @@ function updateCSS(data) {
     if (!data) return;
     console.log("[ENGINE] updateCSS - Logo:", !!data.logo, "CSS-Len:", data.unifiedCss?.length);
     currentDesign = data;
+    queueMicrotask(flushPendingStatus);   // nach dem Einsetzen der Gestaltung unten
     
     let fontCss = '';
 
@@ -647,11 +648,28 @@ function updateJS(data) {
     if (!data) return;
     console.log("[ENGINE] updateJS - hide duration:", data.hide?.[0]?.duration, "show duration:", data.show?.[0]?.duration);
     currentAnimation = data;
+    animationLoaded = true;
+    flushPendingStatus();
+}
+
+// Stand, der vor Gestaltung und Animation kam (Ausgang startet, während schon eine Bauchbinde läuft)
+let pendingStatus = null;
+let animationLoaded = false;
+function flushPendingStatus() {
+    if (!pendingStatus || !currentDesign || !animationLoaded) return;
+    const s = pendingStatus;
+    pendingStatus = null;
+    handleStatusUpdate(s);
 }
 
 function handleStatusUpdate(arg) {
     // Only used for initial state sync, not for live updates
     // Live updates come via show-lowerthird/hide-lowerthird events
+    if (arg && arg.activeItem && (!currentDesign || !animationLoaded)) {
+        pendingStatus = arg;   // erst zeigen, wenn Gestaltung und Animation da sind
+        return;
+    }
+    if (arg && arg.activeId === null) pendingStatus = null;
     if (arg && arg.activeItem) {
         // Only play if not already showing this item
         const existing = activeLowerthirds.find(lt => lt.key === keyOf(arg.activeItem));

@@ -313,3 +313,19 @@ mod tests {
         assert!(super::tr(false, "Ausblenden") == "Ausblenden");
     }
 }
+
+// ------------------------------------------------------------------ Programmsymbol
+
+/// Programmsymbol (Dock, Taskleiste, Fenster) – sonst zeigt eframe sein eigenes
+pub fn app_icon() -> std::sync::Arc<egui::IconData> {
+    static ICON: std::sync::OnceLock<std::sync::Arc<egui::IconData>> = std::sync::OnceLock::new();
+    ICON.get_or_init(|| {
+        let img = image::load_from_memory(crate::APP_ICON_PNG)
+            .map(|i| i.to_rgba8());
+        std::sync::Arc::new(match img {
+            Ok(i) => egui::IconData { width: i.width(), height: i.height(), rgba: i.into_raw() },
+            Err(_) => egui::IconData::default(),
+        })
+    })
+    .clone()
+}

@@ -9,6 +9,11 @@
 //! Monitor-Ausgänge laufen als eigener Prozess (vom Hauptprogramm gestartet, siehe gui/monitor_out.rs):
 //! eigenes Fenster-System, eigener Renderer – die Oberfläche stört die Ausgabe nicht und umgekehrt.
 
+
+/// Programmsymbol (Fenster, Dock, Taskleiste)
+pub const APP_ICON_PNG: &[u8] = include_bytes!("../assets/icon.png");
+#[cfg(target_os = "macos")]
+mod macos;
 mod core;
 mod gui;
 mod output;
@@ -67,6 +72,8 @@ fn main() {
     // Port zuerst belegen: läuft schon eine Instanz, gibt es eine klare Meldung statt eines halben Starts
     let listener = match server::bind(port) {
         Ok(l) => l,
+        // läuft Bauchbinder schon: die Datei dort öffnen
+        Err(_) if file.as_ref().is_some_and(|f| hand_over(port, f)) => return,
         Err(msg) => {
             eprintln!("[Server] {msg}");
             if !has("--headless") {
@@ -106,6 +113,27 @@ fn main() {
     let _guard = rt.enter();
     gui::run(core.clone(), port, file);
     core.save_now();
+}
+
+/// Projektdatei an eine laufende Instanz geben (POST /app/open). true = sie hat sie angenommen.
+fn hand_over(port: u16, file: &std::path::Path) -> bool {
+    use std::io::{Read, Write};
+    let path = std::fs::canonicalize(file).unwrap_or_else(|_| file.to_path_buf());
+    let body = path.display().to_string();
+    let Ok(mut s) = std::net::TcpStream::connect(("127.0.0.1", port)) else {
+        return false;
+    };
+    let _ = s.set_read_timeout(Some(std::time::Duration::from_secs(5)));
+    let req = format!(
+        "POST /app/open HTTP/1.1\r\nHost: 127.0.0.1\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{body}",
+        body.len()
+    );
+    if s.write_all(req.as_bytes()).is_err() {
+        return false;
+    }
+    let mut answer = String::new();
+    let _ = s.read_to_string(&mut answer);
+    answer.starts_with("HTTP/1.1 204")
 }
 
 /// Ausgabe-Prozess: Seite im eingebauten Renderer, Bild auf Monitor-Ausgänge.

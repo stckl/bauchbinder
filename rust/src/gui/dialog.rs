@@ -97,6 +97,7 @@ impl Dialog {
         });
 
         let mut builder = ViewportBuilder::default()
+            .with_icon(super::assets::app_icon())
             .with_title(&self.title)
             .with_inner_size(size)
             .with_position(pos)

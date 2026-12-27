@@ -6,6 +6,10 @@
 //!   kein Fenster rechnet selbst, keine Seite, kein CSS, kein JavaScript je Fenster.
 //! * Alle Fenster holen erst ihr Zielbild, dann wird alles mit einem Submit gezeichnet und alle werden
 //!   direkt hintereinander präsentiert. Jedes Fenster zeigt in jedem Takt dieselbe Bildnummer.
+//! * Fester Takt: Der Renderer liefert nach eigener Uhr (60 fps), der Monitor holt im eigenen Takt ab. Ist die
+//!   Wiederholrate ein Vielfaches von 60 (60/120/240 Hz), steht jedes Bild gleich lange (bei 120 Hz genau 2 Takte);
+//!   ein Bild wartet dafür höchstens einen Bildabstand. Sonst (z. B. 50 Hz) gilt das jeweils neueste Bild.
+//!   Abschalten zum Vergleich: BB_OUTPUT_PACING=off.
 
 use std::collections::HashMap;
 use std::sync::Arc;
@@ -121,6 +125,10 @@ pub struct App {
     wins: Vec<Win>,
     ids: HashMap<WindowId, usize>,
     uploaded_seq: u64,
+    /// Takte je Bild im festen Takt (0 = immer das neueste Bild)
+    pace: u32,
+    hold: u32,
+    pending: std::collections::VecDeque<Arc<crate::renderer::Frame>>,
     // Statistik
     ticks: u64,
     repeats: u64,
@@ -139,6 +147,9 @@ impl App {
             wins: Vec::new(),
             ids: HashMap::new(),
             uploaded_seq: 0,
+            pace: 0,
+            hold: 0,
+            pending: Default::default(),
             ticks: 0,
             repeats: 0,
             skipped: 0,
@@ -298,7 +309,7 @@ impl App {
                 Some(t) => format!("{} · {t}", spec.kind.title()),
                 None => spec.kind.title().to_string(),
             };
-            let mut attrs = Window::default_attributes().with_title(title);
+            let mut attrs = Window::default_attributes().with_title(title).with_window_icon(window_icon());
             let by_name = spec.monitor_name.as_ref().and_then(|n| {
                 monitors
                     .iter()
@@ -350,8 +361,10 @@ impl App {
                 .find(|f| !f.is_srgb())
                 .unwrap_or(adapter_caps.formats[0]);
             let size = window.inner_size();
+            #[allow(unused_mut)]
+            let mut usage = wgpu::TextureUsages::RENDER_ATTACHMENT;
             let config = wgpu::SurfaceConfiguration {
-                usage: wgpu::TextureUsages::RENDER_ATTACHMENT,
+                usage,
                 format,
                 width: size.width.max(1),
                 height: size.height.max(1),
@@ -408,6 +421,16 @@ impl App {
                 config.height,
                 format
             );
+            // fester Takt nach der Wiederholrate des ersten Ausgangs
+            if self.wins.is_empty() && std::env::var("BB_OUTPUT_PACING").map_or(true, |v| v != "off") {
+                let hz = window.current_monitor().and_then(|m| m.refresh_rate_millihertz()).unwrap_or(0) as f64 / 1000.0;
+                let pace = (hz / 60.0).round();
+                if pace >= 1.0 && (hz - pace * 60.0).abs() < 1.0 {
+                    self.pace = pace as u32;
+                    self.renderer.keep_all();
+                    eprintln!("[ausgabe] fester Takt: jedes Bild {} × bei {hz:.2} Hz", self.pace);
+                }
+            }
             self.ids.insert(window.id(), self.wins.len());
             self.wins.push(Win {
                 spec,
@@ -422,9 +445,13 @@ impl App {
 
     /// Ein Takt: ein Bild holen, einmal hochladen, alle Ausgänge daraus zeichnen und gemeinsam präsentieren.
     fn tick(&mut self) {
+        if self.gpu.is_none() {
+            return;
+        }
+        let next = self.next_frame();
         let Some(gpu) = self.gpu.as_ref() else { return };
-        if let Some(frame) = self.renderer.latest() {
-            if frame.seq != self.uploaded_seq {
+        match next {
+            Some(frame) => {
                 if frame.width == self.cfg.width && frame.height == self.cfg.height {
                     if self.uploaded_seq != 0 && frame.seq > self.uploaded_seq + 1 {
                         self.skipped += frame.seq - self.uploaded_seq - 1;
@@ -450,9 +477,8 @@ impl App {
                     );
                     self.uploaded_seq = frame.seq;
                 }
-            } else {
-                self.repeats += 1;
             }
+            None => self.repeats += 1,
         }
         // 1. alle Zielbilder holen
         let mut targets = Vec::with_capacity(self.wins.len());
@@ -501,6 +527,25 @@ impl App {
         self.report();
     }
 
+    /// Bild für diesen Takt: None = das bisherige bleibt stehen
+    fn next_frame(&mut self) -> Option<Arc<crate::renderer::Frame>> {
+        if self.pace == 0 {
+            return self.renderer.latest().filter(|f| f.seq != self.uploaded_seq);
+        }
+        self.pending.extend(self.renderer.take_frames());
+        self.hold = self.hold.saturating_add(1);
+        if self.hold < self.pace && self.uploaded_seq != 0 {
+            return None;
+        }
+        let mut f = self.pending.pop_front()?;
+        // höchstens ein Bild wartet – sonst wächst die Verzögerung (ältere fallen weg)
+        while self.pending.len() > 1 {
+            f = self.pending.pop_front()?;
+        }
+        self.hold = 0;
+        Some(f)
+    }
+
     fn report(&mut self) {
         let dt = self.last_report.elapsed();
         if dt < Duration::from_secs(2) {
@@ -529,6 +574,8 @@ impl App {
 impl ApplicationHandler for App {
     fn resumed(&mut self, el: &ActiveEventLoop) {
         if self.wins.is_empty() {
+            #[cfg(target_os = "macos")]
+            crate::macos::set_dock_icon();
             self.open_windows(el);
         }
         el.set_control_flow(ControlFlow::Poll);
@@ -583,4 +630,11 @@ pub fn list_monitors() {
     }
     let el = winit::event_loop::EventLoop::new().expect("Event-Loop");
     let _ = el.run_app(&mut L);
+}
+
+/// Programmsymbol für die Ausgabe-Fenster (Windows/Linux; macOS nimmt das Symbol des Programms)
+fn window_icon() -> Option<winit::window::Icon> {
+    let i = image::load_from_memory(crate::APP_ICON_PNG).ok()?.resize(64, 64, image::imageops::FilterType::Lanczos3).to_rgba8();
+    let (w, h) = (i.width(), i.height());
+    winit::window::Icon::from_rgba(i.into_raw(), w, h).ok()
 }

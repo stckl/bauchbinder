@@ -35,7 +35,12 @@ pub struct Renderer {
     pub loaded: Arc<AtomicBool>,
     /// Meldungen der Seite (über den Seitentitel, siehe [`MESSAGE_JS`])
     messages: Arc<Mutex<std::collections::VecDeque<String>>>,
+    /// alle Bilder der Reihe nach (nur nach [`Renderer::keep_all`]), für eine Ausgabe im festen Takt
+    queue: Arc<Mutex<Option<std::collections::VecDeque<Arc<Frame>>>>>,
 }
+
+/// so viele Bilder hält die Warteschlange höchstens (holt niemand ab, fallen die ältesten weg)
+const QUEUE_MAX: usize = 8;
 
 impl Renderer {
     /// Startet den Renderer mit der Seite `source` in der Größe `width` × `height`.
@@ -52,12 +57,14 @@ impl Renderer {
         let frames_in = Arc::new(AtomicU64::new(0));
         let loaded = Arc::new(AtomicBool::new(false));
         let messages: Arc<Mutex<std::collections::VecDeque<String>>> = Default::default();
+        let queue: Arc<Mutex<Option<std::collections::VecDeque<Arc<Frame>>>>> = Default::default();
         let (tx, rx) = std::sync::mpsc::channel::<Command>();
         {
             let latest = latest.clone();
             let frames_in = frames_in.clone();
             let loaded = loaded.clone();
             let messages = messages.clone();
+            let queue = queue.clone();
             std::thread::Builder::new()
                 .name("bb-renderer".into())
                 .spawn(move || {
@@ -90,12 +97,19 @@ impl Renderer {
                                 } => {
                                     seq += 1;
                                     frames_in.store(seq, Ordering::Relaxed);
-                                    *latest.lock().unwrap() = Some(Arc::new(Frame {
+                                    let frame = Arc::new(Frame {
                                         seq,
                                         width,
                                         height,
                                         rgba,
-                                    }));
+                                    });
+                                    if let Some(q) = queue.lock().unwrap().as_mut() {
+                                        q.push_back(frame.clone());
+                                        while q.len() > QUEUE_MAX {
+                                            q.pop_front();
+                                        }
+                                    }
+                                    *latest.lock().unwrap() = Some(frame);
                                 }
                                 WebviewEvent::Loaded => loaded.store(true, Ordering::Relaxed),
                                 WebviewEvent::TriggerDone(name) => {
@@ -126,7 +140,21 @@ impl Renderer {
             frames_in,
             loaded,
             messages,
+            queue,
         })
+    }
+
+    /// Ab jetzt jedes Bild aufheben (nicht nur das neueste); abholen mit [`Renderer::take_frames`].
+    pub fn keep_all(&self) {
+        let mut q = self.queue.lock().unwrap();
+        if q.is_none() {
+            *q = Some(Default::default());
+        }
+    }
+
+    /// Alle seit dem letzten Aufruf fertig gewordenen Bilder, ältestes zuerst
+    pub fn take_frames(&self) -> Vec<Arc<Frame>> {
+        self.queue.lock().unwrap().as_mut().map(|q| q.drain(..).collect()).unwrap_or_default()
     }
 
     /// Neuestes Bild (oder keins, solange die Seite noch nicht gezeichnet hat).

@@ -128,7 +128,11 @@ fn apply_animation(app: &App, preset: &Value, item: &Value) {
 
 /// Animation nach einer fertigen Vorlage (Grundlage: die aktuelle)
 pub(crate) fn template_animation(app: &App, preset: &Value, item: &Value) -> Value {
-    let mut a = app.core.with(|s| s.animation.clone());
+    template_animation_for(app.core.with(|s| s.animation.clone()), preset, item)
+}
+
+/// Fertige Animation auf eine vorhandene Animation anwenden
+pub(crate) fn template_animation_for(mut a: Value, preset: &Value, item: &Value) -> Value {
     if !a.is_object() {
         a = json!({});
     }
@@ -161,7 +165,11 @@ fn apply_style(app: &App, p: &Value) {
 
 /// Gestaltung nach einer Hausvorlage in den eigenen Farben (Grundlage: die aktuelle, Logo bleibt)
 pub(crate) fn template_design(app: &App, p: &Value) -> Value {
-    let mut d = app.core.with(|s| s.design.clone());
+    template_design_for(app.core.with(|s| s.design.clone()), p)
+}
+
+/// Hausvorlage auf eine vorhandene Gestaltung anwenden (Logo und eigene Farben bleiben)
+pub(crate) fn template_design_for(mut d: Value, p: &Value) -> Value {
     if !d.is_object() {
         d = json!({});
     }

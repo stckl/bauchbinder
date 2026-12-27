@@ -6,7 +6,7 @@
 //! Vorschauen zeigen die echte Ausgabeseite aus dem eingebauten Renderer (siehe [`preview`]).
 
 mod assets;
-mod design;
+pub(crate) mod design;
 mod dialog;
 mod items;
 pub mod monitor_out;
@@ -54,10 +54,13 @@ pub const APP_NAME: &str = "Bauchbinder Free";
 
 /// Oberfläche starten (blockiert bis zum Beenden)
 pub fn run(core: Core, port: u16, file: Option<PathBuf>) {
+    #[cfg(target_os = "macos")]
+    crate::macos::install_open_handler();
     let title = APP_NAME;
     let options = eframe::NativeOptions {
         viewport: egui::ViewportBuilder::default()
             .with_title(title)
+            .with_icon(assets::app_icon())
             .with_inner_size([1440.0, 900.0])
             .with_min_inner_size([960.0, 600.0]),
         ..Default::default()
@@ -834,6 +837,10 @@ impl Slot {
 
 impl eframe::App for App {
     fn update(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
+        // Projektdateien vom System (Doppelklick auf .bbr) oder von einem zweiten Programmstart
+        for f in crate::core::take_open_requests() {
+            self.open_project_path(&f);
+        }
         // Tastenkürzel in der App (die Kürzel für den Hintergrund kommen über das System)
         if ctx.input_mut(|i| i.consume_key(egui::Modifiers::COMMAND, egui::Key::Backspace)) {
             self.core.cancel();

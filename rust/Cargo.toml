@@ -1,6 +1,6 @@
 [package]
 name = "bauchbinder-free"
-version = "0.1.0"
+version = "5.2.7"
 edition = "2021"
 description = "Bauchbinder Free – Bauchbinden (Lower Thirds) live ausspielen"
 license = "MIT"
@@ -33,6 +33,10 @@ global-hotkey = "0.6"
 chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
 dirs = "7"
 uuid = { version = "1", features = ["v4"] }
+
+# macOS: Projektdateien, die das System öffnen lässt (Doppelklick auf .bbr), annehmen
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2 = "0.5"
 
 [dev-dependencies]
 tokio = { version = "1", features = ["test-util"] }

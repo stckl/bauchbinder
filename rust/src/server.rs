@@ -45,7 +45,7 @@ struct App {
 }
 
 /// Ordner mit den Dateien der Ausgabeseite: `BB_WEB_DIR`, sonst `web/` neben dem Programm
-/// (bzw. `../Resources/web` im macOS-Bundle), sonst der Projektordner (Entwicklung).
+/// (bzw. `../Resources/web` im macOS-Bundle, `../lib/bauchbinder/web` im Linux-Paket), sonst der Projektordner (Entwicklung).
 /// Aufbau überall gleich: Seite, `src/renderer/*.js`, `public/`.
 pub fn web_dir() -> PathBuf {
     if let Ok(d) = std::env::var("BB_WEB_DIR") {
@@ -53,7 +53,7 @@ pub fn web_dir() -> PathBuf {
     }
     if let Ok(exe) = std::env::current_exe() {
         if let Some(dir) = exe.parent() {
-            for c in [dir.join("web"), dir.join("../Resources/web")] {
+            for c in [dir.join("web"), dir.join("../Resources/web"), dir.join("../lib/bauchbinder/web")] {
                 if c.join("bauchbinde_h5.html").exists() {
                     return c;
                 }
@@ -151,7 +151,9 @@ pub async fn serve(core: Core, listener: std::net::TcpListener) -> Result<(), St
         .route("/", get(playout_page))
         .route("/luma", get(playout_page))
         .route("/luma/", get(|| async { Redirect::permanent("/luma") }))
-        .route("/custom.css", get(custom_css));
+        .route("/custom.css", get(custom_css))
+        // zweiter Programmstart mit einer Projektdatei: die laufende App öffnet sie (nur von diesem Rechner)
+        .route("/app/open", post(open_file));
     let router = router
         .nest("/v1", v1)
         // nur diese beiden Ordner sind freigegeben, nicht der ganze Web-Ordner
@@ -163,7 +165,7 @@ pub async fn serve(core: Core, listener: std::net::TcpListener) -> Result<(), St
     let listener = tokio::net::TcpListener::from_std(listener).map_err(|e| e.to_string())?;
     let port = listener.local_addr().map(|a| a.port()).unwrap_or(0);
     eprintln!("[Server] läuft auf Port {port}");
-    axum::serve(listener, router)
+    axum::serve(listener, router.into_make_service_with_connect_info::<std::net::SocketAddr>())
         .await
         .map_err(|e| format!("Webserver: {e}"))
 }
@@ -184,6 +186,22 @@ async fn page_file(State(app): State<App>, file: &str) -> Response {
             .into_response(),
         Err(_) => (StatusCode::NOT_FOUND, "Playout files not found.").into_response(),
     }
+}
+
+async fn open_file(
+    State(app): State<App>,
+    axum::extract::ConnectInfo(peer): axum::extract::ConnectInfo<std::net::SocketAddr>,
+    body: String,
+) -> StatusCode {
+    let path = PathBuf::from(body.trim());
+    if !peer.ip().is_loopback() {
+        return StatusCode::FORBIDDEN;
+    }
+    if !path.is_file() {
+        return StatusCode::NOT_FOUND;
+    }
+    app.core.request_open(path);
+    StatusCode::NO_CONTENT
 }
 
 async fn custom_css(State(app): State<App>) -> Response {

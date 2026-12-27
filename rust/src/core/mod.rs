@@ -80,6 +80,18 @@ pub struct Core {
     revision: Arc<std::sync::atomic::AtomicU64>,
 }
 
+static OPEN_REQUESTS: Mutex<Vec<std::path::PathBuf>> = Mutex::new(Vec::new());
+
+/// Dateien, die geöffnet werden sollen (siehe [`Core::request_open`])
+pub fn take_open_requests() -> Vec<std::path::PathBuf> {
+    std::mem::take(&mut *OPEN_REQUESTS.lock().unwrap_or_else(|e| e.into_inner()))
+}
+
+/// Datei vom System (macOS: „Öffnen mit“), bevor der Kern bereitsteht
+pub fn push_open_request(path: std::path::PathBuf) {
+    OPEN_REQUESTS.lock().unwrap_or_else(|e| e.into_inner()).push(path);
+}
+
 pub fn now_millis() -> u64 {
     SystemTime::now()
         .duration_since(UNIX_EPOCH)
@@ -317,6 +329,13 @@ impl Core {
     /// Meldung an alle Ausgabeseiten (z. B. "luma-bg"), ohne den Stand zu ändern
     pub fn announce(&self, name: &'static str, data: Value) {
         self.emit(name, data);
+    }
+
+    /// Projektdatei öffnen lassen (Doppelklick auf eine .bbr-Datei, zweiter Programmstart mit Datei);
+    /// die Oberfläche holt sie mit [`take_open_requests`] ab
+    pub fn request_open(&self, path: std::path::PathBuf) {
+        OPEN_REQUESTS.lock().unwrap_or_else(|e| e.into_inner()).push(path.clone());
+        self.emit("open-file", json!(path.display().to_string()));
     }
 
     fn emit(&self, name: &'static str, data: Value) {
