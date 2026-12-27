@@ -94,12 +94,14 @@ const writeFile = (filePath, parts) => {
     }
 };
 
+// Eigene Endung für Projektdateien (Doppelklick öffnet Bauchbinder). Inhalt: JSON. Ältere .json-Dateien lassen sich weiter öffnen.
+export const PROJECT_EXT = 'bbr';
 const SUFFIX = { 'lowerthirds': 'Bauchbinden', 'design': 'Gestaltung', 'animation': 'Animation', 'design,animation': 'Look', 'lowerthirds,design': 'Bauchbinden+Gestaltung', 'lowerthirds,animation': 'Bauchbinden+Animation' };
 export const suggestName = (parts) => {
     const ordered = ALL_PARTS.filter((p) => parts.includes(p));
-    const stem = (project.name || 'Bauchbinder').replace(/\.json$/i, '').replace(/_(Bauchbinden|Gestaltung|Animation|Look)(\+\w+)?$/i, '');
-    if (ordered.length === ALL_PARTS.length) return (project.name ? stem : 'Bauchbinder-Projekt') + '.json';
-    return stem + '_' + SUFFIX[ordered.join(',')] + '.json';
+    const stem = (project.name || 'Bauchbinder').replace(/\.(bbr|json)$/i, '').replace(/_(Bauchbinden|Gestaltung|Animation|Look)(\+\w+)?$/i, '');
+    if (ordered.length === ALL_PARTS.length) return (project.name ? stem : 'Bauchbinder-Projekt') + '.' + PROJECT_EXT;
+    return stem + '_' + SUFFIX[ordered.join(',')] + '.' + PROJECT_EXT;
 };
 
 // Fragt nach dem Speicherort und schreibt die gewählten Teile. Ergebnis: Dateipfad oder null (abgebrochen)
@@ -111,7 +113,7 @@ export async function saveAs(parts) {
     const res = await dialog.showSaveDialog({
         title: tr('Speichern: ' + partsText(parts)),
         defaultPath: dir ? path.join(dir, suggestName(parts)) : suggestName(parts),
-        filters: [{ name: tr('Bauchbinder-Datei (*.json)'), extensions: ['json'] }]
+        filters: [{ name: tr('Bauchbinder-Projekt (*.bbr)'), extensions: [PROJECT_EXT] }]
     });
     if (res.canceled || !res.filePath) return null;
     writeFile(res.filePath, parts);
@@ -132,7 +134,7 @@ export async function chooseFile() {
     const { dialog } = req('@electron/remote');
     const res = await dialog.showOpenDialog({
         title: tr('Bauchbinder-Datei öffnen'),
-        filters: [{ name: tr('Bauchbinder-Datei (*.json)'), extensions: ['json'] }, { name: tr('Alle Dateien'), extensions: ['*'] }],
+        filters: [{ name: tr('Bauchbinder-Datei (*.bbr, *.json)'), extensions: [PROJECT_EXT, 'json'] }, { name: tr('Alle Dateien'), extensions: ['*'] }],
         properties: ['openFile']
     });
     return (!res.canceled && res.filePaths.length) ? res.filePaths[0] : null;
@@ -145,13 +147,13 @@ export function readProjectFile(filePath) {
     try {
         data = JSON.parse(fs.readFileSync(filePath, 'utf8'));
     } catch (e) {
-        throw new Error(e.code === 'ENOENT' ? 'Die Datei gibt es nicht mehr.' : 'Das ist keine gültige Bauchbinder-Datei (.json).');
+        throw new Error(e.code === 'ENOENT' ? 'Die Datei gibt es nicht mehr.' : 'Das ist keine gültige Bauchbinder-Datei (.bbr oder .json).');
     }
-    if (!data || typeof data !== 'object' || Array.isArray(data)) throw new Error('Das ist keine gültige Bauchbinder-Datei (.json).');
+    if (!data || typeof data !== 'object' || Array.isArray(data)) throw new Error('Das ist keine gültige Bauchbinder-Datei (.bbr oder .json).');
     // Dateien aus Versionen vor 5.0 (ohne Kennzeichen) werden nicht geladen - die Seite zeigt dazu einen Hinweis mit OK
     if (data.format !== 'bauchbinder') {
         const looksLikeOld = Array.isArray(data.lowerthirds) || (data.design && typeof data.design === 'object') || (data.animation && typeof data.animation === 'object');
-        if (!looksLikeOld) throw new Error('Das ist keine gültige Bauchbinder-Datei (.json).');
+        if (!looksLikeOld) throw new Error('Das ist keine gültige Bauchbinder-Datei (.bbr oder .json).');
         const err = new Error('Diese Datei kann nicht geladen werden.\n\nSie stammt aus einer Bauchbinder-Version vor 5.0.');
         err.tooOld = true;
         throw err;

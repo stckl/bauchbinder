@@ -1,0 +1,54 @@
+[package]
+name = "bauchbinder-free"
+version = "0.1.0"
+edition = "2021"
+description = "Bauchbinder Free – Bauchbinden (Lower Thirds) live ausspielen"
+license = "MIT"
+publish = false
+
+[dependencies]
+# HTML-Renderer aus der Crate kuh-output (kuhplay-Repo, crates/kuh-output)
+kuh-output = { git = "https://github.com/stckl/kuhplay", rev = "ae2aa9ec3a410d15eaf9112634da3374a3c55760" }
+# Monitor-Ausgänge: Fenster + GPU
+winit = "0.30"
+wgpu = "23"
+pollster = "0.4"
+bytemuck = { version = "1", features = ["derive"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# Kern: Webserver (Ausgabeseiten, /v1 für Companion), Socket.IO wie bisher (Ausgabeseiten, OBS, Oberfläche)
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync", "time", "net", "fs", "signal"] }
+axum = "0.8"
+tower-http = { version = "0.6", features = ["fs", "cors"] }
+socketioxide = { version = "0.19", features = ["state"] }
+rfd = "0.15"
+# Oberfläche: nativ mit egui (wie kuhplay, gleiche Version)
+eframe = { version = "0.30", default-features = false, features = ["default_fonts", "glow", "wayland", "x11"] }
+egui = "0.30"
+# Symbole (SVG) und Bilder (Logo, Bilder der Bauchbinden, Vorschaubilder) in der Oberfläche
+egui_extras = { version = "0.30", features = ["svg", "image"] }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp", "gif", "bmp"] }
+base64 = "0.22"
+global-hotkey = "0.6"
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+dirs = "7"
+uuid = { version = "1", features = ["v4"] }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["test-util"] }
+
+
+# Bilder bearbeiten (Vorschaubilder, Logos) auch im Debug-Build schnell
+[profile.dev.package.image]
+opt-level = 3
+[profile.dev.package.png]
+opt-level = 3
+[profile.dev.package.fdeflate]
+opt-level = 3
+[profile.dev.package.miniz_oxide]
+opt-level = 3
+[profile.dev.package.zune-jpeg]
+opt-level = 3
+
+[profile.release]
+opt-level = 3

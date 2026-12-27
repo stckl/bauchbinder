@@ -128,6 +128,7 @@ import {
 const props = defineProps({
     autosaveText: { type: String, default: '' },
     openRequest: { type: Number, default: 0 },   // zählt hoch, wenn unten links "Öffnen" gedrückt wurde
+    openPathRequest: { type: Object, default: null },   // { path }: Datei von außen (Doppelklick auf eine .bbr)
     saveAsRequest: { type: Number, default: 0 }  // zählt hoch bei Menü "File › Save As…"
 });
 
@@ -211,6 +212,7 @@ const pick = async () => {
     if (p) load(p);
 };
 watch(() => props.openRequest, (n) => { if (n) pick(); });
+watch(() => props.openPathRequest, (r) => { if (r && r.path) load(r.path); });
 // Fenster "Datei öffnen": "Übernehmen" gleich mit Fokus (Enter bestätigt), Esc bricht ab
 const applyBtn = ref(null);
 const onOpenKey = (e) => { if (e.key === 'Escape' && file.value) file.value = null; };

@@ -20,6 +20,16 @@
     "directories": {
       "output": "release-builds"
     },
+    "fileAssociations": [
+      {
+        "ext": "bbr",
+        "name": "Bauchbinder-Projekt",
+        "description": "Bauchbinder-Projekt",
+        "role": "Editor",
+        "mimeType": "application/x-bauchbinder",
+        "icon": "assets/icons/icon.icns"
+      }
+    ],
     "files": [
       "dist/**/*",
       "public/**/*",
@@ -41,9 +51,17 @@
     "win": {
       "icon": "assets/icons/icon.ico",
       "target": [
+        "nsis",
         "portable",
         "zip"
       ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
     }
   },
   "author": "Simon & Stocke",

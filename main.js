@@ -18,6 +18,38 @@ const io = require('socket.io')(http, {
 });
 const fs = require('fs');
 const { dialog } = require('electron');
+
+// ---------- Projektdatei per Doppelklick / „Öffnen mit“ (.bbr, auch .json) ----------
+// macOS meldet die Datei über "open-file" (auch vor "ready"), Windows/Linux geben sie beim Start mit.
+// Läuft Bauchbinder schon, reicht ein zweiter Start die Datei an das laufende Programm weiter und beendet sich.
+const isProjectFile = (p) => typeof p === 'string' && /\.(bbr|json)$/i.test(p) && fs.existsSync(p);
+const projectFileFromArgs = (argv) => (argv || []).slice(1).find(isProjectFile) || null;
+let pendingProjectFile = projectFileFromArgs(process.argv);
+let projectFileReceiver = false;   // die Oberfläche hat sich gemeldet und nimmt Dateien an
+const openProjectFile = (p) => {
+  if (!isProjectFile(p)) return;
+  if (!projectFileReceiver || !win || win.isDestroyed()) { pendingProjectFile = p; return; }
+  if (win.isMinimized()) win.restore();
+  win.show(); win.focus();
+  win.webContents.send('bb-menu-file', { action: 'openpath', path: p });
+};
+app.on('open-file', (event, p) => { event.preventDefault(); openProjectFile(p); });
+// Nur bei einer Datei: läuft schon ein Bauchbinder, bekommt er die Datei, dieser Start endet hier
+if (!app.requestSingleInstanceLock({ projectFile: pendingProjectFile }) && pendingProjectFile) {
+  app.quit();
+  return;
+}
+app.on('second-instance', (event, argv, cwd, extra) => {
+  const p = (extra && extra.projectFile) || projectFileFromArgs(argv);
+  if (p) openProjectFile(p);
+  else if (win && !win.isDestroyed()) { if (win.isMinimized()) win.restore(); win.show(); win.focus(); }
+});
+ipc.handle('project-file-pending', () => {
+  projectFileReceiver = true;
+  const p = pendingProjectFile;
+  pendingProjectFile = null;
+  return p;
+});
 // Keine Töne: Windows spielt bei Meldungsfenstern mit Standard-Symbol (Info, Frage, Warnung, Fehler) den passenden
 // Systemklang ab. Deshalb laufen alle Meldungen der App ohne diesen Typ (type 'none') und zeigen stattdessen das
 // Bauchbinder-Symbol – dann bleibt Windows still. Gilt auch für showErrorBox.
@@ -414,6 +446,7 @@ function sendToWindows(channel, arg) {
 const APP_ICON = path.join(__dirname, 'assets/icons/1024x1024.png');
 
 function createWindow () {
+  projectFileReceiver = false;   // die neue Oberfläche meldet sich, sobald sie Dateien annehmen kann
   // Neue Oberfläche (Navigation links, Einstellungen und Vorschau nebeneinander) braucht mehr Platz als die alte.
   // Auf kleineren Bildschirmen wird die Startgröße auf den verfügbaren Platz begrenzt.
   const workArea = screen.getPrimaryDisplay().workAreaSize;

@@ -1,0 +1,149 @@
+{
+  "lowerthirds": [
+    {
+      "name": "Max Mustermann",
+      "title": "Beispiel-Titel für Bauchbinde",
+      "image": null
+    }
+  ],
+  "design": {
+    "white": {
+      "width": 10,
+      "left": 5,
+      "bottom": 7,
+      "height": 1,
+      "fixedWidth": false,
+      "fixedHeight": false,
+      "color": "rgba(255,255,255,0.8)",
+      "paddingTop": 2.6,
+      "paddingRight": 5,
+      "paddingBottom": 2.6,
+      "paddingLeft": 5,
+      "borderradius": 0,
+      "divalign": 0,
+      "textalign": 0,
+      "overflow": "hidden",
+      "textOverflow": "visible",
+      "flexAlign": "center",
+      "flexJustify": "center",
+      "flexGap": 2,
+      "imageHeight": true,
+      "imageManualHeight": 10
+    },
+    "container": {
+      "left": {
+        "enabled": false,
+        "value": 0
+      },
+      "right": {
+        "enabled": false,
+        "value": 0
+      },
+      "top": {
+        "enabled": false,
+        "value": 0
+      },
+      "bottom": {
+        "enabled": true,
+        "value": 7
+      },
+      "width": {
+        "enabled": false,
+        "value": 100
+      },
+      "height": {
+        "enabled": false,
+        "value": 100
+      }
+    },
+    "layoutOrder": [
+      {
+        "id": ".logo",
+        "name": "Bild (Global)",
+        "alignSelf": "auto"
+      },
+      {
+        "id": ".image",
+        "name": "Bild (Bauchbinde)",
+        "alignSelf": "auto"
+      },
+      {
+        "id": ".text",
+        "name": "Text",
+        "alignSelf": "auto"
+      }
+    ],
+    "logoStyle": {
+      "height": 10,
+      "width": 0,
+      "radius": 0,
+      "opacity": 1,
+      "marginLeft": 0,
+      "marginRight": 0,
+      "position": "static",
+      "x": 0,
+      "y": 0,
+      "fitHeight": false
+    },
+    "imageStyle": {
+      "height": 10,
+      "width": 0,
+      "radius": 0,
+      "opacity": 1,
+      "marginLeft": 0,
+      "marginRight": 0,
+      "position": "static",
+      "x": 0,
+      "y": 0,
+      "fitHeight": false
+    },
+    "h1": {
+      "fontfamily": "Helvetica, Arial, sans-serif",
+      "fontsize": 5,
+      "italic": false,
+      "color": "#000000"
+    },
+    "h2": {
+      "fontfamily": "Helvetica, Arial, sans-serif",
+      "fontsize": 3.7,
+      "italic": false,
+      "color": "#000000"
+    },
+    "unifiedCss": ".bauchbinde {\n  display: flex;\n  width: 100%;\n  left: 0;\n  right: 0;\n  bottom: 7vh;\n  justify-content: flex-start;\n}\n\n.bauchbinde-box {\n  min-width: 10vw;\n  min-height: 1vh;\n  margin: 0 5vw;\n  background: rgba(255,255,255,0.8);\n  border-radius: 0px;\n  padding: 2.6vh 5vh 2.6vh 5vh;\n  text-align: left;\n  overflow: hidden;\n  align-items: center;\n  justify-content: center;\n  gap: 2vh;\n}\n\n.logo {\n  height: 10vh;\n  width: auto;\n  border-radius: 0px;\n  opacity: 1;\n  margin-left: 0vh;\n  margin-right: 0vh;\n}\n\n.image {\n  height: 10vh;\n  width: auto;\n  border-radius: 0px;\n  opacity: 1;\n  margin-left: 0vh;\n  margin-right: 0vh;\n}\n\n.logo { order: 1; align-self: auto; }\n.image { order: 2; align-self: auto; }\n.text { order: 3; align-self: auto; }\n\n.text {\n  overflow: visible;\n}\n\nh1 {\n  font-family: Helvetica, Arial, sans-serif;\n  font-size: 5vh;\n  line-height: 5vh;\n  color: #000000;\n  font-weight: normal;\n  font-style: normal;\n  text-transform: none;\n  font-variant: normal;\n}\n\nh2 {\n  font-family: Helvetica, Arial, sans-serif;\n  font-size: 3.7vh;\n  line-height: 3.7vh;\n  color: #000000;\n  font-weight: normal;\n  font-style: normal;\n  text-transform: none;\n  font-variant: normal;\n}\n",
+    "logo": null
+  },
+  "animation": {
+    "type": "structured",
+    "duration": 1000,
+    "easing": "easeInOutCirc",
+    "code": "",
+    "show": [
+      {
+        "selector": ".bauchbinde-box",
+        "properties": {
+          "opacity": [
+            0,
+            1
+          ]
+        },
+        "duration": 1000,
+        "delay": 0,
+        "easing": "easeInOutCirc"
+      }
+    ],
+    "hide": [
+      {
+        "selector": ".bauchbinde-box",
+        "properties": {
+          "opacity": [
+            1,
+            0
+          ]
+        },
+        "duration": 750,
+        "delay": 0,
+        "easing": "easeInOutCirc"
+      }
+    ]
+  }
+}

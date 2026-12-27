@@ -1,0 +1,3213 @@
+{
+ "groups": [
+  {
+   "id": "ganz",
+   "label": "Als Ganzes",
+   "note": "die Bauchbinde kommt in einem Stück"
+  },
+  {
+   "id": "box-text",
+   "label": "Erst die Box, dann der Text",
+   "note": "zwei Schritte"
+  },
+  {
+   "id": "zeilen",
+   "label": "Jede Zeile für sich",
+   "note": "Box, Akzentlinie, Logo, Bild, Name und Titel haben je einen eigenen Auftritt"
+  }
+ ],
+ "presets": [
+  {
+   "id": "fade",
+   "group": "ganz",
+   "label": "Überblenden",
+   "note": "Die ganze Bauchbinde wird weich sichtbar.",
+   "show": [
+    {
+     "selector": ".bauchbinde-instance",
+     "fx": {
+      "kind": "fade"
+     },
+     "properties": {
+      "opacity": [
+       0,
+       1
+      ]
+     },
+     "duration": 800,
+     "delay": 0,
+     "easing": "easeInOutSine"
+    }
+   ],
+   "hide": [
+    {
+     "selector": ".bauchbinde-instance",
+     "properties": {
+      "opacity": [
+       1,
+       0
+      ]
+     },
+     "duration": 640,
+     "delay": 0,
+     "easing": "easeInOutSine",
+     "fx": {
+      "kind": "fade"
+     }
+    }
+   ]
+  },
+  {
+   "id": "kurz",
+   "group": "ganz",
+   "label": "Kurz und sachlich",
+   "note": "Unaufgeregt: ein kleines Stück von unten mit Überblenden.",
+   "show": [
+    {
+     "selector": ".bauchbinde-instance",
+     "fx": {
+      "kind": "slide",
+      "dir": "bottom",
+      "edge": false,
+      "distance": 1.5,
+      "fade": true
+     },
+     "properties": {
+      "translateY": [
+       "1.5vh",
+       "0vh"
+      ],
+      "opacity": [
+       0,
+       1
+      ]
+     },
+     "duration": 600,
+     "delay": 0,
+     "easing": "easeOutCubic"
+    }
+   ],
+   "hide": [
+    {
+     "selector": ".bauchbinde-instance",
+     "properties": {
+      "translateY": [
+       "0vh",
+       "1.5vh"
+      ],
+      "opacity": [
+       1,
+       0
+      ]
+     },
+     "duration": 480,
+     "delay": 0,
+     "easing": "easeInCubic",
+     "fx": {
+      "kind": "slide",
+      "dir": "bottom",
+      "edge": false,
+      "distance": 1.5,
+      "fade": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "slideleft",
+   "group": "ganz",
+   "label": "Von links",
+   "note": "Die ganze Bauchbinde gleitet vom linken Bildrand herein.",
+   "show": [
+    {
+     "selector": ".bauchbinde-instance",
+     "fx": {
+      "kind": "slide",
+      "dir": "left",
+      "edge": true,
+      "distance": 5,
+      "fade": false
+     },
+     "properties": {
+      "translateX": [
+       "-100vw",
+       "0vw"
+      ]
+     },
+     "duration": 1400,
+     "delay": 0,
+     "easing": "easeInOutSine"
+    }
+   ],
+   "hide": [
+    {
+     "selector": ".bauchbinde-instance",
+     "properties": {
+      "translateX": [
+       "0vw",
+       "-100vw"
+      ]
+     },
+     "duration": 1120,
+     "delay": 0,
+     "easing": "easeInOutSine",
+     "fx": {
+      "kind": "slide",
+      "dir": "left",
+      "edge": true,
+      "distance": 5,
+      "fade": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "slideright",
+   "group": "ganz",
+   "label": "Von rechts",
+   "note": "Die ganze Bauchbinde gleitet vom rechten Bildrand herein.",
+   "show": [
+    {
+     "selector": ".bauchbinde-instance",
+     "fx": {
+      "kind": "slide",
+      "dir": "right",
+      "edge": true,
+      "distance": 5,
+      "fade": false
+     },
+     "properties": {
+      "translateX": [
+       "100vw",
+       "0vw"
+      ]
+     },
+     "duration": 1400,
+     "delay": 0,
+     "easing": "easeInOutSine"
+    }
+   ],
+   "hide": [
+    {
+     "selector": ".bauchbinde-instance",
+     "properties": {
+      "translateX": [
+       "0vw",
+       "100vw"
+      ]
+     },
+     "duration": 1120,
+     "delay": 0,
+     "easing": "easeInOutSine",
+     "fx": {
+      "kind": "slide",
+      "dir": "right",
+      "edge": true,
+      "distance": 5,
+      "fade": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "slideup",
+   "group": "ganz",
+   "label": "Von unten",
+   "note": "Die ganze Bauchbinde steigt vom unteren Bildrand auf.",
+   "show": [
+    {
+     "selector": ".bauchbinde-instance",
+     "fx": {
+      "kind": "slide",
+      "dir": "bottom",
+      "edge": true,
+      "distance": 5,
+      "fade": false
+     },
+     "properties": {
+      "translateY": [
+       "100vh",
+       "0vh"
+      ]
+     },
+     "duration": 1000,
+     "delay": 0,
+     "easing": "easeOutCubic"
+    }
+   ],
+   "hide": [
+    {
+     "selector": ".bauchbinde-instance",
+     "properties": {
+      "translateY": [
+       "0vh",
+       "100vh"
+      ]
+     },
+     "duration": 800,
+     "delay": 0,
+     "easing": "easeInCubic",
+     "fx": {
+      "kind": "slide",
+      "dir": "bottom",
+      "edge": true,
+      "distance": 5,
+      "fade": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "sanft",
+   "group": "box-text",
+   "label": "Sanft gleiten",
+   "note": "Die Box gleitet ein kurzes Stück herein, danach folgt der Text. Ruhig und seriös.",
+   "show": [
+    {
+     "selector": ".bauchbinde-box",
+     "fx": {
+      "kind": "slide",
+      "dir": "left",
+      "edge": false,
+      "distance": 3,
+      "fade": true
+     },
+     "properties": {
+      "translateX": [
+       "-3vw",
+       "0vw"
+      ],
+      "opacity": [
+       0,
+       1
+      ]
+     },
+     "duration": 900,
+     "delay": 0,
+     "easing": "easeOutCubic"
+    },
+    {
+     "selector": ".text",
+     "fx": {
+      "kind": "slide",
+      "dir": "left",
+      "edge": false,
+      "distance": 1.5,
+      "fade": true
+     },
+     "properties": {
+      "translateX": [
+       "-1.5vw",
+       "0vw"
+      ],
+      "opacity": [
+       0,
+       1
+      ]
+     },
+     "duration": 800,
+     "delay": 450,
+     "easing": "easeOutCubic"
+    }
+   ],
+   "hide": [
+    {
+     "selector": ".text",
+     "properties": {
+      "translateX": [
+       "0vw",
+       "-1.5vw"
+      ],
+      "opacity": [
+       1,
+       0
+      ]
+     },
+     "duration": 640,
+     "delay": 0,
+     "easing": "easeInCubic",
+     "fx": {
+      "kind": "slide",
+      "dir": "left",
+      "edge": false,
+      "distance": 1.5,
+      "fade": true
+     }
+    },
+    {
+     "selector": ".bauchbinde-box",
+     "properties": {
+      "translateX": [
+       "0vw",
+       "-3vw"
+      ],
+      "opacity": [
+       1,
+       0
+      ]
+     },
+     "duration": 720,
+     "delay": 280,
+     "easing": "easeInCubic",
+     "fx": {
+      "kind": "slide",
+      "dir": "left",
+      "edge": false,
+      "distance": 3,
+      "fade": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "wipe",
+   "group": "box-text",
+   "label": "Aufdecken",
+   "note": "Die Box wird von links aufgedeckt, danach erscheint der Text.",
+   "show": [
+    {
+     "selector": ".bauchbinde-box",
+     "fx": {
+      "kind": "reveal",
+      "dir": "left",
+      "fade": false
+     },
+     "properties": {
+      "clipPath": [
+       "inset(0% 100% 0% 0%)",
+       "inset(0% 0% 0% 0%)"
+      ]
+     },
+     "duration": 900,
+     "delay": 0,
+     "easing": "easeInOutCubic"
+    },
+    {
+     "selector": ".text",
+     "fx": {
+      "kind": "slide",
+      "dir": "left",
+      "edge": false,
+      "distance": 1.5,
+      "fade": true
+     },
+     "properties": {
+      "translateX": [
+       "-1.5vw",
+       "0vw"
+      ],
+      "opacity": [
+       0,
+       1
+      ]
+     },
+     "duration": 700,
+     "delay": 650,
+     "easing": "easeOutCubic"
+    }
+   ],
+   "hide": [
+    {
+     "selector": ".text",
+     "properties": {
+      "translateX": [
+       "0vw",
+       "-1.5vw"
+      ],
+      "opacity": [
+       1,
+       0
+      ]
+     },
+     "duration": 560,
+     "delay": 0,
+     "easing": "easeInCubic",
+     "fx": {
+      "kind": "slide",
+      "dir": "left",
+      "edge": false,
+      "distance": 1.5,
+      "fade": true
+     }
+    },
+    {
+     "selector": ".bauchbinde-box",
+     "properties": {
+      "clipPath": [
+       "inset(0% 0% 0% 0%)",
+       "inset(0% 100% 0% 0%)"
+      ]
+     },
+     "duration": 720,
+     "delay": 360,
+     "easing": "easeInOutCubic",
+     "fx": {
+      "kind": "reveal",
+      "dir": "left",
+      "fade": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "zoom",
+   "group": "box-text",
+   "label": "Aufzoomen",
+   "note": "Die Box wächst leicht auf ihre Größe, danach kommt der Text.",
+   "show": [
+    {
+     "selector": ".bauchbinde-box",
+     "fx": {
+      "kind": "zoom",
+      "scale": 90,
+      "origin": "left",
+      "fade": true
+     },
+     "properties": {
+      "scale": [
+       0.9,
+       1
+      ],
+      "opacity": [
+       0,
+       1
+      ]
+     },
+     "duration": 800,
+     "delay": 0,
+     "easing": "easeOutCubic",
+     "origin": "left"
+    },
+    {
+     "selector": ".text",
+     "fx": {
+      "kind": "fade"
+     },
+     "properties": {
+      "opacity": [
+       0,
+       1
+      ]
+     },
+     "duration": 600,
+     "delay": 500,
+     "easing": "easeInOutSine"
+    }
+   ],
+   "hide": [
+    {
+     "selector": ".text",
+     "properties": {
+      "opacity": [
+       1,
+       0
+      ]
+     },
+     "duration": 480,
+     "delay": 0,
+     "easing": "easeInOutSine",
+     "fx": {
+      "kind": "fade"
+     }
+    },
+    {
+     "selector": ".bauchbinde-box",
+     "properties": {
+      "scale": [
+       1,
+       0.9
+      ],
+      "opacity": [
+       1,
+       0
+      ]
+     },
+     "duration": 640,
+     "delay": 240,
+     "easing": "easeInCubic",
+     "fx": {
+      "kind": "zoom",
+      "scale": 90,
+      "origin": "left",
+      "fade": true
+     },
+     "origin": "left"
+    }
+   ]
+  },
+  {
+   "id": "akzent",
+   "group": "box-text",
+   "label": "Akzentlinie zuerst",
+   "note": "Erst die Akzentlinie, dann öffnet sich die Box, dann der Text. Für Gestaltungen mit einer Akzentlinie links.",
+   "show": [
+    {
+     "selector": ".accent",
+     "fx": {
+      "kind": "reveal",
+      "dir": "top",
+      "fade": false
+     },
+     "properties": {
+      "clipPath": [
+       "inset(0% 0% 100% 0%)",
+       "inset(0% 0% 0% 0%)"
+      ]
+     },
+     "duration": 500,
+     "delay": 0,
+     "easing": "easeInOutSine"
+    },
+    {
+     "selector": ".bauchbinde-box",
+     "fx": {
+      "kind": "reveal",
+      "dir": "left",
+      "fade": false
+     },
+     "properties": {
+      "clipPath": [
+       "inset(0% 100% 0% 0%)",
+       "inset(0% 0% 0% 0%)"
+      ]
+     },
+     "duration": 800,
+     "delay": 400,
+     "easing": "easeInOutCubic"
+    },
+    {
+     "selector": ".text",
+     "fx": {
+      "kind": "fade"
+     },
+     "properties": {
+      "opacity": [
+       0,
+       1
+      ]
+     },
+     "duration": 600,
+     "delay": 1050,
+     "easing": "easeInOutSine"
+    }
+   ],
+   "hide": [
+    {
+     "selector": ".text",
+     "properties": {
+      "opacity": [
+       1,
+       0
+      ]
+     },
+     "duration": 480,
+     "delay": 0,
+     "easing": "easeInOutSine",
+     "fx": {
+      "kind": "fade"
+     }
+    },
+    {
+     "selector": ".bauchbinde-box",
+     "properties": {
+      "clipPath": [
+       "inset(0% 0% 0% 0%)",
+       "inset(0% 100% 0% 0%)"
+      ]
+     },
+     "duration": 640,
+     "delay": 360,
+     "easing": "easeInOutCubic",
+     "fx": {
+      "kind": "reveal",
+      "dir": "left",
+      "fade": false
+     }
+    },
+    {
+     "selector": ".accent",
+     "properties": {
+      "clipPath": [
+       "inset(0% 0% 0% 0%)",
+       "inset(0% 0% 100% 0%)"
+      ]
+     },
+     "duration": 400,
+     "delay": 920,
+     "easing": "easeInOutSine",
+     "fx": {
+      "kind": "reveal",
+      "dir": "top",
+      "fade": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "slideup_textdelay",
+   "group": "box-text",
+   "label": "Von unten, Text später",
+   "note": "Die Box steigt vom unteren Bildrand auf; erst wenn sie steht, kommt der Text.",
+   "show": [
+    {
+     "selector": ".bauchbinde-box",
+     "fx": {
+      "kind": "slide",
+      "dir": "bottom",
+      "edge": true,
+      "distance": 5,
+      "fade": false
+     },
+     "properties": {
+      "translateY": [
+       "100vh",
+       "0vh"
+      ]
+     },
+     "duration": 900,
+     "delay": 0,
+     "easing": "easeOutCubic"
+    },
+    {
+     "selector": ".text",
+     "fx": {
+      "kind": "slide",
+      "dir": "bottom",
+      "edge": false,
+      "distance": 2,
+      "fade": true
+     },
+     "properties": {
+      "translateY": [
+       "2vh",
+       "0vh"
+      ],
+      "opacity": [
+       0,
+       1
+      ]
+     },
+     "duration": 700,
+     "delay": 800,
+     "easing": "easeOutCubic"
+    }
+   ],
+   "hide": [
+    {
+     "selector": ".text",
+     "properties": {
+      "translateY": [
+       "0vh",
+       "2vh"
+      ],
+      "opacity": [
+       1,
+       0
+      ]
+     },
+     "duration": 560,
+     "delay": 0,
+     "easing": "easeInCubic",
+     "fx": {
+      "kind": "slide",
+      "dir": "bottom",
+      "edge": false,
+      "distance": 2,
+      "fade": true
+     }
+    },
+    {
+     "selector": ".bauchbinde-box",
+     "properties": {
+      "translateY": [
+       "0vh",
+       "100vh"
+      ]
+     },
+     "duration": 720,
+     "delay": 480,
+     "easing": "easeInCubic",
+     "fx": {
+      "kind": "slide",
+      "dir": "bottom",
+      "edge": true,
+      "distance": 5,
+      "fade": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "schwung",
+   "group": "box-text",
+   "label": "Schwung",
+   "note": "Die Box fährt zügig vom linken Bildrand herein und bremst weich ab, der Text zieht nach. Für kräftige, sportliche Gestaltungen.",
+   "show": [
+    {
+     "selector": ".bauchbinde-box",
+     "fx": {
+      "kind": "slide",
+      "dir": "left",
+      "edge": true,
+      "distance": 5,
+      "fade": false
+     },
+     "properties": {
+      "translateX": [
+       "-100vw",
+       "0vw"
+      ]
+     },
+     "duration": 950,
+     "delay": 0,
+     "easing": "easeOutExpo"
+    },
+    {
+     "selector": ".text",
+     "fx": {
+      "kind": "slide",
+      "dir": "left",
+      "edge": false,
+      "distance": 4,
+      "fade": true
+     },
+     "properties": {
+      "translateX": [
+       "-4vw",
+       "0vw"
+      ],
+      "opacity": [
+       0,
+       1
+      ]
+     },
+     "duration": 800,
+     "delay": 300,
+     "easing": "easeOutCubic"
+    }
+   ],
+   "hide": [
+    {
+     "selector": ".text",
+     "properties": {
+      "translateX": [
+       "0vw",
+       "-4vw"
+      ],
+      "opacity": [
+       1,
+       0
+      ]
+     },
+     "duration": 640,
+     "delay": 0,
+     "easing": "easeInCubic",
+     "fx": {
+      "kind": "slide",
+      "dir": "left",
+      "edge": false,
+      "distance": 4,
+      "fade": true
+     }
+    },
+    {
+     "selector": ".bauchbinde-box",
+     "properties": {
+      "translateX": [
+       "0vw",
+       "-100vw"
+      ]
+     },
+     "duration": 760,
+     "delay": 120,
+     "easing": "easeInCubic",
+     "fx": {
+      "kind": "slide",
+      "dir": "left",
+      "edge": true,
+      "distance": 5,
+      "fade": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "words",
+   "group": "box-text",
+   "label": "Wort für Wort",
+   "note": "Die Box blendet ein, der Name erscheint Wort für Wort, dann der Titel.",
+   "show": [
+    {
+     "selector": ".bauchbinde-box",
+     "fx": {
+      "kind": "fade"
+     },
+     "properties": {
+      "opacity": [
+       0,
+       1
+      ]
+     },
+     "duration": 600,
+     "delay": 0,
+     "easing": "easeInOutSine"
+    },
+    {
+     "selector": "h1",
+     "fx": {
+      "kind": "slide",
+      "dir": "bottom",
+      "edge": false,
+      "distance": 1.5,
+      "fade": true
+     },
+     "properties": {
+      "translateY": [
+       "1.5vh",
+       "0vh"
+      ],
+      "opacity": [
+       0,
+       1
+      ]
+     },
+     "duration": 700,
+     "delay": 400,
+     "easing": "easeOutCubic",
+     "split": "words",
+     "stagger": 150
+    },
+    {
+     "selector": "h2",
+     "fx": {
+      "kind": "fade"
+     },
+     "properties": {
+      "opacity": [
+       0,
+       1
+      ]
+     },
+     "duration": 700,
+     "delay": 1000,
+     "easing": "easeInOutSine"
+    }
+   ],
+   "hide": [
+    {
+     "selector": "h2",
+     "properties": {
+      "opacity": [
+       1,
+       0
+      ]
+     },
+     "duration": 560,
+     "delay": 0,
+     "easing": "easeInOutSine",
+     "fx": {
+      "kind": "fade"
+     }
+    },
+    {
+     "selector": "h1",
+     "properties": {
+      "translateY": [
+       "0vh",
+       "1.5vh"
+      ],
+      "opacity": [
+       1,
+       0
+      ]
+     },
+     "duration": 560,
+     "delay": 480,
+     "easing": "easeInCubic",
+     "split": "words",
+     "stagger": 120,
+     "fx": {
+      "kind": "slide",
+      "dir": "bottom",
+      "edge": false,
+      "distance": 1.5,
+      "fade": true
+     }
+    },
+    {
+     "selector": ".bauchbinde-box",
+     "properties": {
+      "opacity": [
+       1,
+       0
+      ]
+     },
+     "duration": 480,
+     "delay": 880,
+     "easing": "easeInOutSine",
+     "fx": {
+      "kind": "fade"
+     }
+    }
+   ]
+  },
+  {
+   "id": "chars",
+   "group": "box-text",
+   "label": "Buchstabe für Buchstabe",
+   "note": "Die Box wird aufgedeckt, der Name baut sich Buchstabe für Buchstabe auf, dann der Titel.",
+   "show": [
+    {
+     "selector": ".bauchbinde-box",
+     "fx": {
+      "kind": "reveal",
+      "dir": "left",
+      "fade": false
+     },
+     "properties": {
+      "clipPath": [
+       "inset(0% 100% 0% 0%)",
+       "inset(0% 0% 0% 0%)"
+      ]
+     },
+     "duration": 800,
+     "delay": 0,
+     "easing": "easeInOutCubic"
+    },
+    {
+     "selector": "h1",
+     "fx": {
+      "kind": "fade"
+     },
+     "properties": {
+      "opacity": [
+       0,
+       1
+      ]
+     },
+     "duration": 350,
+     "delay": 650,
+     "easing": "easeInOutSine",
+     "split": "chars",
+     "stagger": 45
+    },
+    {
+     "selector": "h2",
+     "fx": {
+      "kind": "fade"
+     },
+     "properties": {
+      "opacity": [
+       0,
+       1
+      ]
+     },
+     "duration": 700,
+     "delay": 1300,
+     "easing": "easeInOutSine"
+    }
+   ],
+   "hide": [
+    {
+     "selector": "h2",
+     "properties": {
+      "opacity": [
+       1,
+       0
+      ]
+     },
+     "duration": 560,
+     "delay": 0,
+     "easing": "easeInOutSine",
+     "fx": {
+      "kind": "fade"
+     }
+    },
+    {
+     "selector": "h1",
+     "properties": {
+      "opacity": [
+       1,
+       0
+      ]
+     },
+     "duration": 280,
+     "delay": 800,
+     "easing": "easeInOutSine",
+     "split": "chars",
+     "stagger": 36,
+     "fx": {
+      "kind": "fade"
+     }
+    },
+    {
+     "selector": ".bauchbinde-box",
+     "properties": {
+      "clipPath": [
+       "inset(0% 0% 0% 0%)",
+       "inset(0% 100% 0% 0%)"
+      ]
+     },
+     "duration": 640,
+     "delay": 960,
+     "easing": "easeInOutCubic",
+     "fx": {
+      "kind": "reveal",
+      "dir": "left",
+      "fade": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "staffel",
+   "group": "zeilen",
+   "label": "Gestaffelt",
+   "note": "Die Box wird aufgedeckt, dann kommen Akzentlinie, Logo, Bild, Name und Titel kurz nacheinander. Passt zu fast jeder Gestaltung.",
+   "show": [
+    {
+     "selector": ".bauchbinde-box",
+     "fx": {
+      "kind": "reveal",
+      "dir": "left",
+      "fade": false
+     },
+     "properties": {
+      "clipPath": [
+       "inset(0% 100% 0% 0%)",
+       "inset(0% 0% 0% 0%)"
+      ]
+     },
+     "duration": 800,
+     "delay": 0,
+     "easing": "easeInOutCubic"
+    },
+    {
+     "selector": ".accent",
+     "fx": {
+      "kind": "fade"
+     },
+     "properties": {
+      "opacity": [
+       0,
+       1
+      ]
+     },
+     "duration": 500,
+     "delay": 250,
+     "easing": "easeInOutSine"
+    },
+    {
+     "selector": ".logo",
+     "fx": {
+      "kind": "zoom",
+      "scale": 70,
+      "origin": "center",
+      "fade": true
+     },
+     "properties": {
+      "scale": [
+       0.7,
+       1
+      ],
+      "opacity": [
+       0,
+       1
+      ]
+     },
+     "duration": 600,
+     "delay": 350,
+     "easing": "easeOutCubic",
+     "origin": "center"
+    },
+    {
+     "selector": ".image",
+     "fx": {
+      "kind": "zoom",
+      "scale": 70,
+      "origin": "center",
+      "fade": true
+     },
+     "properties": {
+      "scale": [
+       0.7,
+       1
+      ],
+      "opacity": [
+       0,
+       1
+      ]
+     },
+     "duration": 600,
+     "delay": 420,
+     "easing": "easeOutCubic",
+     "origin": "center"
+    },
+    {
+     "selector": "h1",
+     "fx": {
+      "kind": "slide",
+      "dir": "bottom",
+      "edge": false,
+      "distance": 1.5,
+      "fade": true
+     },
+     "properties": {
+      "translateY": [
+       "1.5vh",
+       "0vh"
+      ],
+      "opacity": [
+       0,
+       1
+      ]
+     },
+     "duration": 700,
+     "delay": 450,
+     "easing": "easeOutCubic"
+    },
+    {
+     "selector": "h2",
+     "fx": {
+      "kind": "slide",
+      "dir": "bottom",
+      "edge": false,
+      "distance": 1.5,
+      "fade": true
+     },
+     "properties": {
+      "translateY": [
+       "1.5vh",
+       "0vh"
+      ],
+      "opacity": [
+       0,
+       1
+      ]
+     },
+     "duration": 700,
+     "delay": 650,
+     "easing": "easeOutCubic"
+    }
+   ],
+   "hide": [
+    {
+     "selector": "h2",
+     "properties": {
+      "translateY": [
+       "0vh",
+       "1.5vh"
+      ],
+      "opacity": [
+       1,
+       0
+      ]
+     },
+     "duration": 560,
+     "delay": 0,
+     "easing": "easeInCubic",
+     "fx": {
+      "kind": "slide",
+      "dir": "bottom",
+      "edge": false,
+      "distance": 1.5,
+      "fade": true
+     }
+    },
+    {
+     "selector": "h1",
+     "properties": {
+      "translateY": [
+       "0vh",
+       "1.5vh"
+      ],
+      "opacity": [
+       1,
+       0
+      ]
+     },
+     "duration": 560,
+     "delay": 160,
+     "easing": "easeInCubic",
+     "fx": {
+      "kind": "slide",
+      "dir": "bottom",
+      "edge": false,
+      "distance": 1.5,
+      "fade": true
+     }
+    },
+    {
+     "selector": ".image",
+     "properties": {
+      "scale": [
+       1,
+       0.7
+      ],
+      "opacity": [
+       1,
+       0
+      ]
+     },
+     "duration": 480,
+     "delay": 264,
+     "easing": "easeInCubic",
+     "fx": {
+      "kind": "zoom",
+      "scale": 70,
+      "origin": "center",
+      "fade": true
+     },
+     "origin": "center"
+    },
+    {
+     "selector": ".logo",
+     "properties": {
+      "scale": [
+       1,
+       0.7
+      ],
+      "opacity": [
+       1,
+       0
+      ]
+     },
+     "duration": 480,
+     "delay": 320,
+     "easing": "easeInCubic",
+     "fx": {
+      "kind": "zoom",
+      "scale": 70,
+      "origin": "center",
+      "fade": true
+     },
+     "origin": "center"
+    },
+    {
+     "selector": ".bauchbinde-box",
+     "properties": {
+      "clipPath": [
+       "inset(0% 0% 0% 0%)",
+       "inset(0% 100% 0% 0%)"
+      ]
+     },
+     "duration": 640,
+     "delay": 440,
+     "easing": "easeInOutCubic",
+     "fx": {
+      "kind": "reveal",
+      "dir": "left",
+      "fade": false
+     }
+    },
+    {
+     "selector": ".accent",
+     "properties": {
+      "opacity": [
+       1,
+       0
+      ]
+     },
+     "duration": 400,
+     "delay": 480,
+     "easing": "easeInOutSine",
+     "fx": {
+      "kind": "fade"
+     }
+    }
+   ]
+  },
+  {
+   "id": "linie-text",
+   "group": "zeilen",
+   "label": "Linie, dann Text",
+   "note": "Die Akzentlinie zieht sich auf, dann steigen Name und Titel nacheinander auf. Schön bei einer Linie unter oder über dem Text.",
+   "show": [
+    {
+     "selector": ".bauchbinde-box",
+     "fx": {
+      "kind": "fade"
+     },
+     "properties": {
+      "opacity": [
+       0,
+       1
+      ]
+     },
+     "duration": 450,
+     "delay": 0,
+     "easing": "easeInOutSine"
+    },
+    {
+     "selector": ".accent",
+     "fx": {
+      "kind": "reveal",
+      "dir": "left",
+      "fade": false
+     },
+     "properties": {
+      "clipPath": [
+       "inset(0% 100% 0% 0%)",
+       "inset(0% 0% 0% 0%)"
+      ]
+     },
+     "duration": 700,
+     "delay": 150,
+     "easing": "easeInOutCubic"
+    },
+    {
+     "selector": ".logo",
+     "fx": {
+      "kind": "fade"
+     },
+     "properties": {
+      "opacity": [
+       0,
+       1
+      ]
+     },
+     "duration": 600,
+     "delay": 400,
+     "easing": "easeInOutSine"
+    },
+    {
+     "selector": ".image",
+     "fx": {
+      "kind": "fade"
+     },
+     "properties": {
+      "opacity": [
+       0,
+       1
+      ]
+     },
+     "duration": 600,
+     "delay": 400,
+     "easing": "easeInOutSine"
+    },
+    {
+     "selector": "h1",
+     "fx": {
+      "kind": "slide",
+      "dir": "bottom",
+      "edge": false,
+      "distance": 2,
+      "fade": true
+     },
+     "properties": {
+      "translateY": [
+       "2vh",
+       "0vh"
+      ],
+      "opacity": [
+       0,
+       1
+      ]
+     },
+     "duration": 800,
+     "delay": 500,
+     "easing": "easeOutCubic"
+    },
+    {
+     "selector": "h2",
+     "fx": {
+      "kind": "slide",
+      "dir": "bottom",
+      "edge": false,
+      "distance": 2,
+      "fade": true
+     },
+     "properties": {
+      "translateY": [
+       "2vh",
+       "0vh"
+      ],
+      "opacity": [
+       0,
+       1
+      ]
+     },
+     "duration": 800,
+     "delay": 700,
+     "easing": "easeOutCubic"
+    }
+   ],
+   "hide": [
+    {
+     "selector": "h2",
+     "properties": {
+      "translateY": [
+       "0vh",
+       "2vh"
+      ],
+      "opacity": [
+       1,
+       0
+      ]
+     },
+     "duration": 640,
+     "delay": 0,
+     "easing": "easeInCubic",
+     "fx": {
+      "kind": "slide",
+      "dir": "bottom",
+      "edge": false,
+      "distance": 2,
+      "fade": true
+     }
+    },
+    {
+     "selector": "h1",
+     "properties": {
+      "translateY": [
+       "0vh",
+       "2vh"
+      ],
+      "opacity": [
+       1,
+       0
+      ]
+     },
+     "duration": 640,
+     "delay": 160,
+     "easing": "easeInCubic",
+     "fx": {
+      "kind": "slide",
+      "dir": "bottom",
+      "edge": false,
+      "distance": 2,
+      "fade": true
+     }
+    },
+    {
+     "selector": ".logo",
+     "properties": {
+      "opacity": [
+       1,
+       0
+      ]
+     },
+     "duration": 480,
+     "delay": 400,
+     "easing": "easeInOutSine",
+     "fx": {
+      "kind": "fade"
+     }
+    },
+    {
+     "selector": ".image",
+     "properties": {
+      "opacity": [
+       1,
+       0
+      ]
+     },
+     "duration": 480,
+     "delay": 400,
+     "easing": "easeInOutSine",
+     "fx": {
+      "kind": "fade"
+     }
+    },
+    {
+     "selector": ".accent",
+     "properties": {
+      "clipPath": [
+       "inset(0% 0% 0% 0%)",
+       "inset(0% 100% 0% 0%)"
+      ]
+     },
+     "duration": 560,
+     "delay": 520,
+     "easing": "easeInOutCubic",
+     "fx": {
+      "kind": "reveal",
+      "dir": "left",
+      "fade": false
+     }
+    },
+    {
+     "selector": ".bauchbinde-box",
+     "properties": {
+      "opacity": [
+       1,
+       0
+      ]
+     },
+     "duration": 360,
+     "delay": 840,
+     "easing": "easeInOutSine",
+     "fx": {
+      "kind": "fade"
+     }
+    }
+   ]
+  },
+  {
+   "id": "gegenlauf",
+   "group": "zeilen",
+   "label": "Gegenläufig",
+   "note": "Der Name gleitet von links herein, der Titel von rechts – sie treffen sich. Schön, wenn Name und Titel eigene Flächen haben.",
+   "show": [
+    {
+     "selector": ".bauchbinde-box",
+     "fx": {
+      "kind": "fade"
+     },
+     "properties": {
+      "opacity": [
+       0,
+       1
+      ]
+     },
+     "duration": 600,
+     "delay": 0,
+     "easing": "easeInOutSine"
+    },
+    {
+     "selector": ".accent",
+     "fx": {
+      "kind": "fade"
+     },
+     "properties": {
+      "opacity": [
+       0,
+       1
+      ]
+     },
+     "duration": 500,
+     "delay": 200,
+     "easing": "easeInOutSine"
+    },
+    {
+     "selector": ".logo",
+     "fx": {
+      "kind": "fade"
+     },
+     "properties": {
+      "opacity": [
+       0,
+       1
+      ]
+     },
+     "duration": 600,
+     "delay": 250,
+     "easing": "easeInOutSine"
+    },
+    {
+     "selector": ".image",
+     "fx": {
+      "kind": "fade"
+     },
+     "properties": {
+      "opacity": [
+       0,
+       1
+      ]
+     },
+     "duration": 600,
+     "delay": 250,
+     "easing": "easeInOutSine"
+    },
+    {
+     "selector": "h1",
+     "fx": {
+      "kind": "slide",
+      "dir": "left",
+      "edge": false,
+      "distance": 4,
+      "fade": true
+     },
+     "properties": {
+      "translateX": [
+       "-4vw",
+       "0vw"
+      ],
+      "opacity": [
+       0,
+       1
+      ]
+     },
+     "duration": 900,
+     "delay": 100,
+     "easing": "easeOutCubic"
+    },
+    {
+     "selector": "h2",
+     "fx": {
+      "kind": "slide",
+      "dir": "right",
+      "edge": false,
+      "distance": 4,
+      "fade": true
+     },
+     "properties": {
+      "translateX": [
+       "4vw",
+       "0vw"
+      ],
+      "opacity": [
+       0,
+       1
+      ]
+     },
+     "duration": 900,
+     "delay": 250,
+     "easing": "easeOutCubic"
+    }
+   ],
+   "hide": [
+    {
+     "selector": "h2",
+     "properties": {
+      "translateX": [
+       "0vw",
+       "4vw"
+      ],
+      "opacity": [
+       1,
+       0
+      ]
+     },
+     "duration": 720,
+     "delay": 0,
+     "easing": "easeInCubic",
+     "fx": {
+      "kind": "slide",
+      "dir": "right",
+      "edge": false,
+      "distance": 4,
+      "fade": true
+     }
+    },
+    {
+     "selector": "h1",
+     "properties": {
+      "translateX": [
+       "0vw",
+       "-4vw"
+      ],
+      "opacity": [
+       1,
+       0
+      ]
+     },
+     "duration": 720,
+     "delay": 120,
+     "easing": "easeInCubic",
+     "fx": {
+      "kind": "slide",
+      "dir": "left",
+      "edge": false,
+      "distance": 4,
+      "fade": true
+     }
+    },
+    {
+     "selector": ".logo",
+     "properties": {
+      "opacity": [
+       1,
+       0
+      ]
+     },
+     "duration": 480,
+     "delay": 240,
+     "easing": "easeInOutSine",
+     "fx": {
+      "kind": "fade"
+     }
+    },
+    {
+     "selector": ".image",
+     "properties": {
+      "opacity": [
+       1,
+       0
+      ]
+     },
+     "duration": 480,
+     "delay": 240,
+     "easing": "easeInOutSine",
+     "fx": {
+      "kind": "fade"
+     }
+    },
+    {
+     "selector": ".accent",
+     "properties": {
+      "opacity": [
+       1,
+       0
+      ]
+     },
+     "duration": 400,
+     "delay": 360,
+     "easing": "easeInOutSine",
+     "fx": {
+      "kind": "fade"
+     }
+    },
+    {
+     "selector": ".bauchbinde-box",
+     "properties": {
+      "opacity": [
+       1,
+       0
+      ]
+     },
+     "duration": 480,
+     "delay": 440,
+     "easing": "easeInOutSine",
+     "fx": {
+      "kind": "fade"
+     }
+    }
+   ]
+  },
+  {
+   "id": "vorhang",
+   "group": "zeilen",
+   "label": "Vorhang",
+   "note": "Die Box rollt sich von oben auf, dann werden Name und Titel Zeile für Zeile von links aufgedeckt.",
+   "show": [
+    {
+     "selector": ".bauchbinde-box",
+     "fx": {
+      "kind": "reveal",
+      "dir": "top",
+      "fade": false
+     },
+     "properties": {
+      "clipPath": [
+       "inset(0% 0% 100% 0%)",
+       "inset(0% 0% 0% 0%)"
+      ]
+     },
+     "duration": 700,
+     "delay": 0,
+     "easing": "easeInOutCubic"
+    },
+    {
+     "selector": ".accent",
+     "fx": {
+      "kind": "fade"
+     },
+     "properties": {
+      "opacity": [
+       0,
+       1
+      ]
+     },
+     "duration": 500,
+     "delay": 250,
+     "easing": "easeInOutSine"
+    },
+    {
+     "selector": ".logo",
+     "fx": {
+      "kind": "fade"
+     },
+     "properties": {
+      "opacity": [
+       0,
+       1
+      ]
+     },
+     "duration": 600,
+     "delay": 350,
+     "easing": "easeInOutSine"
+    },
+    {
+     "selector": ".image",
+     "fx": {
+      "kind": "fade"
+     },
+     "properties": {
+      "opacity": [
+       0,
+       1
+      ]
+     },
+     "duration": 600,
+     "delay": 350,
+     "easing": "easeInOutSine"
+    },
+    {
+     "selector": "h1",
+     "fx": {
+      "kind": "reveal",
+      "dir": "left",
+      "fade": false
+     },
+     "properties": {
+      "clipPath": [
+       "inset(0% 100% 0% 0%)",
+       "inset(0% 0% 0% 0%)"
+      ]
+     },
+     "duration": 750,
+     "delay": 200,
+     "easing": "easeInOutCubic"
+    },
+    {
+     "selector": "h2",
+     "fx": {
+      "kind": "reveal",
+      "dir": "left",
+      "fade": false
+     },
+     "properties": {
+      "clipPath": [
+       "inset(0% 100% 0% 0%)",
+       "inset(0% 0% 0% 0%)"
+      ]
+     },
+     "duration": 750,
+     "delay": 450,
+     "easing": "easeInOutCubic"
+    }
+   ],
+   "hide": [
+    {
+     "selector": "h2",
+     "properties": {
+      "clipPath": [
+       "inset(0% 0% 0% 0%)",
+       "inset(0% 100% 0% 0%)"
+      ]
+     },
+     "duration": 600,
+     "delay": 0,
+     "easing": "easeInOutCubic",
+     "fx": {
+      "kind": "reveal",
+      "dir": "left",
+      "fade": false
+     }
+    },
+    {
+     "selector": ".logo",
+     "properties": {
+      "opacity": [
+       1,
+       0
+      ]
+     },
+     "duration": 480,
+     "delay": 200,
+     "easing": "easeInOutSine",
+     "fx": {
+      "kind": "fade"
+     }
+    },
+    {
+     "selector": ".image",
+     "properties": {
+      "opacity": [
+       1,
+       0
+      ]
+     },
+     "duration": 480,
+     "delay": 200,
+     "easing": "easeInOutSine",
+     "fx": {
+      "kind": "fade"
+     }
+    },
+    {
+     "selector": "h1",
+     "properties": {
+      "clipPath": [
+       "inset(0% 0% 0% 0%)",
+       "inset(0% 100% 0% 0%)"
+      ]
+     },
+     "duration": 600,
+     "delay": 200,
+     "easing": "easeInOutCubic",
+     "fx": {
+      "kind": "reveal",
+      "dir": "left",
+      "fade": false
+     }
+    },
+    {
+     "selector": ".accent",
+     "properties": {
+      "opacity": [
+       1,
+       0
+      ]
+     },
+     "duration": 400,
+     "delay": 360,
+     "easing": "easeInOutSine",
+     "fx": {
+      "kind": "fade"
+     }
+    },
+    {
+     "selector": ".bauchbinde-box",
+     "properties": {
+      "clipPath": [
+       "inset(0% 0% 0% 0%)",
+       "inset(0% 0% 100% 0%)"
+      ]
+     },
+     "duration": 560,
+     "delay": 400,
+     "easing": "easeInOutCubic",
+     "fx": {
+      "kind": "reveal",
+      "dir": "top",
+      "fade": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "mitte",
+   "group": "zeilen",
+   "label": "Aus der Mitte",
+   "note": "Die Box wächst aus ihrer Mitte, dann steigen Name und Titel nacheinander auf. Für mittig gesetzte Gestaltungen.",
+   "show": [
+    {
+     "selector": ".bauchbinde-box",
+     "fx": {
+      "kind": "zoom",
+      "scale": 86,
+      "origin": "center",
+      "fade": true
+     },
+     "properties": {
+      "scale": [
+       0.86,
+       1
+      ],
+      "opacity": [
+       0,
+       1
+      ]
+     },
+     "duration": 800,
+     "delay": 0,
+     "easing": "easeOutCubic",
+     "origin": "center"
+    },
+    {
+     "selector": ".accent",
+     "fx": {
+      "kind": "fade"
+     },
+     "properties": {
+      "opacity": [
+       0,
+       1
+      ]
+     },
+     "duration": 500,
+     "delay": 350,
+     "easing": "easeInOutSine"
+    },
+    {
+     "selector": ".logo",
+     "fx": {
+      "kind": "fade"
+     },
+     "properties": {
+      "opacity": [
+       0,
+       1
+      ]
+     },
+     "duration": 600,
+     "delay": 350,
+     "easing": "easeInOutSine"
+    },
+    {
+     "selector": ".image",
+     "fx": {
+      "kind": "fade"
+     },
+     "properties": {
+      "opacity": [
+       0,
+       1
+      ]
+     },
+     "duration": 600,
+     "delay": 350,
+     "easing": "easeInOutSine"
+    },
+    {
+     "selector": "h1",
+     "fx": {
+      "kind": "slide",
+      "dir": "bottom",
+      "edge": false,
+      "distance": 1.5,
+      "fade": true
+     },
+     "properties": {
+      "translateY": [
+       "1.5vh",
+       "0vh"
+      ],
+      "opacity": [
+       0,
+       1
+      ]
+     },
+     "duration": 700,
+     "delay": 350,
+     "easing": "easeOutCubic"
+    },
+    {
+     "selector": "h2",
+     "fx": {
+      "kind": "slide",
+      "dir": "bottom",
+      "edge": false,
+      "distance": 1.5,
+      "fade": true
+     },
+     "properties": {
+      "translateY": [
+       "1.5vh",
+       "0vh"
+      ],
+      "opacity": [
+       0,
+       1
+      ]
+     },
+     "duration": 700,
+     "delay": 550,
+     "easing": "easeOutCubic"
+    }
+   ],
+   "hide": [
+    {
+     "selector": "h2",
+     "properties": {
+      "translateY": [
+       "0vh",
+       "1.5vh"
+      ],
+      "opacity": [
+       1,
+       0
+      ]
+     },
+     "duration": 560,
+     "delay": 0,
+     "easing": "easeInCubic",
+     "fx": {
+      "kind": "slide",
+      "dir": "bottom",
+      "edge": false,
+      "distance": 1.5,
+      "fade": true
+     }
+    },
+    {
+     "selector": "h1",
+     "properties": {
+      "translateY": [
+       "0vh",
+       "1.5vh"
+      ],
+      "opacity": [
+       1,
+       0
+      ]
+     },
+     "duration": 560,
+     "delay": 160,
+     "easing": "easeInCubic",
+     "fx": {
+      "kind": "slide",
+      "dir": "bottom",
+      "edge": false,
+      "distance": 1.5,
+      "fade": true
+     }
+    },
+    {
+     "selector": ".logo",
+     "properties": {
+      "opacity": [
+       1,
+       0
+      ]
+     },
+     "duration": 480,
+     "delay": 240,
+     "easing": "easeInOutSine",
+     "fx": {
+      "kind": "fade"
+     }
+    },
+    {
+     "selector": ".image",
+     "properties": {
+      "opacity": [
+       1,
+       0
+      ]
+     },
+     "duration": 480,
+     "delay": 240,
+     "easing": "easeInOutSine",
+     "fx": {
+      "kind": "fade"
+     }
+    },
+    {
+     "selector": ".accent",
+     "properties": {
+      "opacity": [
+       1,
+       0
+      ]
+     },
+     "duration": 400,
+     "delay": 320,
+     "easing": "easeInOutSine",
+     "fx": {
+      "kind": "fade"
+     }
+    },
+    {
+     "selector": ".bauchbinde-box",
+     "properties": {
+      "scale": [
+       1,
+       0.86
+      ],
+      "opacity": [
+       1,
+       0
+      ]
+     },
+     "duration": 640,
+     "delay": 360,
+     "easing": "easeInCubic",
+     "fx": {
+      "kind": "zoom",
+      "scale": 86,
+      "origin": "center",
+      "fade": true
+     },
+     "origin": "center"
+    }
+   ]
+  },
+  {
+   "id": "pop",
+   "group": "zeilen",
+   "label": "Aufpoppen",
+   "note": "Lebendig: Box, Logo und Bild springen mit leichtem Überschwung auf, Name und Titel rutschen nach.",
+   "show": [
+    {
+     "selector": ".bauchbinde-box",
+     "fx": {
+      "kind": "zoom",
+      "scale": 85,
+      "origin": "left",
+      "fade": true
+     },
+     "properties": {
+      "scale": [
+       0.85,
+       1
+      ],
+      "opacity": [
+       0,
+       1
+      ]
+     },
+     "duration": 650,
+     "delay": 0,
+     "easing": "easeOutBack",
+     "origin": "left"
+    },
+    {
+     "selector": ".accent",
+     "fx": {
+      "kind": "fade"
+     },
+     "properties": {
+      "opacity": [
+       0,
+       1
+      ]
+     },
+     "duration": 400,
+     "delay": 250,
+     "easing": "easeInOutSine"
+    },
+    {
+     "selector": ".logo",
+     "fx": {
+      "kind": "zoom",
+      "scale": 50,
+      "origin": "center",
+      "fade": true
+     },
+     "properties": {
+      "scale": [
+       0.5,
+       1
+      ],
+      "opacity": [
+       0,
+       1
+      ]
+     },
+     "duration": 600,
+     "delay": 250,
+     "easing": "easeOutBack",
+     "origin": "center"
+    },
+    {
+     "selector": ".image",
+     "fx": {
+      "kind": "zoom",
+      "scale": 50,
+      "origin": "center",
+      "fade": true
+     },
+     "properties": {
+      "scale": [
+       0.5,
+       1
+      ],
+      "opacity": [
+       0,
+       1
+      ]
+     },
+     "duration": 600,
+     "delay": 300,
+     "easing": "easeOutBack",
+     "origin": "center"
+    },
+    {
+     "selector": "h1",
+     "fx": {
+      "kind": "slide",
+      "dir": "left",
+      "edge": false,
+      "distance": 2,
+      "fade": true
+     },
+     "properties": {
+      "translateX": [
+       "-2vw",
+       "0vw"
+      ],
+      "opacity": [
+       0,
+       1
+      ]
+     },
+     "duration": 600,
+     "delay": 350,
+     "easing": "easeOutCubic"
+    },
+    {
+     "selector": "h2",
+     "fx": {
+      "kind": "slide",
+      "dir": "left",
+      "edge": false,
+      "distance": 2,
+      "fade": true
+     },
+     "properties": {
+      "translateX": [
+       "-2vw",
+       "0vw"
+      ],
+      "opacity": [
+       0,
+       1
+      ]
+     },
+     "duration": 600,
+     "delay": 480,
+     "easing": "easeOutCubic"
+    }
+   ],
+   "hide": [
+    {
+     "selector": "h2",
+     "properties": {
+      "translateX": [
+       "0vw",
+       "-2vw"
+      ],
+      "opacity": [
+       1,
+       0
+      ]
+     },
+     "duration": 480,
+     "delay": 0,
+     "easing": "easeInCubic",
+     "fx": {
+      "kind": "slide",
+      "dir": "left",
+      "edge": false,
+      "distance": 2,
+      "fade": true
+     }
+    },
+    {
+     "selector": "h1",
+     "properties": {
+      "translateX": [
+       "0vw",
+       "-2vw"
+      ],
+      "opacity": [
+       1,
+       0
+      ]
+     },
+     "duration": 480,
+     "delay": 104,
+     "easing": "easeInCubic",
+     "fx": {
+      "kind": "slide",
+      "dir": "left",
+      "edge": false,
+      "distance": 2,
+      "fade": true
+     }
+    },
+    {
+     "selector": ".image",
+     "properties": {
+      "scale": [
+       1,
+       0.5
+      ],
+      "opacity": [
+       1,
+       0
+      ]
+     },
+     "duration": 480,
+     "delay": 144,
+     "easing": "easeInBack",
+     "fx": {
+      "kind": "zoom",
+      "scale": 50,
+      "origin": "center",
+      "fade": true
+     },
+     "origin": "center"
+    },
+    {
+     "selector": ".logo",
+     "properties": {
+      "scale": [
+       1,
+       0.5
+      ],
+      "opacity": [
+       1,
+       0
+      ]
+     },
+     "duration": 480,
+     "delay": 184,
+     "easing": "easeInBack",
+     "fx": {
+      "kind": "zoom",
+      "scale": 50,
+      "origin": "center",
+      "fade": true
+     },
+     "origin": "center"
+    },
+    {
+     "selector": ".bauchbinde-box",
+     "properties": {
+      "scale": [
+       1,
+       0.85
+      ],
+      "opacity": [
+       1,
+       0
+      ]
+     },
+     "duration": 520,
+     "delay": 344,
+     "easing": "easeInBack",
+     "fx": {
+      "kind": "zoom",
+      "scale": 85,
+      "origin": "left",
+      "fade": true
+     },
+     "origin": "left"
+    },
+    {
+     "selector": ".accent",
+     "properties": {
+      "opacity": [
+       1,
+       0
+      ]
+     },
+     "duration": 320,
+     "delay": 344,
+     "easing": "easeInOutSine",
+     "fx": {
+      "kind": "fade"
+     }
+    }
+   ]
+  },
+  {
+   "id": "logo-zuerst",
+   "group": "zeilen",
+   "label": "Logo zuerst",
+   "note": "Erst erscheint das Logo, dann öffnet sich die Box und der Text folgt. Am schönsten mit einem Logo neben oder über der Box.",
+   "show": [
+    {
+     "selector": ".logo",
+     "fx": {
+      "kind": "zoom",
+      "scale": 60,
+      "origin": "center",
+      "fade": true
+     },
+     "properties": {
+      "scale": [
+       0.6,
+       1
+      ],
+      "opacity": [
+       0,
+       1
+      ]
+     },
+     "duration": 700,
+     "delay": 0,
+     "easing": "easeOutBack",
+     "origin": "center"
+    },
+    {
+     "selector": ".image",
+     "fx": {
+      "kind": "zoom",
+      "scale": 60,
+      "origin": "center",
+      "fade": true
+     },
+     "properties": {
+      "scale": [
+       0.6,
+       1
+      ],
+      "opacity": [
+       0,
+       1
+      ]
+     },
+     "duration": 700,
+     "delay": 100,
+     "easing": "easeOutBack",
+     "origin": "center"
+    },
+    {
+     "selector": ".bauchbinde-box",
+     "fx": {
+      "kind": "reveal",
+      "dir": "left",
+      "fade": false
+     },
+     "properties": {
+      "clipPath": [
+       "inset(0% 100% 0% 0%)",
+       "inset(0% 0% 0% 0%)"
+      ]
+     },
+     "duration": 800,
+     "delay": 350,
+     "easing": "easeInOutCubic"
+    },
+    {
+     "selector": ".accent",
+     "fx": {
+      "kind": "fade"
+     },
+     "properties": {
+      "opacity": [
+       0,
+       1
+      ]
+     },
+     "duration": 500,
+     "delay": 700,
+     "easing": "easeInOutSine"
+    },
+    {
+     "selector": "h1",
+     "fx": {
+      "kind": "slide",
+      "dir": "left",
+      "edge": false,
+      "distance": 1.5,
+      "fade": true
+     },
+     "properties": {
+      "translateX": [
+       "-1.5vw",
+       "0vw"
+      ],
+      "opacity": [
+       0,
+       1
+      ]
+     },
+     "duration": 700,
+     "delay": 800,
+     "easing": "easeOutCubic"
+    },
+    {
+     "selector": "h2",
+     "fx": {
+      "kind": "slide",
+      "dir": "left",
+      "edge": false,
+      "distance": 1.5,
+      "fade": true
+     },
+     "properties": {
+      "translateX": [
+       "-1.5vw",
+       "0vw"
+      ],
+      "opacity": [
+       0,
+       1
+      ]
+     },
+     "duration": 700,
+     "delay": 950,
+     "easing": "easeOutCubic"
+    }
+   ],
+   "hide": [
+    {
+     "selector": "h2",
+     "properties": {
+      "translateX": [
+       "0vw",
+       "-1.5vw"
+      ],
+      "opacity": [
+       1,
+       0
+      ]
+     },
+     "duration": 560,
+     "delay": 0,
+     "easing": "easeInCubic",
+     "fx": {
+      "kind": "slide",
+      "dir": "left",
+      "edge": false,
+      "distance": 1.5,
+      "fade": true
+     }
+    },
+    {
+     "selector": "h1",
+     "properties": {
+      "translateX": [
+       "0vw",
+       "-1.5vw"
+      ],
+      "opacity": [
+       1,
+       0
+      ]
+     },
+     "duration": 560,
+     "delay": 120,
+     "easing": "easeInCubic",
+     "fx": {
+      "kind": "slide",
+      "dir": "left",
+      "edge": false,
+      "distance": 1.5,
+      "fade": true
+     }
+    },
+    {
+     "selector": ".accent",
+     "properties": {
+      "opacity": [
+       1,
+       0
+      ]
+     },
+     "duration": 400,
+     "delay": 360,
+     "easing": "easeInOutSine",
+     "fx": {
+      "kind": "fade"
+     }
+    },
+    {
+     "selector": ".bauchbinde-box",
+     "properties": {
+      "clipPath": [
+       "inset(0% 0% 0% 0%)",
+       "inset(0% 100% 0% 0%)"
+      ]
+     },
+     "duration": 640,
+     "delay": 400,
+     "easing": "easeInOutCubic",
+     "fx": {
+      "kind": "reveal",
+      "dir": "left",
+      "fade": false
+     }
+    },
+    {
+     "selector": ".image",
+     "properties": {
+      "scale": [
+       1,
+       0.6
+      ],
+      "opacity": [
+       1,
+       0
+      ]
+     },
+     "duration": 560,
+     "delay": 680,
+     "easing": "easeInBack",
+     "fx": {
+      "kind": "zoom",
+      "scale": 60,
+      "origin": "center",
+      "fade": true
+     },
+     "origin": "center"
+    },
+    {
+     "selector": ".logo",
+     "properties": {
+      "scale": [
+       1,
+       0.6
+      ],
+      "opacity": [
+       1,
+       0
+      ]
+     },
+     "duration": 560,
+     "delay": 760,
+     "easing": "easeInBack",
+     "fx": {
+      "kind": "zoom",
+      "scale": 60,
+      "origin": "center",
+      "fade": true
+     },
+     "origin": "center"
+    }
+   ]
+  },
+  {
+   "id": "kaskade",
+   "group": "zeilen",
+   "label": "Wortkaskade",
+   "note": "Die Box wird aufgedeckt, dann erscheinen Name und Titel Wort für Wort von unten.",
+   "show": [
+    {
+     "selector": ".bauchbinde-box",
+     "fx": {
+      "kind": "reveal",
+      "dir": "left",
+      "fade": false
+     },
+     "properties": {
+      "clipPath": [
+       "inset(0% 100% 0% 0%)",
+       "inset(0% 0% 0% 0%)"
+      ]
+     },
+     "duration": 800,
+     "delay": 0,
+     "easing": "easeInOutCubic"
+    },
+    {
+     "selector": ".accent",
+     "fx": {
+      "kind": "fade"
+     },
+     "properties": {
+      "opacity": [
+       0,
+       1
+      ]
+     },
+     "duration": 500,
+     "delay": 300,
+     "easing": "easeInOutSine"
+    },
+    {
+     "selector": ".logo",
+     "fx": {
+      "kind": "fade"
+     },
+     "properties": {
+      "opacity": [
+       0,
+       1
+      ]
+     },
+     "duration": 600,
+     "delay": 400,
+     "easing": "easeInOutSine"
+    },
+    {
+     "selector": ".image",
+     "fx": {
+      "kind": "fade"
+     },
+     "properties": {
+      "opacity": [
+       0,
+       1
+      ]
+     },
+     "duration": 600,
+     "delay": 400,
+     "easing": "easeInOutSine"
+    },
+    {
+     "selector": "h1",
+     "fx": {
+      "kind": "slide",
+      "dir": "bottom",
+      "edge": false,
+      "distance": 1.5,
+      "fade": true
+     },
+     "properties": {
+      "translateY": [
+       "1.5vh",
+       "0vh"
+      ],
+      "opacity": [
+       0,
+       1
+      ]
+     },
+     "duration": 600,
+     "delay": 500,
+     "easing": "easeOutCubic",
+     "split": "words",
+     "stagger": 140
+    },
+    {
+     "selector": "h2",
+     "fx": {
+      "kind": "slide",
+      "dir": "bottom",
+      "edge": false,
+      "distance": 1.2,
+      "fade": true
+     },
+     "properties": {
+      "translateY": [
+       "1.2vh",
+       "0vh"
+      ],
+      "opacity": [
+       0,
+       1
+      ]
+     },
+     "duration": 500,
+     "delay": 900,
+     "easing": "easeOutCubic",
+     "split": "words",
+     "stagger": 90
+    }
+   ],
+   "hide": [
+    {
+     "selector": "h2",
+     "properties": {
+      "translateY": [
+       "0vh",
+       "1.2vh"
+      ],
+      "opacity": [
+       1,
+       0
+      ]
+     },
+     "duration": 400,
+     "delay": 0,
+     "easing": "easeInCubic",
+     "split": "words",
+     "stagger": 72,
+     "fx": {
+      "kind": "slide",
+      "dir": "bottom",
+      "edge": false,
+      "distance": 1.2,
+      "fade": true
+     }
+    },
+    {
+     "selector": "h1",
+     "properties": {
+      "translateY": [
+       "0vh",
+       "1.5vh"
+      ],
+      "opacity": [
+       1,
+       0
+      ]
+     },
+     "duration": 480,
+     "delay": 240,
+     "easing": "easeInCubic",
+     "split": "words",
+     "stagger": 112,
+     "fx": {
+      "kind": "slide",
+      "dir": "bottom",
+      "edge": false,
+      "distance": 1.5,
+      "fade": true
+     }
+    },
+    {
+     "selector": ".logo",
+     "properties": {
+      "opacity": [
+       1,
+       0
+      ]
+     },
+     "duration": 480,
+     "delay": 320,
+     "easing": "easeInOutSine",
+     "fx": {
+      "kind": "fade"
+     }
+    },
+    {
+     "selector": ".image",
+     "properties": {
+      "opacity": [
+       1,
+       0
+      ]
+     },
+     "duration": 480,
+     "delay": 320,
+     "easing": "easeInOutSine",
+     "fx": {
+      "kind": "fade"
+     }
+    },
+    {
+     "selector": ".bauchbinde-box",
+     "properties": {
+      "clipPath": [
+       "inset(0% 0% 0% 0%)",
+       "inset(0% 100% 0% 0%)"
+      ]
+     },
+     "duration": 640,
+     "delay": 480,
+     "easing": "easeInOutCubic",
+     "fx": {
+      "kind": "reveal",
+      "dir": "left",
+      "fade": false
+     }
+    },
+    {
+     "selector": ".accent",
+     "properties": {
+      "opacity": [
+       1,
+       0
+      ]
+     },
+     "duration": 400,
+     "delay": 480,
+     "easing": "easeInOutSine",
+     "fx": {
+      "kind": "fade"
+     }
+    }
+   ]
+  },
+  {
+   "id": "einschub",
+   "group": "zeilen",
+   "label": "Einschub",
+   "note": "Wie in den Nachrichten: Die Box schiebt sich vom linken Bildrand herein, der Name zieht leicht nach, dann wird der Titel aufgedeckt.",
+   "show": [
+    {
+     "selector": ".bauchbinde-box",
+     "fx": {
+      "kind": "slide",
+      "dir": "left",
+      "edge": true,
+      "distance": 5,
+      "fade": false
+     },
+     "properties": {
+      "translateX": [
+       "-100vw",
+       "0vw"
+      ]
+     },
+     "duration": 1000,
+     "delay": 0,
+     "easing": "easeOutCubic"
+    },
+    {
+     "selector": "h1",
+     "fx": {
+      "kind": "slide",
+      "dir": "left",
+      "edge": false,
+      "distance": 3,
+      "fade": false
+     },
+     "properties": {
+      "translateX": [
+       "-3vw",
+       "0vw"
+      ]
+     },
+     "duration": 1300,
+     "delay": 0,
+     "easing": "easeOutCubic"
+    },
+    {
+     "selector": ".accent",
+     "fx": {
+      "kind": "fade"
+     },
+     "properties": {
+      "opacity": [
+       0,
+       1
+      ]
+     },
+     "duration": 400,
+     "delay": 500,
+     "easing": "easeInOutSine"
+    },
+    {
+     "selector": ".logo",
+     "fx": {
+      "kind": "zoom",
+      "scale": 70,
+      "origin": "center",
+      "fade": true
+     },
+     "properties": {
+      "scale": [
+       0.7,
+       1
+      ],
+      "opacity": [
+       0,
+       1
+      ]
+     },
+     "duration": 600,
+     "delay": 600,
+     "easing": "easeOutCubic",
+     "origin": "center"
+    },
+    {
+     "selector": ".image",
+     "fx": {
+      "kind": "zoom",
+      "scale": 70,
+      "origin": "center",
+      "fade": true
+     },
+     "properties": {
+      "scale": [
+       0.7,
+       1
+      ],
+      "opacity": [
+       0,
+       1
+      ]
+     },
+     "duration": 600,
+     "delay": 600,
+     "easing": "easeOutCubic",
+     "origin": "center"
+    },
+    {
+     "selector": "h2",
+     "fx": {
+      "kind": "reveal",
+      "dir": "left",
+      "fade": false
+     },
+     "properties": {
+      "clipPath": [
+       "inset(0% 100% 0% 0%)",
+       "inset(0% 0% 0% 0%)"
+      ]
+     },
+     "duration": 700,
+     "delay": 650,
+     "easing": "easeInOutCubic"
+    }
+   ],
+   "hide": [
+    {
+     "selector": "h2",
+     "properties": {
+      "clipPath": [
+       "inset(0% 0% 0% 0%)",
+       "inset(0% 100% 0% 0%)"
+      ]
+     },
+     "duration": 560,
+     "delay": 0,
+     "easing": "easeInOutCubic",
+     "fx": {
+      "kind": "reveal",
+      "dir": "left",
+      "fade": false
+     }
+    },
+    {
+     "selector": "h1",
+     "properties": {
+      "translateX": [
+       "0vw",
+       "-3vw"
+      ]
+     },
+     "duration": 1040,
+     "delay": 40,
+     "easing": "easeInCubic",
+     "fx": {
+      "kind": "slide",
+      "dir": "left",
+      "edge": false,
+      "distance": 3,
+      "fade": false
+     }
+    },
+    {
+     "selector": ".logo",
+     "properties": {
+      "scale": [
+       1,
+       0.7
+      ],
+      "opacity": [
+       1,
+       0
+      ]
+     },
+     "duration": 480,
+     "delay": 120,
+     "easing": "easeInCubic",
+     "fx": {
+      "kind": "zoom",
+      "scale": 70,
+      "origin": "center",
+      "fade": true
+     },
+     "origin": "center"
+    },
+    {
+     "selector": ".image",
+     "properties": {
+      "scale": [
+       1,
+       0.7
+      ],
+      "opacity": [
+       1,
+       0
+      ]
+     },
+     "duration": 480,
+     "delay": 120,
+     "easing": "easeInCubic",
+     "fx": {
+      "kind": "zoom",
+      "scale": 70,
+      "origin": "center",
+      "fade": true
+     },
+     "origin": "center"
+    },
+    {
+     "selector": ".bauchbinde-box",
+     "properties": {
+      "translateX": [
+       "0vw",
+       "-100vw"
+      ]
+     },
+     "duration": 800,
+     "delay": 280,
+     "easing": "easeInCubic",
+     "fx": {
+      "kind": "slide",
+      "dir": "left",
+      "edge": true,
+      "distance": 5,
+      "fade": false
+     }
+    },
+    {
+     "selector": ".accent",
+     "properties": {
+      "opacity": [
+       1,
+       0
+      ]
+     },
+     "duration": 320,
+     "delay": 360,
+     "easing": "easeInOutSine",
+     "fx": {
+      "kind": "fade"
+     }
+    }
+   ]
+  }
+ ]
+}

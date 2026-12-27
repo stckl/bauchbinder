@@ -117,7 +117,7 @@
         </div>
 
         <div class="ui tab segment bb-tab-flush" :class="{ active: activeTab === 'project' }">
-          <ProjectTab :autosave-text="autosaveText" :open-request="openRequest" :save-as-request="saveAsRequest" />
+          <ProjectTab :autosave-text="autosaveText" :open-request="openRequest" :open-path-request="openPathRequest" :save-as-request="saveAsRequest" />
         </div>
       </div>
     </div>
@@ -243,6 +243,8 @@ watch(lastAction, (a) => {
 const saveFlash = ref(false);
 const openRequest = ref(0);
 const saveAsRequest = ref(0);
+// Datei von außen (Doppelklick, „Öffnen mit“): Seite Projekt zeigt sie im Fenster „Datei öffnen“
+const openPathRequest = ref(null);
 const saveFromNav = () => {
     // noch keine Projektdatei: gleich "Speichern unter" auf der Seite Projekt (mit der dortigen Auswahl, Standard: alles)
     if (!project.path) { activeTab.value = 'project'; saveAsRequest.value++; return; }
@@ -261,6 +263,11 @@ const openFromNav = () => {
 // Menü "File": dieselben Abläufe wie unten links und auf der Seite „Projekt“
 const onMenuFile = (action) => {
     if (windowMode.value) return;
+    if (action && typeof action === 'object' && action.action === 'openpath') {
+        activeTab.value = 'project';
+        openPathRequest.value = { path: action.path, at: Date.now() };
+        return;
+    }
     if (action === 'save') saveFromNav();
     else if (action === 'open') openFromNav();
     else if (action === 'saveas') { activeTab.value = 'project'; saveAsRequest.value++; }
@@ -291,6 +298,8 @@ onMounted(() => {
             }
         });
         ipc.on('bb-menu-file', (event, action) => onMenuFile(action));
+        // Projektdatei, mit der Bauchbinder gestartet wurde (Doppelklick auf eine .bbr) – ab jetzt nimmt das Fenster Dateien an
+        if (!windowMode.value) ipc.invoke('project-file-pending').then((p) => { if (p) onMenuFile({ action: 'openpath', path: p }); }).catch(() => {});
         ipc.on('groups', (event, list) => { groupList.value = Array.isArray(list) ? [...list] : []; });
         ipc.on('playout-settings', (event, v) => {
             if (v) { playout.autoHide = Number(v.autoHide) || 0; playout.autoHideLast = Number(v.autoHideLast) || 8; }

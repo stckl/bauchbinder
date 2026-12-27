@@ -12,7 +12,7 @@
 - **Direkt auf Sendung:** Klick auf eine Bauchbinde blendet sie ein, PANIC nimmt alles sofort weg.
 - **Automatisch ausblenden** nach einer festen Zeit – für alle oder je Bauchbinde.
 - **Testbild** zum Einrichten der Ausgänge.
-- **Projekte** als Datei speichern und öffnen; der letzte Stand bleibt beim Beenden erhalten.
+- **Projekte** als Datei speichern und öffnen (`.bbr`, Doppelklick öffnet Bauchbinder Free); der letzte Stand bleibt beim Beenden erhalten.
 - **Fernsteuerung** über Bitfocus Companion und eine HTTP-Schnittstelle, dazu globale Tastenkürzel.
 - **Deutsch und Englisch.**
 
@@ -21,7 +21,7 @@
 Die neueste Version gibt es auf der [Releases-Seite](https://github.com/stckl/bauchbinder/releases).
 
 - **macOS (Apple Silicon):** `.dmg` öffnen und Bauchbinder Free in den Programme-Ordner ziehen.
-- **Windows:** die portable `.exe` starten – keine Installation nötig.
+- **Windows:** `Bauchbinder Free Setup ….exe` installieren (meldet `.bbr`-Projektdateien an, Startmenü, Deinstallation) – oder die portable `.exe` ohne Installation starten (dann ohne Doppelklick auf Projektdateien).
 
 ## Ausgabe
 

@@ -4,7 +4,7 @@
     background: transparent !important;
 }
 
-/* /luma: Ausgabe auf Schwarz für den Luma-Key am Mischer */
+/* /luma: Ausgabe auf einer Hintergrundfarbe für den Luma-Key am Mischer (Farbe aus der App, Standard Schwarz) */
 .h5.luma {
-    background: #000 !important;
+    background: var(--bb-luma-bg, #000) !important;
 }

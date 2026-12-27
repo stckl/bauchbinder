@@ -69,17 +69,21 @@ export const hasCrop = (obj) => !!obj && (obj.crop === 'square' || !!viewBoxCss(
 export const LOGO_PLACES = ['inside', 'above', 'below', 'left', 'right'];
 // Ecken eines Elements: Größe (alle gleich oder jede einzeln) und Form. radiusKey: Feld der Größe "alle gleich"
 // (Box: borderradius, Logo/Bild/Akzentlinie: radius, Name/Titel/Textbereich: borderRadius).
-export function cornerLines(white, complete, radiusKey = 'borderradius') {
+// Gespeichert werden Eckenradien und Rahmendicken in Pixeln bei 1080p; ausgegeben relativ zur Bildhöhe,
+// damit die Bauchbinde in 720p, 1080p und 4K gleich aussieht.
+export const PX1080 = (v, unit = 'vh') => Math.round(num(v, 0) / 10.8 * 10000) / 10000 + unit;
+
+export function cornerLines(white, complete, radiusKey = 'borderradius', unit = 'vh') {
   const shape = CORNER_SHAPES.includes(white.cornerShape) ? white.cornerShape : 'round';
   const line = (prop, val) => `  ${prop}: ${val};\n`;
   let out = '';
   if (shape === 'pill') {
     out += line('border-radius', '9999px');
   } else if (white.cornerEach) {
-    const r = (k) => num(white[k], 0) + 'px';
+    const r = (k) => PX1080(white[k], unit);
     out += line('border-radius', [r('radiusTL'), r('radiusTR'), r('radiusBR'), r('radiusBL')].join(' '));
   } else {
-    out += line('border-radius', num(white[radiusKey], 0) + 'px');
+    out += line('border-radius', PX1080(white[radiusKey], unit));
   }
   const cssShape = (shape === 'pill') ? 'round' : shape;
   if (complete || cssShape !== 'round') out += line('corner-shape', cssShape);
@@ -332,6 +336,18 @@ export const buildCss = (design, opts = {}) => {
   }
 
   css += `  justify-content: ${["flex-start", "center", "flex-end"][white.divalign || 0]};\n`;
+  // Größe der ganzen Bauchbinde (Prozent). Fester Punkt ist die Ecke, an der die Box verankert ist –
+  // der Abstand zum Rand bleibt, nur die Größe ändert sich. Eigene CSS-Eigenschaft `scale`: unabhängig
+  // von den Animationen, die mit transform arbeiten.
+  const sizePct = num(design.scale, 100);
+  if (sizePct !== 100 || complete) {
+      const lm = num(white.left, 0) + vw;
+      const ox = [lm, 'center', `calc(100% - ${lm})`][white.divalign || 0];
+      const c = design.container || {};
+      const oy = (c.top && c.top.enabled && !(c.bottom && c.bottom.enabled)) ? 'top' : 'bottom';
+      css += `  scale: ${Math.round(sizePct * 10) / 1000};\n`;
+      css += `  transform-origin: ${ox} ${oy};\n`;
+  }
   css += "}\n\n";
 
   css += S(".bauchbinde-box") + " {\n";
@@ -367,7 +383,7 @@ export const buildCss = (design, opts = {}) => {
       css += line('background', 'transparent');
       if (complete) css += line('background-image', 'none');
   } else css += fillLines(white, 'color', 'background');
-  css += boxImg ? line('border-radius', '0') + (complete ? line('corner-shape', 'round') : '') : cornerLines(white, complete, 'borderradius');
+  css += boxImg ? line('border-radius', '0') + (complete ? line('corner-shape', 'round') : '') : cornerLines(white, complete, 'borderradius', vh);
 
   const pt = white.paddingTop ?? white.paddingv ?? 0;
   const pr = white.paddingRight ?? white.paddingh ?? 0;
@@ -392,7 +408,7 @@ export const buildCss = (design, opts = {}) => {
   // Bild als Box: Form (Ecken, Rahmen) kommt aus dem Bild – Einstellungen dafür gelten dann nicht
   css += line('border-style', boxImg ? 'none' : (white.borderStyle || "none"));
   if (!boxImg && white.borderStyle && white.borderStyle !== 'none') {
-    css += line('border-width', num(white.borderWidth, 0) + "px");
+    css += line('border-width', PX1080(white.borderWidth, vh));
     css += line('border-color', white.borderColor || "#000000");
   }
   // Die Akzentlinie sitzt am Rand der Box und braucht sie als Bezugsrahmen (ebenso das Bild der Box)
@@ -496,7 +512,7 @@ export const buildCss = (design, opts = {}) => {
       css += line('width', vertical ? thick : len + '%');
       css += line('height', vertical ? len + '%' : thick);
       css += fillLines(accent, 'color', 'background');
-      css += cornerLines(accent, complete, 'radius');
+      css += cornerLines(accent, complete, 'radius', vh);
       css += "}\n\n";
       css += S(accentOut ? ".accent" : ".accent-outer") + " { display: none; }\n\n";
   } else if (complete) {
@@ -522,7 +538,7 @@ export const buildCss = (design, opts = {}) => {
     const square = obj.crop === 'square' && size > 0;
     s += line('height', (square || by === 'height') && size > 0 ? size + vh : "auto");
     s += line('width', (square || by === 'width') && size > 0 ? size + vh : "auto");
-    s += cornerLines(obj, complete, 'radius');
+    s += cornerLines(obj, complete, 'radius', vh);
     s += line('opacity', (obj.opacity || 1));
     // Zoomen und Ränder abschneiden: nur der Ausschnitt wird gezeigt, die Form des Elements folgt ihm
     const viewBox = viewBoxCss(obj);
@@ -620,10 +636,10 @@ export const buildCss = (design, opts = {}) => {
       css += line('margin-left', num(ts.marginLeft, 0) + vw);
       css += line('border-style', ts.borderStyle || "none");
       if (ts.borderStyle && ts.borderStyle !== 'none') {
-        css += line('border-width', num(ts.borderWidth, 0) + "px");
+        css += line('border-width', PX1080(ts.borderWidth, vh));
         css += line('border-color', ts.borderColor || "#000000");
       }
-      css += cornerLines(ts, complete, 'borderRadius');
+      css += cornerLines(ts, complete, 'borderRadius', vh);
   }
   css += "}\n\n";
 
@@ -650,10 +666,10 @@ export const buildCss = (design, opts = {}) => {
     s += line('font-variant', obj.fontvariant || "normal");
     if (spacing !== 0 || complete) s += line('letter-spacing', spacing + "em");
     s += fillLines(obj, 'backgroundColor', 'background-color');
-    s += cornerLines(obj, complete, 'borderRadius');
+    s += cornerLines(obj, complete, 'borderRadius', vh);
     s += line('border-style', obj.borderStyle || "none");
     if (obj.borderStyle && obj.borderStyle !== 'none') {
-      s += line('border-width', num(obj.borderWidth, 0) + "px");
+      s += line('border-width', PX1080(obj.borderWidth, vh));
       s += line('border-color', obj.borderColor || "#000000");
     }
     s += `  margin: ${(obj.marginTop || 0)}${vh} ${(obj.marginRight || 0)}${vw} ${(obj.marginBottom || 0)}${vh} ${(obj.marginLeft || 0)}${vw};\n`;

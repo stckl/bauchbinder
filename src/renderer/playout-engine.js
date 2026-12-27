@@ -516,6 +516,12 @@ function transformCssColors(css) {
     return css;
 }
 
+// CSS einer Gestaltung aus ihren Einstellungen. Fehlen die Einstellungen (alte Daten), gilt unifiedCss unverändert.
+function cssOfDesign(data) {
+    const stored = typeof data.unifiedCss === 'string' ? data.unifiedCss : '';
+    return (data.white && data.h1) ? buildCss(data) : stored;
+}
+
 function updateCSS(data) {
     if (!data) return;
     console.log("[ENGINE] updateCSS - Logo:", !!data.logo, "CSS-Len:", data.unifiedCss?.length);
@@ -523,7 +529,8 @@ function updateCSS(data) {
     
     let fontCss = '';
 
-    const transformedCss = transformCssColors(data.unifiedCss || '');
+    // Das Aussehen entsteht hier aus der Gestaltung – es genügt, die Gestaltung als Daten zu schicken.
+    const transformedCss = transformCssColors(cssOfDesign(data));
     let extraCss = '';
     // Bild als Box (steht nicht im CSS, sondern kommt hier als Variable dazu)
     extraCss += boxImageVarCss(data);
@@ -556,9 +563,19 @@ function updateCSS(data) {
 // Damit kann die Vorschau auf Wunsch nah an die Bauchbinde heranfahren ("Nah dran").
 // Gemessen wird die Lage im Aufbau der Seite - laufende Animationen (Verschieben, Skalieren) verfälschen sie nicht.
 let previewBoxPending = false;
+// Editor: Teil eines SVG markieren (`sub`: Selektor wie #stern / .punkt, oder @n = n-tes Formelement)
+function markSvgPart(id, sub) {
+    document.querySelectorAll('.bb-free [data-el="' + id + '"]').forEach((svg) => {
+        let hits = [];
+        if (sub.startsWith('@')) hits = [svgPartNodes(svg)[Number(sub.slice(1))]].filter(Boolean);
+        else { try { hits = [...svg.querySelectorAll(sub)]; } catch (e) {} }
+        hits.forEach((h) => h.classList.add('bb-part-sel'));
+    });
+}
 function reportPreviewBox() {
-    // nur, wenn die Seite in einem Fenster der App steckt (nicht in OBS oder einer anderen Ausgabe)
-    if (window.parent === window || previewBoxPending) return;
+    // nur, wenn die Seite in einem Fenster der App steckt (nicht in OBS oder einer anderen Ausgabe);
+    // im eingebauten Renderer der App meldet sie über window.bbHost
+    if ((window.parent === window && !window.bbHost) || previewBoxPending) return;
     previewBoxPending = true;
     // setTimeout statt requestAnimationFrame: Liegt die Box außerhalb des Bildes, schiebt "Nah dran" das ganze
     // Vorschaufenster aus dem sichtbaren Bereich - Chromium hält für solche Fenster requestAnimationFrame an,
@@ -566,7 +583,8 @@ function reportPreviewBox() {
     setTimeout(() => {
         previewBoxPending = false;
         const lt = activeLowerthirds[activeLowerthirds.length - 1];
-        const box = lt ? lt.el.find('.bauchbinde-box')[0] : null;
+        // freie Gestaltung: die äußerste Gruppe des Objektbaums
+        const box = lt ? (lt.el.find('.bauchbinde-box')[0] || lt.el.children('[data-el]')[0]) : null;
         // Gerade keine Bauchbinde im Bild (z. B. beim Testen zwischen Aus- und Einblenden): nichts melden - die Vorschau
         // bleibt, wo sie ist. Sonst sprang „Nah dran“ kurz auf das ganze Bild und gleich wieder zurück.
         if (!box || !(box.offsetWidth > 0)) return;
@@ -604,7 +622,9 @@ function reportPreviewBox() {
                 rect.textW = (right - left) * scale;
             }
         }
-        window.parent.postMessage({ bbPreviewBox: rect, frame: { w: window.innerWidth, h: window.innerHeight } }, '*');
+        const report = { bbPreviewBox: rect, frame: { w: window.innerWidth, h: window.innerHeight } };
+        if (window.bbHost) window.bbHost('box' + JSON.stringify(report));
+        else window.parent.postMessage(report, '*');
     }, 16);
 }
 
@@ -985,6 +1005,10 @@ function setupPreviewCommands() {
         } else if (msg.bbPreview === 'css' && typeof msg.css === 'string') {
             // Gestaltungs-Änderung sofort zeigen (die vollständige Gestaltung kommt kurz danach über den normalen Weg)
             updateCSS({ ...(currentDesign || {}), unifiedCss: msg.css });
+        } else if (msg.bbPreview === 'design' && msg.design) {
+            // ganze Gestaltung zeigen (z. B. Vorschaubild einer Vorlage)
+            updateCSS(msg.design);
+            reportPreviewBox();
         } else if (msg.bbPreview === 'js' && msg.animation) {
             updateJS(msg.animation);
         } else if (msg.bbPreview === 'sampleLogo') {

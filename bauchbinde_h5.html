@@ -11,8 +11,12 @@
         import { initEngine } from './src/renderer/playout-engine.js';
         // Mit ?preview=1 läuft die Seite als Vorschau der Oberfläche (zeigt nie das Live-Geschehen), sonst als Ausgabe
         const mode = new URLSearchParams(window.location.search).has('preview') ? 'preview' : 'h5';
-        // unter /luma: dieselbe Ausgabe auf schwarzem Hintergrund (für den Luma-Key am Mischer)
-        if (/^\/luma\/?$/.test(window.location.pathname)) document.body.classList.add('luma');
+        // unter /luma: dieselbe Ausgabe auf einer Hintergrundfarbe (für den Luma-Key am Mischer); ?bg=RRGGBB wählt sie fest
+        if (/^\/luma\/?$/.test(window.location.pathname)) {
+            document.body.classList.add('luma');
+            var bg = new URLSearchParams(window.location.search).get('bg');
+            if (bg && /^[0-9a-fA-F]{6}$/.test(bg)) document.documentElement.style.setProperty('--bb-luma-bg', '#' + bg);
+        }
         initEngine(mode);
     </script>
 </body>
