@@ -1126,7 +1126,9 @@ pub fn editor_window(app: &mut App, ctx: &egui::Context) {
                 ui.add_space(20.0);
                 theme::sandbox_card().show(ui, |ui| {
                     ui.set_width(ui.available_width());
-                    theme::h2(ui, &app.tr("Editor-Vorschau · Bauchbinde"));
+                    ui.horizontal(|ui| {
+                        theme::h2(ui, &app.tr("Editor-Vorschau · Bauchbinde"));
+                    });
                     ui.add_space(4.0);
                     app.preview_block(ui, super::Slot::Entry, ui.available_height() * 0.6);
                     ui.add_space(6.0);

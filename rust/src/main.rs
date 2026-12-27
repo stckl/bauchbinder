@@ -110,7 +110,6 @@ fn main() {
 
 /// Ausgabe-Prozess: Seite im eingebauten Renderer, Bild auf Monitor-Ausgänge.
 fn run_output(args: &[String]) {
-    #[allow(unused_mut)]
     let mut source = HtmlSource::Inline(String::new());
     let mut outputs = Vec::new();
     let mut bg = [0.0, 0.0, 0.0];
@@ -157,7 +156,8 @@ fn run_output(args: &[String]) {
         i += 1;
     }
     if outputs.is_empty() {
-        outputs = vec![OutputSpec { kind: Kind::Luma, monitor: None, monitor_name: None }];
+        let kinds = [Kind::Luma];
+        outputs = kinds.map(|kind| OutputSpec { kind, monitor: None, monitor_name: None }).to_vec();
     }
     let Some(cef) = renderer::cef_binary() else {
         fail("CEF-Renderer nicht gefunden. In kuhplay: cargo build --release --features cef && target/release/kuhplay-cef-bundle – oder BB_CEF_BIN setzen.");

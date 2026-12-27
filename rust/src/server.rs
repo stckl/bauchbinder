@@ -4,7 +4,8 @@
 //! - `/custom.css`: aktuelle Gestaltung als CSS
 //! - `/v1/…`: Schnittstelle für Companion und andere Steuerungen (gleiche Pfade und Antworten)
 //! - Socket.IO: dieselben Ereignisse wie bisher, die Ausgabeseiten bleiben unverändert
-//! - alles andere: Dateien der Ausgabeseite (Vite-Build, Ordner `dist/`)
+//! - alles andere: Dateien der Ausgabeseite, direkt aus den Quellen (ohne Build-Schritt):
+//!   Seite im Web-Ordner, Module unter `src/renderer/`, sonst `public/` (CSS, Schriften, `vendor/`)
 
 use crate::core::{Core, Event};
 use axum::extract::{Path, State};
@@ -44,7 +45,8 @@ struct App {
 }
 
 /// Ordner mit den Dateien der Ausgabeseite: `BB_WEB_DIR`, sonst `web/` neben dem Programm
-/// (bzw. `../Resources/web` im macOS-Bundle), sonst `dist/` im Projektordner (Entwicklung).
+/// (bzw. `../Resources/web` im macOS-Bundle), sonst der Projektordner (Entwicklung).
+/// Aufbau überall gleich: Seite, `src/renderer/*.js`, `public/`.
 pub fn web_dir() -> PathBuf {
     if let Ok(d) = std::env::var("BB_WEB_DIR") {
         return PathBuf::from(d);
@@ -58,7 +60,7 @@ pub fn web_dir() -> PathBuf {
             }
         }
     }
-    PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../dist")
+    PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("..")
 }
 
 /// Port belegen. Fehlertext, wenn er schon belegt ist (z. B. zweite Instanz).
@@ -131,7 +133,7 @@ pub async fn serve(core: Core, listener: std::net::TcpListener) -> Result<(), St
     };
     if !app.web.join("bauchbinde_h5.html").exists() {
         eprintln!(
-            "[Server] Ausgabeseite fehlt in {} (erst `npm run build` bzw. BB_WEB_DIR setzen)",
+            "[Server] Ausgabeseite fehlt in {} (BB_WEB_DIR setzen)",
             app.web.display()
         );
     }
@@ -152,7 +154,9 @@ pub async fn serve(core: Core, listener: std::net::TcpListener) -> Result<(), St
         .route("/custom.css", get(custom_css));
     let router = router
         .nest("/v1", v1)
-        .fallback_service(ServeDir::new(app.web.clone()))
+        // nur diese beiden Ordner sind freigegeben, nicht der ganze Web-Ordner
+        .nest_service("/src/renderer", ServeDir::new(app.web.join("src/renderer")))
+        .fallback_service(ServeDir::new(app.web.join("public")))
         .layer(layer)
         .with_state(app);
 

@@ -74,7 +74,7 @@ pub struct DesignPage {
     sent_logo: Option<String>,
 }
 
-fn st(v: &Value, k: &str) -> String {
+pub(crate) fn st(v: &Value, k: &str) -> String {
     v.get(k).and_then(Value::as_str).unwrap_or("").to_string()
 }
 
@@ -91,7 +91,7 @@ fn anim_by_id(id: &str) -> Option<&'static Value> {
     data().anims.iter().find(|p| st(p, "id") == id)
 }
 
-fn anim_label(p: &Value, en: bool) -> String {
+pub(crate) fn anim_label(p: &Value, en: bool) -> String {
     super::assets::tr(en, &st(p, "label"))
 }
 
@@ -123,6 +123,11 @@ pub fn phase_total_for(steps: &Value, item: &Value) -> f64 {
 
 /// Fertige Animation übernehmen; der Wechsel ist danach „nacheinander“ (die neue kommt, wenn die alte weg ist)
 fn apply_animation(app: &App, preset: &Value, item: &Value) {
+    app.core.set_animation(template_animation(app, preset, item));
+}
+
+/// Animation nach einer fertigen Vorlage (Grundlage: die aktuelle)
+pub(crate) fn template_animation(app: &App, preset: &Value, item: &Value) -> Value {
     let mut a = app.core.with(|s| s.animation.clone());
     if !a.is_object() {
         a = json!({});
@@ -131,7 +136,7 @@ fn apply_animation(app: &App, preset: &Value, item: &Value) {
     a["show"] = preset["show"].clone();
     a["hide"] = preset["hide"].clone();
     a["switchDelay"] = json!(phase_total_for(&a["hide"], item));
-    app.core.set_animation(a);
+    a
 }
 
 /// Eigene Farben der Gestaltung (Primär-, Sekundärfarbe) als #RRGGBB
@@ -151,6 +156,11 @@ fn branded(p: &Value, brand: &[String]) -> Value {
 /// Aussehen einer Vorlage übernehmen (in den eigenen Farben). Die Vorlage wird gemerkt, damit eine neue Farbe
 /// die Gestaltung gleich mit umfärbt.
 fn apply_style(app: &App, p: &Value) {
+    app.core.set_design(template_design(app, p));
+}
+
+/// Gestaltung nach einer Hausvorlage in den eigenen Farben (Grundlage: die aktuelle, Logo bleibt)
+pub(crate) fn template_design(app: &App, p: &Value) -> Value {
     let mut d = app.core.with(|s| s.design.clone());
     if !d.is_object() {
         d = json!({});
@@ -164,7 +174,7 @@ fn apply_style(app: &App, p: &Value) {
     d["templateId"] = json!(st(p, "id"));
     // das CSS baut die Ausgabeseite aus den Daten; leer heißt für ältere Versionen: neu erzeugen
     d["unifiedCss"] = json!("");
-    app.core.set_design(d);
+    d
 }
 
 /// Beispiel-Bauchbinde der Vorschauen: eine aus der Liste oder ein Beispieltext
@@ -292,7 +302,7 @@ fn two_cols(
     });
 }
 
-fn preview_head(app: &App, ui: &mut egui::Ui, title: &str) {
+fn preview_head(app: &mut App, ui: &mut egui::Ui, title: &str) {
     ui.horizontal(|ui| {
         theme::h2(ui, &app.tr(title));
     });
@@ -331,27 +341,13 @@ pub fn design_page(app: &mut App, ui: &mut egui::Ui) {
     });
 }
 
-fn design_main(app: &mut App, ui: &mut egui::Ui) {
+/// Galerie der Hausvorlagen (Gruppen als Chips, Karten mit Vorschaubild). Rückgabe: angeklickte Vorlage
+pub(crate) fn house_gallery(app: &mut App, ui: &mut egui::Ui, logo: Option<&str>) -> Option<Value> {
     let en = app.en();
-    theme::h1(
-        ui,
-        &app.tr("Gestaltung"),
-        &app.tr("Ein Aussehen für alle Bauchbinden"),
-    );
-    ui.add_space(12.0);
     let d = data();
-    let logo = app.core.with(|s| {
-        s.design
-            .get("logo")
-            .and_then(Value::as_str)
-            .filter(|s| !s.is_empty())
-            .map(str::to_string)
-    });
-    let anim_now = app.core.with(|s| preset_id_of(&s.animation));
     if app.design.house_group.is_empty() {
         app.design.house_group = "alle".into();
     }
-    theme::set(ui, &app.tr("Vorlagen"), "", |ui| {
         ui.horizontal_wrapped(|ui| {
             ui.spacing_mut().item_spacing = egui::vec2(8.0, 8.0);
             if theme::chip(
@@ -392,14 +388,33 @@ fn design_main(app: &mut App, ui: &mut egui::Ui) {
             ui.horizontal_top(|ui| {
                 ui.spacing_mut().item_spacing.x = gap;
                 for p in chunk {
-                    if preset_card(app, ui, p, cw, logo.as_deref(), en).clicked() {
+                    if preset_card(app, ui, p, cw, logo, en).clicked() {
                         clicked = Some((*p).clone());
                     }
                 }
             });
             ui.add_space(gap - ui.spacing().item_spacing.y);
         }
-        if let Some(p) = clicked {
+    clicked
+}
+
+fn design_main(app: &mut App, ui: &mut egui::Ui) {
+    let hint = "Ein Aussehen für alle Bauchbinden";
+    theme::h1(ui, &app.tr("Gestaltung"), &app.tr(hint));
+    ui.add_space(12.0);
+    let logo = app.core.with(|s| {
+        s.design
+            .get("logo")
+            .and_then(Value::as_str)
+            .filter(|s| !s.is_empty())
+            .map(str::to_string)
+    });
+    let anim_now = app.core.with(|s| preset_id_of(&s.animation));
+    if app.design.house_group.is_empty() {
+        app.design.house_group = "alle".into();
+    }
+    theme::set(ui, &app.tr("Vorlagen"), "", |ui| {
+        if let Some(p) = house_gallery(app, ui, logo.as_deref()) {
             ask_apply_house(app, p, anim_now.clone());
         }
     });
@@ -418,38 +433,7 @@ fn design_main(app: &mut App, ui: &mut egui::Ui) {
         );
         ui.label(RichText::new(app.tr("Ob das Logo bei einer einzelnen Bauchbinde erscheint, stellst du beim Bearbeiten dieser Bauchbinde ein.")).size(13.0).color(theme::MUTED));
     });
-    ui.add_space(12.0);
-    theme::set(ui, &app.tr("Von vorn beginnen"), "", |ui| {
-        ui.label(
-            RichText::new(
-                app.tr("Setzt die Gestaltung auf den Anfangszustand zurück – auch das Logo."),
-            )
-            .color(theme::SOFT),
-        );
-        ui.add_space(4.0);
-        if theme::button(
-            ui,
-            theme::Kind::Plain,
-            None,
-            &app.tr("Gestaltung zurücksetzen"),
-        )
-        .clicked()
-        {
-            app.choice = Some(super::Choice {
-                title: app.tr("Gestaltung zurücksetzen"),
-                text: app.tr("Gestaltung wirklich zurücksetzen? Das Aussehen wird auf den Anfangszustand gesetzt – auch das Logo."),
-                buttons: vec![(app.tr("Zurücksetzen"), theme::Kind::Live), (app.tr("Abbrechen"), theme::Kind::Plain)],
-                on_pick: Box::new(|app, i| {
-                    if i == 0 {
-                        // die eigenen Farben bleiben stehen
-                        let mut d = crate::core::default_design();
-                        d["brandColors"] = app.core.with(|s| s.design.get("brandColors").cloned().unwrap_or(json!([])));
-                        app.core.set_design(d);
-                    }
-                }),
-            });
-        }
-    });
+
 }
 
 /// Primär- und Sekundärfarbe ändern; stammt die Gestaltung aus einer Vorlage, wird sie gleich mit umgefärbt
@@ -839,26 +823,41 @@ pub fn animation_page(app: &mut App, ui: &mut egui::Ui) {
     });
 }
 
-fn test_show(app: &mut App) {
+pub(crate) fn test_show(app: &mut App) {
     app.design.anim_shown = true;
     let it = sample_item(app);
     app.pv.post(json!({ "bbPreview": "show", "item": it }));
 }
 
 fn animation_main(app: &mut App, ui: &mut egui::Ui) {
-    let en = app.en();
-    let d = data();
     theme::h1(
         ui,
         &app.tr("Animation"),
         &app.tr("Wie Bauchbinden ins Bild kommen und wieder gehen"),
     );
     ui.add_space(12.0);
+    {
+        let active = app.core.with(|s| preset_id_of(&s.animation));
+        theme::set(ui, &app.tr("Vorlagen"), "", |ui| {
+            if let Some(p) = anim_gallery(app, ui, active.as_deref()) {
+                if active.as_deref() != Some(st(&p, "id").as_str()) {
+                    let it = sample_item(app);
+                    apply_animation(app, &p, &it);
+                    app.pv.post(json!({ "bbPreview": "js", "animation": app.core.with(|s| s.animation.clone()) }));
+                }
+                test_show(app);
+            }
+        });
+    }
+}
+
+/// Galerie der fertigen Animationen. Rückgabe: angeklickte Animation
+pub(crate) fn anim_gallery(app: &mut App, ui: &mut egui::Ui, active: Option<&str>) -> Option<Value> {
+    let en = app.en();
+    let d = data();
     if app.design.anim_group.is_empty() {
         app.design.anim_group = "alle".into();
     }
-    let active = app.core.with(|s| preset_id_of(&s.animation));
-    theme::set(ui, &app.tr("Vorlagen"), "", |ui| {
         ui.horizontal_wrapped(|ui| {
             ui.spacing_mut().item_spacing = egui::vec2(8.0, 8.0);
             if theme::chip(
@@ -902,23 +901,15 @@ fn animation_main(app: &mut App, ui: &mut egui::Ui) {
             ui.horizontal_top(|ui| {
                 ui.spacing_mut().item_spacing.x = gap;
                 for p in chunk {
-                    let on = active.as_deref() == Some(st(p, "id").as_str());
+                    let on = active == Some(st(p, "id").as_str());
                     if anim_card(app, ui, p, cw, h, on, en).clicked() {
-                        clicked = Some(*p);
+                        clicked = Some((*p).clone());
                     }
                 }
             });
             ui.add_space(gap - ui.spacing().item_spacing.y);
         }
-        if let Some(p) = clicked {
-            if active.as_deref() != Some(st(p, "id").as_str()) {
-                let it = sample_item(app);
-                apply_animation(app, p, &it);
-                app.pv.post(json!({ "bbPreview": "js", "animation": app.core.with(|s| s.animation.clone()) }));
-            }
-            test_show(app);
-        }
-    });
+    clicked
 }
 
 fn anim_texts(

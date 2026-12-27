@@ -583,8 +583,8 @@ function reportPreviewBox() {
     setTimeout(() => {
         previewBoxPending = false;
         const lt = activeLowerthirds[activeLowerthirds.length - 1];
-        // freie Gestaltung: die äußerste Gruppe des Objektbaums
-        const box = lt ? (lt.el.find('.bauchbinde-box')[0] || lt.el.children('[data-el]')[0]) : null;
+        // freie Gestaltung: die äußerste Gruppe des Objektbaums (mit Schatten/Kontur der Form steckt sie in einer Hülle)
+        const box = lt ? (lt.el.find('.bauchbinde-box')[0] || lt.el.children('[data-el],[data-wrap]')[0]) : null;
         // Gerade keine Bauchbinde im Bild (z. B. beim Testen zwischen Aus- und Einblenden): nichts melden - die Vorschau
         // bleibt, wo sie ist. Sonst sprang „Nah dran“ kurz auf das ganze Bild und gleich wieder zurück.
         if (!box || !(box.offsetWidth > 0)) return;
@@ -975,54 +975,57 @@ window.addEventListener('resize', () => {
 
 // Befehle der Oberfläche an die Vorschau (per postMessage vom umgebenden Fenster)
 function setupPreviewCommands() {
-    let testRun = 0;
-    window.addEventListener('message', async (event) => {
+    window.addEventListener('message', (event) => {
         if (event.source !== window.parent) return;
-        const msg = event.data;
-        if (!msg || typeof msg !== 'object' || !msg.bbPreview) return;
-
-        if (msg.bbPreview === 'set' && msg.item) {
-            // Beispiel-Bauchbinde ohne Animation anzeigen
-            testRun++;
-            playLowerthird(msg.item, { instant: true });
-        } else if (msg.bbPreview === 'test' && msg.item) {
-            // Animation vorführen: ausblenden, kurze Pause, wieder einblenden
-            const run = ++testRun;
-            await fadeOutAll();
-            await new Promise(r => setTimeout(r, 300));
-            if (run === testRun) playLowerthird(msg.item);
-        } else if (msg.bbPreview === 'show' && msg.item) {
-            // Einblenden vorführen: immer von vorn, auch wenn schon etwas zu sehen ist
-            testRun++;
-            cancelAll();
-            playLowerthird(msg.item);
-        } else if (msg.bbPreview === 'hide') {
-            testRun++;
-            fadeOutAll();
-        } else if (msg.bbPreview === 'cancel') {
-            testRun++;
-            cancelAll();
-        } else if (msg.bbPreview === 'css' && typeof msg.css === 'string') {
-            // Gestaltungs-Änderung sofort zeigen (die vollständige Gestaltung kommt kurz danach über den normalen Weg)
-            updateCSS({ ...(currentDesign || {}), unifiedCss: msg.css });
-        } else if (msg.bbPreview === 'design' && msg.design) {
-            // ganze Gestaltung zeigen (z. B. Vorschaubild einer Vorlage)
-            updateCSS(msg.design);
-            reportPreviewBox();
-        } else if (msg.bbPreview === 'js' && msg.animation) {
-            updateJS(msg.animation);
-        } else if (msg.bbPreview === 'sampleLogo') {
-            // Beispiel-Logo ein/aus (wirkt nur, solange die Gestaltung kein eigenes Logo hat)
-            previewSampleLogo = typeof msg.src === 'string' && msg.src.startsWith('data:image/') ? msg.src : null;
-            activeLowerthirds.forEach((lt) => {
-                if (lt.showGlobalLogo === false) return;
-                setLogo(lt.el, logoOf());
-            });
-            reportPreviewBox();
-        }
+        previewCommand(event.data);
     });
     // nachgeladene Schriften ändern die Größe der Box
     if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', reportPreviewBox);
     window.addEventListener('load', reportPreviewBox, true);
     if (window.parent && window.parent !== window) window.parent.postMessage({ bbPreviewReady: true }, '*');
+}
+
+let testRun = 0;
+async function previewCommand(msg) {
+    if (!msg || typeof msg !== 'object' || !msg.bbPreview) return;
+
+    if (msg.bbPreview === 'set' && msg.item) {
+        // Beispiel-Bauchbinde ohne Animation anzeigen
+        testRun++;
+        playLowerthird(msg.item, { instant: true });
+    } else if (msg.bbPreview === 'test' && msg.item) {
+        // Animation vorführen: ausblenden, kurze Pause, wieder einblenden
+        const run = ++testRun;
+        await fadeOutAll();
+        await new Promise(r => setTimeout(r, 300));
+        if (run === testRun) playLowerthird(msg.item);
+    } else if (msg.bbPreview === 'show' && msg.item) {
+        // Einblenden vorführen: immer von vorn, auch wenn schon etwas zu sehen ist
+        testRun++;
+        cancelAll();
+        playLowerthird(msg.item);
+    } else if (msg.bbPreview === 'hide') {
+        testRun++;
+        fadeOutAll();
+    } else if (msg.bbPreview === 'cancel') {
+        testRun++;
+        cancelAll();
+    } else if (msg.bbPreview === 'css' && typeof msg.css === 'string') {
+        // Gestaltungs-Änderung sofort zeigen (die vollständige Gestaltung kommt kurz danach über den normalen Weg)
+        updateCSS({ ...(currentDesign || {}), unifiedCss: msg.css });
+    } else if (msg.bbPreview === 'design' && msg.design) {
+        // ganze Gestaltung zeigen (z. B. Vorschaubild einer Vorlage)
+        updateCSS(msg.design);
+        reportPreviewBox();
+    } else if (msg.bbPreview === 'js' && msg.animation) {
+        updateJS(msg.animation);
+    } else if (msg.bbPreview === 'sampleLogo') {
+        // Beispiel-Logo ein/aus (wirkt nur, solange die Gestaltung kein eigenes Logo hat)
+        previewSampleLogo = typeof msg.src === 'string' && msg.src.startsWith('data:image/') ? msg.src : null;
+        activeLowerthirds.forEach((lt) => {
+            if (lt.showGlobalLogo === false) return;
+            setLogo(lt.el, logoOf());
+        });
+        reportPreviewBox();
+    }
 }

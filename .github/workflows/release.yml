@@ -1,9 +1,10 @@
-name: Build and Release
+# Pakete je Plattform: Programm, Ausgabeseite (web/) und HTML-Renderer (cef/) als ZIP.
+# Von Hand gestartet entstehen nur Artefakte, ein Tag v* legt zusätzlich einen Release-ENTWURF an.
+name: Release
 
 on:
   push:
-    tags:
-      - 'v*'
+    tags: ['v*']
   workflow_dispatch:
 
 permissions:
@@ -14,54 +15,16 @@ jobs:
     if: github.ref_type == 'tag'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - name: Upload Companion module to release (draft)
+      - name: Companion-Modul anhängen (Entwurf)
         uses: softprops/action-gh-release@v2
         with:
           files: companion/*.tgz
           draft: true
 
-  build:
-    strategy:
-      matrix:
-        include:
-          - os: macos-latest
-            pack: pack-macarm
-            files: |
-              release-builds/*.dmg
-              release-builds/*-mac.zip
-          - os: windows-latest
-            pack: pack-win
-            files: |
-              release-builds/*.exe
-              release-builds/*-win.zip
-    runs-on: ${{ matrix.os }}
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: 'npm'
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Build app
-        run: npm run ${{ matrix.pack }}
-
-      - name: Upload to release (draft)
-        if: github.ref_type == 'tag'
-        uses: softprops/action-gh-release@v2
-        with:
-          files: ${{ matrix.files }}
-          draft: true
-
-  # Rust-Version: Programm + Ausgabeseite (web/) + HTML-Renderer (cef/) als ZIP je Plattform
-  rust:
-    name: Rust ${{ matrix.name }}
+  package:
+    name: ${{ matrix.name }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 90
     strategy:
@@ -75,7 +38,7 @@ jobs:
       run:
         shell: bash
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - uses: dtolnay/rust-toolchain@stable
 
@@ -93,21 +56,11 @@ jobs:
           if [ "${{ runner.os }}" = "macOS" ]; then brew install ninja || true; fi
           if [ "${{ runner.os }}" = "Windows" ]; then choco install ninja --no-progress -y; fi
 
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-
-      - name: Ausgabeseite bauen
-        run: |
-          npm ci
-          npm run build
-
       - name: Programm bauen
         working-directory: rust
         run: cargo build --release --locked
 
-      # HTML-Renderer: aus kuhplay in der Revision, die rust/Cargo.toml für kuh-output nennt
+      # HTML-Renderer aus kuhplay, in der Revision, die rust/Cargo.toml für kuh-output nennt
       - name: HTML-Renderer bauen
         run: |
           rev=$(sed -n 's/^kuh-output = .*rev = "\([0-9a-f]*\)".*/\1/p' rust/Cargo.toml)
@@ -121,9 +74,11 @@ jobs:
         run: |
           ext=""; [ "${{ runner.os }}" = "Windows" ] && ext=".exe"
           out="Bauchbinder-Free-${{ matrix.artifact }}"
-          mkdir -p "$out"
+          mkdir -p "$out/web/src"
           cp "rust/target/release/bauchbinder-free$ext" "$out/"
-          cp -R dist "$out/web"
+          cp bauchbinde_h5.html "$out/web/"
+          cp -R src/renderer "$out/web/src/"
+          cp -R public "$out/web/"
           cp -R ../kuhplay/target/release/cef "$out/cef"
           cp LICENSE "$out/"
           if [ "${{ runner.os }}" = "Windows" ]; then
@@ -132,13 +87,13 @@ jobs:
             zip -qry "$out.zip" "$out"
           fi
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         with:
-          name: rust-${{ matrix.artifact }}
+          name: ${{ matrix.artifact }}
           if-no-files-found: error
           path: Bauchbinder-Free-${{ matrix.artifact }}.zip
 
-      - name: Upload to release (draft)
+      - name: Anhängen (Entwurf)
         if: github.ref_type == 'tag'
         uses: softprops/action-gh-release@v2
         with:

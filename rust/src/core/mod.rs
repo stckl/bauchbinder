@@ -630,13 +630,19 @@ impl Core {
     }
 
     pub fn set_design(&self, design: Value) {
-        self.lock().design = design.clone();
+        #[allow(unused_mut)]
+        let mut st = self.lock();
+        st.design = design.clone();
+        drop(st);
         self.save_soon();
         self.emit("update-css", design);
     }
 
     pub fn set_animation(&self, animation: Value) {
-        self.lock().animation = animation.clone();
+        #[allow(unused_mut)]
+        let mut st = self.lock();
+        st.animation = animation.clone();
+        drop(st);
         self.save_soon();
         self.emit("update-js", animation);
     }

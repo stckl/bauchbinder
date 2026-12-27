@@ -7,6 +7,13 @@
 </head>
 <body class="h5">
     <div id="bauchbinde-container"></div>
+    <script type="importmap">
+        { "imports": {
+            "animejs": "/vendor/anime.esm.min.js",
+            "socket.io-client": "/vendor/socket.io.esm.min.js",
+            "jquery": "/vendor/jquery.module.min.js"
+        } }
+    </script>
     <script type="module">
         import { initEngine } from './src/renderer/playout-engine.js';
         // Mit ?preview=1 läuft die Seite als Vorschau der Oberfläche (zeigt nie das Live-Geschehen), sonst als Ausgabe
